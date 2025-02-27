@@ -1,0 +1,48 @@
+<div class="w-full h-96 rounded-lg bg-gray-500 flex flex-col">
+  <% if blog_post.banner_image.attached? %>
+    <%= image_tag blog_post.banner_image, class: "h-64 object-cover rounded-t-lg" %>
+  <% else %>
+    <%= image_tage "books.jpg", class: "h-64 object-cover rounde-t-lg" %>
+  <% end %>
+
+  <div class="h-16 px-4">
+    <p class="text-xl text-indigo-100 overflow-hidden font-semibold">
+      <%= blog_post.title %>
+    </p>
+  </div>
+
+  <div class="w-full h-full flex items-center px-4">
+    <%= link_to "Read post", blog_post, class: "px-3 py-2 rounded-lg bg-gradient-to-r from-blue-500 to-purple-500 via-indigo-500 text-indigo-50" %>
+  </div>
+</div>
+
+<!--<div id="<%#= dom_id blog_post %>" class="my-5 space-y-5">
+  <div>
+    <strong class="block font-medium mb-1">Title:</strong>
+    <%#= blog_post.title %>-->
+<!--  </div> 
+  <div>
+    <strong class="block font-medium mb-1">Body:</strong>
+    <%#= blog_post.body %>-->
+<!--  </div>
+  <div>
+    <strong class="block font-medium mb-1">Meta description:</strong>
+    <%#= blog_post.meta_description %>-->
+<!--  </div>
+  <div>
+    <strong class="block font-medium mb-1">Meta title:</strong>
+    <%#= blog_post.meta_title %>-->
+<!--  </div>
+  <div>
+    <strong class="block font-medium mb-1">Meta image:</strong>
+    <%#= link_to blog_post.meta_image.filename, blog_post.meta_image, class: "text-gray-700 underline hover:no-underline" if blog_post.meta_image.attached? %>-->
+<!--  </div>
+  <div>
+    <strong class="block font-medium mb-1">Banner image:</strong>
+    <%#= link_to blog_post.banner_image.filename, blog_post.banner_image, class: "text-gray-700 underline hover:no-underline" if blog_post.banner_image.attached? %>-->
+<!--  </div>
+  <div>
+    <strong class="block font-medium mb-1">Tags:</strong>
+    <%#= blog_post.tags %>-->
+<!--  </div>
+  </div> -->
