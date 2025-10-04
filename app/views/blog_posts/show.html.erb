@@ -1,17 +1,101 @@
-<% content_for :title, "Showing blog post" %>
+<% content_for :title, "#{@blog_post.title} - BlogHub" %>
 
-<div class="md:w-2/3 w-full">
-  <% if notice.present? %>
-    <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-md inline-block" id="notice"><%= notice %></p>
-  <% end %>
+<!-- Hero Section -->
+<div class="relative bg-primary bg-gray-900 text-white py-20">
+  <div class="absolute inset-0 bg-black/20"></div>
+  <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center">
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+        <%= @blog_post.title %>
+      </h1>
+      
+      <div class="flex items-center justify-center space-x-6 text-lg text-blue-100 mb-8">
+        <div class="flex items-center space-x-2">
+          <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+            <span class="text-white font-medium"><%= @blog_post.user.display_name.first.upcase %></span>
+          </div>
+          <span>By <%= @blog_post.user.display_name %></span>
+        </div>
+        
+        <div class="flex items-center space-x-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+          </svg>
+          <span><%= @blog_post.created_at.strftime("%B %d, %Y") %></span>
+        </div>
+      </div>
+      
+      <% if @blog_post.meta_description.present? %>
+        <p class="text-xl text-blue-100 max-w-3xl mx-auto leading-relaxed">
+          <%= @blog_post.meta_description %>
+        </p>
+      <% end %>
+    </div>
+  </div>
+</div>
 
-  <h1 class="font-bold text-4xl">Showing blog post</h1>
-
-  <%= render @blog_post %>
-
-  <%= link_to "Edit this blog post", edit_blog_post_path(@blog_post), class: "mt-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-  <%= link_to "Back to blog posts", blog_posts_path, class: "ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-  <div class="inline-block ml-2">
-    <%= button_to "Destroy this blog post", @blog_post, method: :delete, class: "mt-2 rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 font-medium cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
+<!-- Content Section -->
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+  <article class="prose prose-lg prose-blue max-w-none">
+    <!-- Banner Image -->
+    <% if @blog_post.banner_image.attached? %>
+      <div class="mb-12 rounded-2xl overflow-hidden shadow-2xl">
+        <%= image_tag @blog_post.banner_image, class: "w-full h-96 object-cover" %>
+      </div>
+    <% end %>
+    
+    <!-- Tags -->
+    <% if @blog_post.tags.present? %>
+      <div class="flex flex-wrap gap-3 mb-8">
+        <% @blog_post.tags.split(',').each do |tag| %>
+          <span class="px-4 py-2 bg-primary-100 text-primary-800 text-sm font-medium rounded-full border border-primary-200">
+            #<%= tag.strip %>
+          </span>
+        <% end %>
+      </div>
+    <% end %>
+    
+    <!-- Blog Content -->
+    <div class="text-gray-800 leading-relaxed">
+      <%= @blog_post.body %>
+    </div>
+  </article>
+  
+  <!-- Action Buttons -->
+  <div class="mt-16 pt-8 border-t border-gray-200">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center space-x-4">
+        <%= link_to blog_posts_path, class: "inline-flex items-center px-6 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium rounded-lg transition-all duration-200" do %>
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+          </svg>
+          Back to Posts
+        <% end %>
+      </div>
+      
+      <% if user_signed_in? && (current_user.can_edit_post?(@blog_post) || current_user.can_delete_post?(@blog_post)) %>
+        <div class="flex items-center space-x-3">
+          <% if current_user.can_edit_post?(@blog_post) %>
+            <%= link_to edit_blog_post_path(@blog_post), class: "inline-flex items-center px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg shadow-sm hover:shadow-md transition-all duration-200" do %>
+              <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+              </svg>
+              Edit Post
+            <% end %>
+          <% end %>
+          
+          <% if current_user.can_delete_post?(@blog_post) %>
+            <%= button_to @blog_post, method: :delete, 
+                class: "inline-flex items-center px-6 py-3 bg-red-600 hover:bg-red-700 text-white font-medium rounded-lg shadow-sm hover:shadow-md transition-all duration-200", 
+                data: { turbo_confirm: "Are you sure you want to delete this post? This action cannot be undone." } do %>
+              <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+              </svg>
+              Delete Post
+            <% end %>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
   </div>
 </div>

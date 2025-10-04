@@ -1,4 +1,18 @@
 Rails.application.routes.draw do
+  # Admin routes
+  namespace :admin do
+    get "dashboard", to: "dashboard#index"
+  end
+  devise_for :users, controllers: {
+    registrations: "users/registrations",
+    sessions: "users/sessions"
+  }
+
+  # Test route
+  devise_scope :user do
+    get "/test-form", to: "users/registrations#test"
+  end
+  resources :users, only: [ :index, :show, :edit, :update, :destroy ]
   resources :blog_posts
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

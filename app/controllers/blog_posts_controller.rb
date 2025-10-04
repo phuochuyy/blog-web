@@ -1,13 +1,48 @@
 class BlogPostsController < ApplicationController
+  before_action :authenticate_user!, except: [ :index, :show ]
   before_action :set_blog_post, only: %i[ show edit update destroy ]
+  before_action :authorize_user!, only: [ :edit, :update, :destroy ]
+  before_action :require_author_or_admin!, only: [ :new, :create ]
 
   # GET /blog_posts or /blog_posts.json
   def index
-    @blog_posts = BlogPost.all
+    # Optimize queries with includes to avoid N+1 problems
+    @blog_posts = BlogPost.includes(:user)
+                          .published
+                          .order(created_at: :desc)
+                          .limit(10)
+    
+    # Set SEO meta tags
+    @page_title = "Latest Blog Posts - BlogHub"
+    @meta_description = "Discover the latest blog posts from our community of writers. Read engaging articles on various topics."
+    
+    # Cache the query result
+    cache_key = "blog_posts_index_#{params[:page]}_#{@blog_posts.maximum(:updated_at)}"
+    @blog_posts = Rails.cache.fetch(cache_key, expires_in: 5.minutes) do
+      @blog_posts.to_a
+    end
   end
 
   # GET /blog_posts/1 or /blog_posts/1.json
   def show
+    # Set SEO meta tags for individual blog post
+    @page_title = @blog_post.meta_title.presence || @blog_post.title
+    @meta_description = @blog_post.meta_description.presence || truncate(strip_tags(@blog_post.body), length: 160)
+    
+    # Set Open Graph and Twitter meta tags
+    content_for :og_title, @page_title
+    content_for :og_description, @meta_description
+    content_for :og_type, "article"
+    content_for :og_image, @blog_post.banner_image.present? ? url_for(@blog_post.banner_image) : asset_url("books.jpg")
+    
+    # Increment view count (you might want to implement this)
+    # @blog_post.increment!(:view_count)
+    
+    # Cache the blog post with its associations
+    cache_key = "blog_post_#{@blog_post.id}_#{@blog_post.updated_at.to_i}"
+    @blog_post = Rails.cache.fetch(cache_key, expires_in: 1.hour) do
+      BlogPost.includes(:user).find(@blog_post.id)
+    end
   end
 
   # GET /blog_posts/new
@@ -21,7 +56,7 @@ class BlogPostsController < ApplicationController
 
   # POST /blog_posts or /blog_posts.json
   def create
-    @blog_post = BlogPost.new(blog_post_params)
+    @blog_post = current_user.blog_posts.build(blog_post_params)
 
     respond_to do |format|
       if @blog_post.save
@@ -60,11 +95,19 @@ class BlogPostsController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_blog_post
-      @blog_post = BlogPost.find(params.expect(:id))
+      # Optimize query with includes to avoid N+1 problems
+      @blog_post = BlogPost.includes(:user).find(params.expect(:id))
     end
 
     # Only allow a list of trusted parameters through.
     def blog_post_params
       params.expect(blog_post: [ :title, :body, :meta_description, :meta_title, :meta_image, :banner_image, :tags ])
+    end
+
+    # Check if user is authorized to perform action on blog post
+    def authorize_user!
+      unless current_user.can_edit_post?(@blog_post)
+        redirect_to blog_posts_path, alert: "You are not authorized to perform this action."
+      end
     end
 end

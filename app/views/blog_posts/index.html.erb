@@ -1,19 +1,122 @@
-<% content_for :title, "Blog posts" %>
+<% content_for :title, "Blog Posts - BlogHub" %>
 
-<div class="w-full">
-  <% if notice.present? %>
-    <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-md inline-block" id="notice"><%= notice %></p>
+<!-- Hero Section -->
+<div class="relative bg-primary bg-gray-900 text-white py-24 overflow-hidden">
+  <!-- Background Pattern -->
+  <div class="absolute inset-0 opacity-10">
+    <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.1"%3E%3Ccircle cx="30" cy="30" r="2"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+  </div>
+  
+  <!-- Floating Elements -->
+  <div class="absolute top-20 left-10 w-20 h-20 bg-white/10 rounded-full blur-xl animate-pulse"></div>
+  <div class="absolute top-40 right-20 w-32 h-32 bg-secondary-300/20 rounded-full blur-2xl animate-bounce" style="animation-delay: 1s;"></div>
+  <div class="absolute bottom-20 left-1/4 w-16 h-16 bg-accent-300/20 rounded-full blur-lg animate-pulse" style="animation-delay: 2s;"></div>
+  
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center animate-fade-in-up">
+      <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 text-white leading-tight">
+        Discover Amazing
+        <span class="block text-secondary-300">Stories</span>
+      </h1>
+      <p class="text-xl md:text-2xl text-white mb-8 max-w-4xl mx-auto leading-relaxed">
+        Explore a world of knowledge, insights, and inspiration through our curated collection of blog posts. 
+        Join our community of writers and readers sharing their stories.
+      </p>
+      
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+        <% if user_signed_in? && current_user.can_create_posts? %>
+          <%= link_to new_blog_post_path, class: "group inline-flex items-center px-8 py-4 bg-white text-primary font-semibold rounded-xl shadow-strong hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 hover-lift", data: { turbo_prefetch: false } do %>
+            <svg class="w-5 h-5 mr-2 group-hover:rotate-90 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+            </svg>
+            Create New Post
+          <% end %>
+        <% end %>
+        
+        <a href="#blog-posts" class="inline-flex items-center px-6 py-3 border-2 border-white/30 text-white font-medium rounded-xl hover:bg-white/10 transition-all duration-300 backdrop-blur-sm">
+          <span>Explore Posts</span>
+          <svg class="w-4 h-4 ml-2 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+          </svg>
+        </a>
+      </div>
+      
+      <!-- Stats -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-3xl mx-auto">
+        <div class="text-center animate-fade-in-left">
+          <div class="text-3xl md:text-4xl font-bold text-white mb-2">
+            <%= @blog_posts.count %>
+          </div>
+          <div class="text-white/80 text-sm uppercase tracking-wide">Blog Posts</div>
+        </div>
+        <div class="text-center animate-fade-in-up">
+          <div class="text-3xl md:text-4xl font-bold text-white mb-2">
+            <%= User.count %>
+          </div>
+          <div class="text-white/80 text-sm uppercase tracking-wide">Writers</div>
+        </div>
+        <div class="text-center animate-fade-in-right">
+          <div class="text-3xl md:text-4xl font-bold text-white mb-2">
+            <%= User.where(role: 'admin').count %>
+          </div>
+          <div class="text-white/80 text-sm uppercase tracking-wide">Admins</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Blog Posts Section -->
+<div id="blog-posts" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+  <div class="text-center mb-16 animate-fade-in-up">
+    <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
+      Latest 
+      <span class="text-primary">Blog Posts</span>
+    </h2>
+    <p class="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
+      Stay updated with our latest articles, insights, and stories from our amazing community of writers
+    </p>
+  </div>
+
+  <% if @blog_posts.any? %>
+    <div id="blog_posts" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+      <% @blog_posts.each_with_index do |blog_post, index| %>
+        <div class="animate-fade-in-up" style="animation-delay: <%= index * 0.1 %>s;">
+          <%= render blog_post %>
+        </div>
+      <% end %>
+    </div>
+    
+    <!-- Load More Button (if needed) -->
+    <div class="text-center mt-16">
+      <button class="inline-flex items-center px-8 py-4 bg-primary hover:bg-primary-hover text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300">
+        <span>Load More Posts</span>
+        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+        </svg>
+      </button>
+    </div>
+  <% else %>
+    <div class="text-center py-20 animate-fade-in-up">
+      <div class="w-32 h-32 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-8 shadow-soft">
+        <svg class="w-16 h-16 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path>
+        </svg>
+      </div>
+      <h3 class="text-3xl font-bold text-gray-900 mb-4">No blog posts yet</h3>
+      <p class="text-lg text-gray-600 mb-8 max-w-md mx-auto">
+        Be the first to share your story with the community! Your voice matters.
+      </p>
+      <% if user_signed_in? && current_user.can_create_posts? %>
+        <%= link_to new_blog_post_path, class: "group inline-flex items-center px-8 py-4 bg-secondary hover:bg-secondary-hover text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300", data: { turbo_prefetch: false } do %>
+          <svg class="w-5 h-5 mr-2 group-hover:rotate-90 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+          </svg>
+          Create First Post
+        <% end %>
+      <% end %>
+    </div>
   <% end %>
-
-  <div class="flex justify-between items-center">
-    <h1 class="font-bold text-4xl">Blog posts</h1>
-    <%= link_to "New blog post", new_blog_post_path, class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white block font-medium" %>
-  </div>
-
-  <div id="blog_posts" class="min-w-full grid md:grid-cols-3 lg:grid-cols-4 gap-4 mt-8">
-    <%= render @blog_posts %>
-  </div>
-
 </div>
 <!--  <div id="blog_posts" class="min-w-full divide-y divide-gray-200 space-y-5">-->
 <%# if @blog_posts.any? %>

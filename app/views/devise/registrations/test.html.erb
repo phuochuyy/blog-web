@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Test Form</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    .form-group { margin: 10px 0; }
+    label { display: block; margin-bottom: 5px; }
+    input { padding: 8px; width: 300px; }
+    button { padding: 10px 20px; background: #007bff; color: white; border: none; cursor: pointer; }
+    button:hover { background: #0056b3; }
+  </style>
+</head>
+<body>
+  <h1>Test Form</h1>
+  <p>This is a simple test form to check if form submission works.</p>
+  
+  <form action="/users" method="post" id="test-form">
+    <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
+    
+    <div class="form-group">
+      <label for="user_name">Name:</label>
+      <input type="text" name="user[name]" id="user_name" required>
+    </div>
+    
+    <div class="form-group">
+      <label for="user_email">Email:</label>
+      <input type="email" name="user[email]" id="user_email" required>
+    </div>
+    
+    <div class="form-group">
+      <label for="user_password">Password:</label>
+      <input type="password" name="user[password]" id="user_password" required minlength="6">
+    </div>
+    
+    <div class="form-group">
+      <label for="user_password_confirmation">Password Confirmation:</label>
+      <input type="password" name="user[password_confirmation]" id="user_password_confirmation" required minlength="6">
+    </div>
+    
+    <button type="submit" onclick="console.log('Button clicked!');">Test Submit</button>
+  </form>
+
+  <div id="debug-info" style="margin-top: 20px; padding: 10px; background: #f8f9fa; border: 1px solid #dee2e6;">
+    <h3>Debug Info:</h3>
+    <p>Check browser console and network tab when you submit the form.</p>
+  </div>
+
+  <script>
+    console.log('Test form loaded');
+    
+    document.getElementById('test-form').addEventListener('submit', function(e) {
+      console.log('Test form submitted!');
+      console.log('Form action:', this.action);
+      console.log('Form method:', this.method);
+      
+      const formData = new FormData(this);
+      console.log('Form data:');
+      for (let [key, value] of formData.entries()) {
+        console.log(key + ': ' + value);
+      }
+    });
+    
+    document.querySelector('button[type="submit"]').addEventListener('click', function(e) {
+      console.log('Submit button clicked!');
+    });
+  </script>
+</body>
+</html>

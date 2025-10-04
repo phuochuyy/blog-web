@@ -1,0 +1,67 @@
+<% content_for :title, @user.display_name %>
+
+<div class="w-full">
+  <% if notice.present? %>
+    <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-md inline-block" id="notice"><%= notice %></p>
+  <% end %>
+
+  <div class="flex justify-between items-center">
+    <h1 class="font-bold text-4xl"><%= @user.display_name %></h1>
+    <% if current_user.can_edit_user?(@user) %>
+      <%= link_to "Edit Profile", edit_user_path(@user), class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white block font-medium" %>
+    <% end %>
+  </div>
+
+  <!-- User Info Card -->
+  <div class="bg-white shadow overflow-hidden sm:rounded-lg mt-8">
+    <div class="px-4 py-5 sm:px-6">
+      <h3 class="text-lg leading-6 font-medium text-gray-900">User Information</h3>
+    </div>
+    <div class="border-t border-gray-200">
+      <dl>
+        <div class="bg-gray-50 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+          <dt class="text-sm font-medium text-gray-500">Name</dt>
+          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2"><%= @user.name %></dd>
+        </div>
+        <div class="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+          <dt class="text-sm font-medium text-gray-500">Email</dt>
+          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2"><%= @user.email %></dd>
+        </div>
+        <div class="bg-gray-50 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+          <dt class="text-sm font-medium text-gray-500">Role</dt>
+          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+            <span class="px-2 py-1 text-xs font-medium rounded-full <%= @user.admin? ? 'bg-red-100 text-red-800' : @user.author? ? 'bg-blue-100 text-blue-800' : 'bg-gray-100 text-gray-800' %>">
+              <%= @user.role.capitalize %>
+            </span>
+          </dd>
+        </div>
+        <div class="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+          <dt class="text-sm font-medium text-gray-500">Member since</dt>
+          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2"><%= @user.created_at.strftime("%B %d, %Y") %></dd>
+        </div>
+        <div class="bg-gray-50 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+          <dt class="text-sm font-medium text-gray-500">Total Posts</dt>
+          <dd class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2"><%= @user.blog_posts.count %></dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+
+  <!-- User's Blog Posts -->
+  <% if @blog_posts.any? %>
+    <div class="mt-8">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4">Blog Posts by <%= @user.display_name %></h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <%= render @blog_posts %>
+      </div>
+    </div>
+  <% else %>
+    <div class="mt-8 text-center py-12">
+      <p class="text-gray-500 text-lg">No blog posts yet.</p>
+    </div>
+  <% end %>
+
+  <div class="mt-8">
+    <%= link_to "Back to Users", users_path, class: "rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
+  </div>
+</div>

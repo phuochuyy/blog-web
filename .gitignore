@@ -28,6 +28,10 @@
 !/tmp/storage/
 !/tmp/storage/.keep
 
+# Ignore database files
+*.sqlite3
+*.db
+
 /public/assets
 
 # Ignore master key for decrypting credentials and more.
@@ -49,3 +53,7 @@ docker-compose.override.yml
 # OS
 .DS_Store
 Thumbs.db
+
+# Documentation files (not to be committed)
+# *.md
+# !README.md
