@@ -1,19 +1,17 @@
 <% if resource.errors.any? %>
-  <div id="error_explanation" class="bg-red-50 border border-red-200 rounded-xl p-4 mb-6 animate-fade-in-right" data-turbo-cache="false">
-    <div class="flex items-start">
-      <div class="flex-shrink-0">
-        <svg class="h-5 w-5 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-        </svg>
+  <div id="error_explanation" data-turbo-cache="false">
+    <div>
+      <div>
+        
       </div>
-      <div class="ml-3 flex-1">
-        <h3 class="text-red-800 font-semibold text-sm mb-2">
+      <div>
+        <h3>
           <%= pluralize(resource.errors.count, "error") %> need to be fixed:
         </h3>
-        <ul class="list-none space-y-1">
+        <ul>
           <% resource.errors.full_messages.each do |message| %>
-            <li class="text-red-700 text-sm flex items-start">
-              <span class="inline-block w-1.5 h-1.5 bg-red-400 rounded-full mt-2 mr-2 flex-shrink-0"></span>
+            <li>
+              <span></span>
               <%= message %>
             </li>
           <% end %>

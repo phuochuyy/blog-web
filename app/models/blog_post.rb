@@ -1,6 +1,17 @@
 class BlogPost < ApplicationRecord
+  # FriendlyId configuration (temporarily disabled)
+  # extend FriendlyId
+  # friendly_id :title, use: [:slugged, :history]
+
   # Associations
   belongs_to :user
+  belongs_to :category, optional: true
+  has_many :comments, dependent: :destroy
+  has_many :approved_comments, -> { approved }, class_name: "Comment"
+  has_many :likes, dependent: :destroy
+  has_many :liking_users, through: :likes, source: :user
+  has_many :blog_post_tags, dependent: :destroy
+  has_many :tags, through: :blog_post_tags
 
   # Rich text and file attachments
   has_rich_text :body
@@ -19,7 +30,18 @@ class BlogPost < ApplicationRecord
   scope :recent, -> { order(created_at: :desc) }
   scope :popular, -> { order(view_count: :desc) }
   scope :by_user, ->(user) { where(user: user) }
+  scope :by_category, ->(category) { where(category: category) }
+  scope :by_tag, ->(tag) { joins(:tags).where(tags: { id: tag.id }) }
   scope :search, ->(query) { where("title ILIKE ? OR body ILIKE ?", "%#{query}%", "%#{query}%") }
+
+  # Ransack configuration
+  def self.ransackable_attributes(auth_object = nil)
+    %w[title body meta_description meta_title tags created_at updated_at view_count published]
+  end
+
+  def self.ransackable_associations(auth_object = nil)
+    %w[user category tags]
+  end
 
   # Callbacks
   before_save :set_slug
@@ -48,6 +70,20 @@ class BlogPost < ApplicationRecord
   def increment_view_count!
     increment!(:view_count)
   end
+
+  def liked_by?(user)
+    return false unless user
+    likes.exists?(user: user)
+  end
+
+  def like_count
+    likes_count || likes.count
+  end
+
+  # FriendlyId methods (temporarily disabled)
+  # def should_generate_new_friendly_id?
+  #   title_changed? || super
+  # end
 
   private
 

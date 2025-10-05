@@ -1,0 +1,16 @@
+<%= turbo_stream.replace "comment_form" do %>
+  <div>
+    <div>
+      
+      Comment posted successfully!
+    </div>
+  </div>
+<% end %>
+
+<%= turbo_stream.prepend "comments_list" do %>
+  <%= render 'comments/comment', comment: @comment %>
+<% end %>
+
+<%= turbo_stream.replace "comment_form" do %>
+  <%= render 'comments/form', comment: Comment.new %>
+<% end %>

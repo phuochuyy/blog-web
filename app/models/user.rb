@@ -6,6 +6,9 @@ class User < ApplicationRecord
 
   # Associations
   has_many :blog_posts, dependent: :destroy
+  has_many :comments, dependent: :destroy
+  has_many :likes, dependent: :destroy
+  has_many :liked_posts, through: :likes, source: :blog_post
 
   # Validations
   validates :name, presence: { message: "can't be blank" },

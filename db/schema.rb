@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_04_102259) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_05_072428) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -52,6 +52,16 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_04_102259) do
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
   end
 
+  create_table "blog_post_tags", force: :cascade do |t|
+    t.bigint "blog_post_id", null: false
+    t.bigint "tag_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["blog_post_id", "tag_id"], name: "index_blog_post_tags_on_blog_post_id_and_tag_id", unique: true
+    t.index ["blog_post_id"], name: "index_blog_post_tags_on_blog_post_id"
+    t.index ["tag_id"], name: "index_blog_post_tags_on_tag_id"
+  end
+
   create_table "blog_posts", force: :cascade do |t|
     t.string "title"
     t.text "meta_description"
@@ -63,12 +73,61 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_04_102259) do
     t.boolean "published", default: true, null: false
     t.string "slug"
     t.integer "view_count", default: 0, null: false
+    t.integer "likes_count", default: 0, null: false
+    t.bigint "category_id"
+    t.index ["category_id"], name: "index_blog_posts_on_category_id"
     t.index ["published", "created_at"], name: "index_blog_posts_on_published_and_created_at"
     t.index ["published"], name: "index_blog_posts_on_published"
     t.index ["slug"], name: "index_blog_posts_on_slug", unique: true
     t.index ["user_id", "published"], name: "index_blog_posts_on_user_id_and_published"
     t.index ["user_id"], name: "index_blog_posts_on_user_id"
     t.index ["view_count"], name: "index_blog_posts_on_view_count"
+  end
+
+  create_table "categories", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "slug", null: false
+    t.text "description"
+    t.string "color", default: "#10b981"
+    t.integer "parent_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["name"], name: "index_categories_on_name", unique: true
+    t.index ["parent_id"], name: "index_categories_on_parent_id"
+    t.index ["slug"], name: "index_categories_on_slug", unique: true
+  end
+
+  create_table "comments", force: :cascade do |t|
+    t.text "content"
+    t.bigint "user_id", null: false
+    t.bigint "blog_post_id", null: false
+    t.bigint "parent_id"
+    t.boolean "approved"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["blog_post_id"], name: "index_comments_on_blog_post_id"
+    t.index ["parent_id"], name: "index_comments_on_parent_id"
+    t.index ["user_id"], name: "index_comments_on_user_id"
+  end
+
+  create_table "likes", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "blog_post_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["blog_post_id"], name: "index_likes_on_blog_post_id"
+    t.index ["user_id"], name: "index_likes_on_user_id"
+  end
+
+  create_table "tags", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "slug", null: false
+    t.text "description"
+    t.string "color", default: "#3b82f6"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["name"], name: "index_tags_on_name", unique: true
+    t.index ["slug"], name: "index_tags_on_slug", unique: true
   end
 
   create_table "users", force: :cascade do |t|
@@ -94,5 +153,14 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_04_102259) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "blog_post_tags", "blog_posts"
+  add_foreign_key "blog_post_tags", "tags"
+  add_foreign_key "blog_posts", "categories"
   add_foreign_key "blog_posts", "users"
+  add_foreign_key "categories", "categories", column: "parent_id"
+  add_foreign_key "comments", "blog_posts"
+  add_foreign_key "comments", "comments", column: "parent_id"
+  add_foreign_key "comments", "users"
+  add_foreign_key "likes", "blog_posts"
+  add_foreign_key "likes", "users"
 end

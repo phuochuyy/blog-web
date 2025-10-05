@@ -13,7 +13,26 @@ Rails.application.routes.draw do
     get "/test-form", to: "users/registrations#test"
   end
   resources :users, only: [ :index, :show, :edit, :update, :destroy ]
-  resources :blog_posts
+
+  # RSS Feeds
+  get "feeds/posts", to: "feeds#posts", defaults: { format: :rss }
+  get "feeds/comments", to: "feeds#comments", defaults: { format: :rss }
+  get "feeds/author/:id", to: "feeds#author", defaults: { format: :rss }, as: :feeds_author
+
+  resources :blog_posts do
+    collection do
+      get :search
+    end
+
+    resources :comments, except: [ :index ] do
+      member do
+        patch :approve
+        patch :disapprove
+      end
+    end
+
+    resource :like, only: [ :create, :destroy ]
+  end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

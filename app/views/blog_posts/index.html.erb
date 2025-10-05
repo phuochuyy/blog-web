@@ -1,138 +1,198 @@
 <% content_for :title, "Blog Posts - BlogHub" %>
 
 <!-- Hero Section -->
-<div class="relative bg-primary bg-gray-900 text-white py-24 overflow-hidden">
-  <!-- Background Pattern -->
-  <div class="absolute inset-0 opacity-10">
-    <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.1"%3E%3Ccircle cx="30" cy="30" r="2"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
-  </div>
-  
-  <!-- Floating Elements -->
-  <div class="absolute top-20 left-10 w-20 h-20 bg-white/10 rounded-full blur-xl animate-pulse"></div>
-  <div class="absolute top-40 right-20 w-32 h-32 bg-secondary-300/20 rounded-full blur-2xl animate-bounce" style="animation-delay: 1s;"></div>
-  <div class="absolute bottom-20 left-1/4 w-16 h-16 bg-accent-300/20 rounded-full blur-lg animate-pulse" style="animation-delay: 2s;"></div>
-  
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center animate-fade-in-up">
-      <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 text-white leading-tight">
-        Discover Amazing
-        <span class="block text-secondary-300">Stories</span>
-      </h1>
-      <p class="text-xl md:text-2xl text-white mb-8 max-w-4xl mx-auto leading-relaxed">
-        Explore a world of knowledge, insights, and inspiration through our curated collection of blog posts. 
-        Join our community of writers and readers sharing their stories.
-      </p>
-      
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
-        <% if user_signed_in? && current_user.can_create_posts? %>
-          <%= link_to new_blog_post_path, class: "group inline-flex items-center px-8 py-4 bg-white text-primary font-semibold rounded-xl shadow-strong hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 hover-lift", data: { turbo_prefetch: false } do %>
-            <svg class="w-5 h-5 mr-2 group-hover:rotate-90 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
-            </svg>
-            Create New Post
-          <% end %>
+<div>
+  <div>
+    <h1>
+      Discover Amazing Stories
+    </h1>
+    <p>
+      Explore a world of knowledge, insights, and inspiration through our curated collection of blog posts. 
+      Join our community of writers and readers sharing their stories.
+    </p>
+    
+    <div>
+      <% if user_signed_in? && current_user.can_create_posts? %>
+        <%= link_to new_blog_post_path, data: { turbo_prefetch: false } do %>
+          Create New Post
         <% end %>
-        
-        <a href="#blog-posts" class="inline-flex items-center px-6 py-3 border-2 border-white/30 text-white font-medium rounded-xl hover:bg-white/10 transition-all duration-300 backdrop-blur-sm">
-          <span>Explore Posts</span>
-          <svg class="w-4 h-4 ml-2 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-          </svg>
-        </a>
-      </div>
+      <% end %>
       
-      <!-- Stats -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-3xl mx-auto">
-        <div class="text-center animate-fade-in-left">
-          <div class="text-3xl md:text-4xl font-bold text-white mb-2">
-            <%= @blog_posts.count %>
-          </div>
-          <div class="text-white/80 text-sm uppercase tracking-wide">Blog Posts</div>
+      <a href="#blog-posts">
+        Explore Posts
+      </a>
+    </div>
+    
+    <!-- Stats -->
+    <div>
+      <div>
+        <div>
+          <%= @blog_posts.count %>
         </div>
-        <div class="text-center animate-fade-in-up">
-          <div class="text-3xl md:text-4xl font-bold text-white mb-2">
-            <%= User.count %>
-          </div>
-          <div class="text-white/80 text-sm uppercase tracking-wide">Writers</div>
+        <div>Blog Posts</div>
+      </div>
+      <div>
+        <div>
+          <%= User.count %>
         </div>
-        <div class="text-center animate-fade-in-right">
-          <div class="text-3xl md:text-4xl font-bold text-white mb-2">
-            <%= User.where(role: 'admin').count %>
-          </div>
-          <div class="text-white/80 text-sm uppercase tracking-wide">Admins</div>
+        <div>Writers</div>
+      </div>
+      <div>
+        <div>
+          <%= User.where(role: 'admin').count %>
         </div>
+        <div>Admins</div>
+      </div>
+    </div>
+    
+    <!-- RSS Feeds -->
+    <div>
+      <div>Stay updated with our RSS feeds</div>
+      <div>
+        <%= link_to feeds_posts_path do %>
+          Latest Posts
+        <% end %>
+        <%= link_to feeds_comments_path do %>
+          Latest Comments
+        <% end %>
       </div>
     </div>
   </div>
 </div>
 
+<!-- Search and Filter Section -->
+<div>
+  <div>
+    <%= form_with url: blog_posts_path, method: :get, local: true do |form| %>
+      <div>
+        <!-- Search Input -->
+        <div>
+          <%= form.text_field "q[title_or_body_cont]", 
+                placeholder: "Search posts...", 
+                value: params.dig(:q, :title_or_body_cont) %>
+        </div>
+        
+        <!-- Author Filter -->
+        <div>
+          <%= form.select :author, 
+                options_for_select([["All Authors", ""]] + @authors.map { |author| [author, author] }, params[:author]) %>
+        </div>
+        
+        <!-- Date Filter -->
+        <div>
+          <%= form.select :date,
+                options_for_select([
+                  ["All Time", ""],
+                  ["Today", "today"],
+                  ["This Week", "week"],
+                  ["This Month", "month"],
+                  ["This Year", "year"]
+                ], params[:date]) %>
+        </div>
+      </div>
+      
+      <div>
+        <!-- Sort Options -->
+        <div>
+          <label>Sort by:</label>
+          <%= form.select :sort,
+                options_for_select([
+                  ["Latest", ""],
+                  ["Most Popular", "popular"],
+                  ["Oldest", "oldest"],
+                  ["Title A-Z", "title"]
+                ], params[:sort]) %>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div>
+          <%= form.submit "Search" %>
+          <%= link_to "Clear", blog_posts_path %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
+
 <!-- Blog Posts Section -->
-<div id="blog-posts" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-  <div class="text-center mb-16 animate-fade-in-up">
-    <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
-      Latest 
-      <span class="text-primary">Blog Posts</span>
+<div id="blog-posts">
+  <div>
+    <h2>
+      <% if params.dig(:q, :title_or_body_cont).present? %>
+        Search Results
+      <% else %>
+        Latest Blog Posts
+      <% end %>
     </h2>
-    <p class="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
-      Stay updated with our latest articles, insights, and stories from our amazing community of writers
+    <p>
+      <% if params.dig(:q, :title_or_body_cont).present? %>
+        Found <%= @blog_posts.total_count %> results for "<%= params.dig(:q, :title_or_body_cont) %>"
+      <% else %>
+        Stay updated with our latest articles, insights, and stories from our amazing community of writers
+      <% end %>
     </p>
   </div>
 
   <% if @blog_posts.any? %>
-    <div id="blog_posts" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-      <% @blog_posts.each_with_index do |blog_post, index| %>
-        <div class="animate-fade-in-up" style="animation-delay: <%= index * 0.1 %>s;">
+    <div id="blog_posts">
+      <% @blog_posts.each do |blog_post| %>
+        <div>
           <%= render blog_post %>
         </div>
       <% end %>
     </div>
     
-    <!-- Load More Button (if needed) -->
-    <div class="text-center mt-16">
-      <button class="inline-flex items-center px-8 py-4 bg-primary hover:bg-primary-hover text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300">
-        <span>Load More Posts</span>
-        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-        </svg>
-      </button>
+    <!-- Pagination -->
+    <div>
+      <% if @blog_posts.respond_to?(:current_page) %>
+        <div>
+          <%= paginate @blog_posts, 
+                params: { 
+                  q: params[:q], 
+                  author: params[:author], 
+                  date: params[:date], 
+                  sort: params[:sort] 
+                } %>
+        </div>
+        
+        <div>
+          Showing <%= @blog_posts.offset_value + 1 %> to <%= [@blog_posts.offset_value + @blog_posts.limit_value, @blog_posts.total_count].min %> 
+          of <%= @blog_posts.total_count %> results
+        </div>
+      <% end %>
     </div>
   <% else %>
-    <div class="text-center py-20 animate-fade-in-up">
-      <div class="w-32 h-32 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-8 shadow-soft">
-        <svg class="w-16 h-16 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path>
-        </svg>
+    <div>
+      <div>
+        No blog posts yet
       </div>
-      <h3 class="text-3xl font-bold text-gray-900 mb-4">No blog posts yet</h3>
-      <p class="text-lg text-gray-600 mb-8 max-w-md mx-auto">
+      <h3>No blog posts yet</h3>
+      <p>
         Be the first to share your story with the community! Your voice matters.
       </p>
       <% if user_signed_in? && current_user.can_create_posts? %>
-        <%= link_to new_blog_post_path, class: "group inline-flex items-center px-8 py-4 bg-secondary hover:bg-secondary-hover text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300", data: { turbo_prefetch: false } do %>
-          <svg class="w-5 h-5 mr-2 group-hover:rotate-90 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
-          </svg>
+        <%= link_to new_blog_post_path, data: { turbo_prefetch: false } do %>
           Create First Post
         <% end %>
       <% end %>
     </div>
   <% end %>
 </div>
-<!--  <div id="blog_posts" class="min-w-full divide-y divide-gray-200 space-y-5">-->
+<!--  <div id="blog_posts">-->
 <%# if @blog_posts.any? %>
 <%# @blog_posts.each do |blog_post| %>
-  <!--        <div class="flex justify-between items-center">-->
+  <!--        <div>-->
   <%#= render blog_post %>
-  <!--          <div class="space-x-2">-->
+  <!--          <div>-->
   <%#= link_to "Show", blog_post, class: "rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
   <%#= link_to "Edit", edit_blog_post_path(blog_post), class: "rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-  <!--            <div class="inline-block">-->
+  <!--            <div>-->
   <%#= button_to "Destroy", blog_post, method: :delete, class: "rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 font-medium cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
   <!--            </div>
           </div>
         </div>
       <%# end %>-->
   <%# else %>
-  <!--      <p class="text-center my-10">No blog posts found.</p>-->
+  <!--      <p>No blog posts found.</p>-->
   <%# end %>
   <!--  </div>--> 

@@ -1,0 +1,39 @@
+<div id="like_button_<%= blog_post.id %>">
+  <% if user_signed_in? %>
+    <% if blog_post.liked_by?(current_user) %>
+      <%= button_to blog_post_like_path(blog_post), 
+            method: :delete,
+            class: "inline-flex items-center px-3 py-2 bg-red-100 hover:bg-red-200 text-red-700 text-sm font-medium rounded-lg transition-all duration-200 group",
+            data: { turbo_method: :delete } do %>
+        
+        <span>Liked</span>
+        <span>
+          <%= blog_post.like_count %>
+        </span>
+      <% end %>
+    <% else %>
+      <%= button_to blog_post_like_path(blog_post), 
+            method: :post,
+            class: "inline-flex items-center px-3 py-2 bg-gray-100 hover:bg-red-100 text-gray-700 hover:text-red-700 text-sm font-medium rounded-lg transition-all duration-200 group",
+            data: { turbo_method: :post } do %>
+        
+        <span>Like</span>
+        <% if blog_post.like_count > 0 %>
+          <span>
+            <%= blog_post.like_count %>
+          </span>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% else %>
+    <div>
+      
+      <span>Like</span>
+      <% if blog_post.like_count > 0 %>
+        <span>
+          <%= blog_post.like_count %>
+        </span>
+      <% end %>
+    </div>
+  <% end %>
+</div>

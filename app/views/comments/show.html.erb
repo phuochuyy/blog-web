@@ -1,0 +1,19 @@
+<div>
+  <div>
+    <%= link_to @blog_post, class: "inline-flex items-center text-indigo-600 hover:text-indigo-800 font-medium" do %>
+      
+      Back to Post
+    <% end %>
+  </div>
+  
+  <div>
+    <h1>
+      Comment Details
+    </h1>
+    <p>
+      Comment on "<%= @blog_post.title %>"
+    </p>
+  </div>
+  
+  <%= render 'comments/comment', comment: @comment %>
+</div>

@@ -1,0 +1,12 @@
+<%= turbo_stream.replace "comment_#{@comment.id}" do %>
+  <%= render 'comments/comment', comment: @comment %>
+<% end %>
+
+<%= turbo_stream.replace "comment_form" do %>
+  <div>
+    <div>
+      
+      Comment updated successfully!
+    </div>
+  </div>
+<% end %>
