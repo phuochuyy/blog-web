@@ -29,10 +29,10 @@ Rails.application.configure do
 
   # Force all access to the app over SSL, use Strict-Transport-Security, and use secure cookies.
   config.force_ssl = true
-  
+
   # Configure session security
-  config.session_store :cookie_store, 
-    key: '_blog_session',
+  config.session_store :cookie_store,
+    key: "_blog_session",
     secure: true,
     httponly: true,
     same_site: :lax,

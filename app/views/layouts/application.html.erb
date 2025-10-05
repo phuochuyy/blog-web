@@ -78,75 +78,71 @@
 
   <body>
     <!-- Navigation -->
-    <nav>
-      <div>
+    <nav class="navbar">
+      <div class="nav-container">
         <div>
-          <div>
-            <%= link_to root_path do %>
-              <div>
-                BlogHub
-              </div>
-            <% end %>
-          </div>
-          
-          <div>
+          <%= link_to root_path, class: "nav-brand" do %>
+            BlogHub
+          <% end %>
+        </div>
+        
+        <div class="nav-menu">
             
             <% if user_signed_in? %>
-              <div>
-                <div>
-                  <div>
-                    <span><%= current_user.display_name.first.upcase %></span>
-                  </div>
-                  <div>
-                    <span><%= current_user.display_name %></span>
-                    <span>
-                      <%= current_user.role.capitalize %>
-                    </span>
-                  </div>
+              <div class="user-info">
+                <div class="user-avatar">
+                  <%= current_user.display_name.first.upcase %>
+                </div>
+                <div class="user-details">
+                  <span class="user-name"><%= current_user.display_name %></span>
+                  <span class="user-role"><%= current_user.role.capitalize %></span>
                 </div>
               </div>
               
-              <div>
-                <% if current_user.can_create_posts? %>
-                  <%= link_to new_blog_post_path, data: { turbo_prefetch: false } do %>
-                    New Post
-                  <% end %>
+              <% if current_user.can_create_posts? %>
+                <%= link_to new_blog_post_path, class: "nav-link primary", data: { turbo_prefetch: false } do %>
+                  New Post
                 <% end %>
-                
-                <% if current_user.can_view_admin_panel? %>
-                  <%= link_to admin_dashboard_path do %>
-                    Admin
-                  <% end %>
-                  <%= link_to users_path do %>
-                    Users
-                  <% end %>
+              <% end %>
+              
+              <% if current_user.can_view_admin_panel? %>
+                <%= link_to admin_dashboard_path, class: "nav-link" do %>
+                  Admin
                 <% end %>
-                
-                <div id="profile-dropdown">
-                  <button id="profile-toggle">
-                    Profile
-                  </button>
-                  <div id="profile-menu">
-                    <%= link_to edit_user_registration_path do %>
-                      Edit Profile
-                    <% end %>
-                    <%= link_to destroy_user_session_path, method: :delete, 
-                        data: { 
-                          turbo_confirm: "Are you sure you want to logout?",
-                          turbo_method: :delete
-                        } do %>
-                      <div>
-                        Logout
-                      </div>
-                    <% end %>
-                  </div>
+                <%= link_to users_path, class: "nav-link" do %>
+                  Users
+                <% end %>
+              <% end %>
+              
+              <div id="profile-dropdown">
+                <button id="profile-toggle" class="nav-link">
+                  Profile
+                </button>
+                <div id="profile-menu" style="display: none;">
+                  <%= link_to user_profile_path(current_user), class: "nav-link" do %>
+                    View Profile
+                  <% end %>
+                  <%= link_to edit_user_profile_path(current_user), class: "nav-link" do %>
+                    Edit Profile
+                  <% end %>
+                  <%= link_to edit_user_registration_path, class: "nav-link" do %>
+                    Account Settings
+                  <% end %>
+                  <%= link_to destroy_user_session_path, method: :delete, 
+                      class: "nav-link", 
+                      data: { 
+                        turbo_confirm: "Are you sure you want to logout?",
+                        turbo_method: :delete
+                      } do %>
+                    Logout
+                  <% end %>
                 </div>
               </div>
             <% else %>
-              <%= link_to new_user_session_path do %>
+              <%= link_to new_user_session_path, class: "nav-link" do %>
                 Login
               <% end %>
-              <%= link_to new_user_registration_path do %>
+              <%= link_to new_user_registration_path, class: "nav-link primary" do %>
                 Sign Up
               <% end %>
             <% end %>
@@ -156,25 +152,21 @@
     </nav>
 
     <!-- Flash Messages -->
-    <div>
+    <div class="flash-messages">
       <% if notice %>
-        <div>
-          <div>
-            <%= notice %>
-          </div>
+        <div class="flash-message flash-notice">
+          <%= notice %>
         </div>
       <% end %>
       
       <% if alert %>
-        <div>
-          <div>
-            <%= alert %>
-          </div>
+        <div class="flash-message flash-alert">
+          <%= alert %>
         </div>
       <% end %>
     </div>
 
-    <main>
+    <main class="main-content">
       <%= yield %>
     </main>
 

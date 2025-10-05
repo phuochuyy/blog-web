@@ -8,11 +8,17 @@ Rails.application.routes.draw do
     sessions: "users/sessions"
   }
 
-  # Test route
-  devise_scope :user do
-    get "/test-form", to: "users/registrations#test"
+  # Test route - REMOVED: Not needed in production
+  # devise_scope :user do
+  #   get "/test-form", to: "users/registrations#test"
+  # end
+  resources :users, only: [ :index, :show, :edit, :update, :destroy ] do
+    member do
+      get :profile
+      get "profile/edit", to: "user_profiles#edit"
+      patch :profile, to: "user_profiles#update"
+    end
   end
-  resources :users, only: [ :index, :show, :edit, :update, :destroy ]
 
   # RSS Feeds
   get "feeds/posts", to: "feeds#posts", defaults: { format: :rss }

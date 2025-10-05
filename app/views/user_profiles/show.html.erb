@@ -1,0 +1,146 @@
+<% content_for :title, @page_title %>
+
+<div class="container">
+  <!-- Profile Header -->
+  <div class="profile-header">
+    <div class="profile-avatar">
+      <%= image_tag @user.avatar_url, alt: @user.display_name, class: "avatar-image" %>
+    </div>
+    
+    <div class="profile-info">
+      <h1 class="profile-name"><%= @user.display_name %></h1>
+      <p class="profile-role"><%= @user.role.capitalize %></p>
+      
+      <% if @user.location.present? %>
+        <p class="profile-location">
+          📍 <%= @user.location %>
+        </p>
+      <% end %>
+      
+      <p class="profile-bio"><%= @user.full_bio %></p>
+      
+      <!-- Social Links -->
+      <% if @user.social_links.any? %>
+        <div class="social-links">
+          <% @user.social_links.each do |platform, url| %>
+            <%= link_to url, target: "_blank", rel: "noopener", class: "social-link" do %>
+              <% case platform %>
+              <% when :website %>
+                🌐 Website
+              <% when :twitter %>
+                🐦 Twitter
+              <% when :linkedin %>
+                💼 LinkedIn
+              <% when :github %>
+                🐙 GitHub
+              <% end %>
+            <% end %>
+          <% end %>
+        </div>
+      <% end %>
+      
+      <!-- Edit Profile Button -->
+      <% if current_user&.can_edit_user?(@user) %>
+        <%= link_to edit_user_profile_path(@user), class: "btn btn-primary" do %>
+          Edit Profile
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Profile Stats -->
+  <div class="profile-stats">
+    <div class="stat-item">
+      <div class="stat-number"><%= @user.published_posts_count %></div>
+      <div class="stat-label">Posts</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number"><%= @user.total_likes_received %></div>
+      <div class="stat-label">Likes Received</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number"><%= @user.total_comments_count %></div>
+      <div class="stat-label">Comments</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number"><%= @user.created_at.strftime("%Y") %></div>
+      <div class="stat-label">Member Since</div>
+    </div>
+  </div>
+
+  <!-- Content Tabs -->
+  <div class="profile-tabs">
+    <div class="tab-buttons">
+      <button class="tab-button active" data-tab="posts">Posts</button>
+      <button class="tab-button" data-tab="comments">Recent Comments</button>
+    </div>
+    
+    <!-- Posts Tab -->
+    <div class="tab-content active" id="posts-tab">
+      <% if @user_posts.any? %>
+        <div class="blog-posts-grid">
+          <% @user_posts.each do |post| %>
+            <%= render 'blog_posts/blog_post_card', blog_post: post %>
+          <% end %>
+        </div>
+        
+        <!-- Pagination -->
+        <div class="pagination-wrapper">
+          <%= paginate @user_posts %>
+        </div>
+      <% else %>
+        <div class="empty-state">
+          <h3>No posts yet</h3>
+          <p>This user hasn't published any posts yet.</p>
+        </div>
+      <% end %>
+    </div>
+    
+    <!-- Comments Tab -->
+    <div class="tab-content" id="comments-tab">
+      <% if @recent_comments.any? %>
+        <div class="comments-list">
+          <% @recent_comments.each do |comment| %>
+            <div class="comment-item">
+              <div class="comment-content">
+                <p><%= truncate(comment.content, length: 150) %></p>
+              </div>
+              <div class="comment-meta">
+                <span>on</span>
+                <%= link_to comment.blog_post.title, comment.blog_post, class: "comment-post-link" %>
+                <span class="comment-date"><%= time_ago_in_words(comment.created_at) %> ago</span>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="empty-state">
+          <h3>No comments yet</h3>
+          <p>This user hasn't made any comments yet.</p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Tab functionality
+  document.addEventListener('DOMContentLoaded', function() {
+    const tabButtons = document.querySelectorAll('.tab-button');
+    const tabContents = document.querySelectorAll('.tab-content');
+    
+    tabButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        const targetTab = this.getAttribute('data-tab');
+        
+        // Remove active class from all buttons and contents
+        tabButtons.forEach(btn => btn.classList.remove('active'));
+        tabContents.forEach(content => content.classList.remove('active'));
+        
+        // Add active class to clicked button and corresponding content
+        this.classList.add('active');
+        document.getElementById(targetTab + '-tab').classList.add('active');
+      });
+    });
+  });
+</script>

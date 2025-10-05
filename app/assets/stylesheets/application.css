@@ -9,6 +9,9 @@
  * Consider organizing styles into separate files for maintainability.
  */
 
+/* Import custom styles */
+@import "custom.css";
+
 /* Basic pagination styles - minimal styling for functionality */
 .pagination-wrapper {
   display: flex;

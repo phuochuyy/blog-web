@@ -1,47 +1,47 @@
-<article>
+<article class="blog-post-card">
   <!-- Image Container -->
   <div>
     <% if blog_post.banner_image.attached? %>
-      <%= image_tag blog_post.banner_image %>
+      <%= image_tag blog_post.banner_image, class: "blog-post-image" %>
     <% else %>
-      <%= image_tag "books.jpg" %>
+      <%= image_tag "books.jpg", class: "blog-post-image" %>
     <% end %>
     
     <!-- Author Badge -->
-    <div>
-      <div>
-        <div>
-          <span><%= blog_post.user.display_name.first.upcase %></span>
+    <div style="position: absolute; top: 16px; left: 16px;">
+      <div style="display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.9); padding: 8px 12px; border-radius: 20px; backdrop-filter: blur(10px);">
+        <div style="width: 24px; height: 24px; background-color: #4f46e5; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 12px;">
+          <%= blog_post.user.display_name.first.upcase %>
         </div>
-        <span><%= blog_post.user.display_name %></span>
+        <span style="font-size: 14px; font-weight: 600; color: #374151;"><%= blog_post.user.display_name %></span>
       </div>
     </div>
     
     <!-- Read More Button -->
-    <div>
-      <%= link_to blog_post do %>
-        <span>Read More</span>
+    <div style="position: absolute; bottom: 16px; right: 16px;">
+      <%= link_to blog_post, class: "btn btn-primary" do %>
+        Read More
       <% end %>
     </div>
   </div>
 
   <!-- Content -->
-  <div>
-    <h3>
-      <%= blog_post.title %>
+  <div class="blog-post-content">
+    <h3 class="blog-post-title">
+      <%= link_to blog_post.title, blog_post, style: "text-decoration: none; color: inherit;" %>
     </h3>
     
     <% if blog_post.meta_description.present? %>
-      <p>
+      <p class="blog-post-excerpt">
         <%= blog_post.meta_description %>
       </p>
     <% end %>
     
     <!-- Tags -->
     <% if blog_post.tags.present? %>
-      <div>
+      <div style="margin-bottom: 16px;">
         <% blog_post.tags.split(',').first(3).each do |tag| %>
-          <span>
+          <span style="display: inline-block; background-color: #f3f4f6; color: #6b7280; padding: 4px 8px; border-radius: 4px; font-size: 12px; margin-right: 8px; margin-bottom: 4px;">
             #<%= tag.strip %>
           </span>
         <% end %>
@@ -49,22 +49,24 @@
     <% end %>
     
     <!-- Footer -->
-    <div>
+    <div class="blog-post-meta">
       <div>
-        <span><%= blog_post.created_at.strftime("%b %d, %Y") %></span>
+        <span class="blog-post-date"><%= blog_post.created_at.strftime("%b %d, %Y") %></span>
       </div>
       
-      <div>
+      <div class="blog-post-stats">
         <!-- Like Button -->
         <%= render 'likes/like_button', blog_post: blog_post %>
         
         <!-- Comments Count -->
-        <div>
+        <div class="blog-post-stat">
+          <span>💬</span>
           <span><%= blog_post.approved_comments.count %></span>
         </div>
         
         <!-- Views Count -->
-        <div>
+        <div class="blog-post-stat">
+          <span>👁️</span>
           <span><%= blog_post.view_count %></span>
         </div>
       </div>

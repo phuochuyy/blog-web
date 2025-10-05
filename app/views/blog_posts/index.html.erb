@@ -1,8 +1,8 @@
 <% content_for :title, "Blog Posts - BlogHub" %>
 
 <!-- Hero Section -->
-<div>
-  <div>
+<div class="hero">
+  <div class="container">
     <h1>
       Discover Amazing Stories
     </h1>
@@ -11,37 +11,37 @@
       Join our community of writers and readers sharing their stories.
     </p>
     
-    <div>
+    <div class="hero-buttons">
       <% if user_signed_in? && current_user.can_create_posts? %>
-        <%= link_to new_blog_post_path, data: { turbo_prefetch: false } do %>
+        <%= link_to new_blog_post_path, class: "btn btn-primary", data: { turbo_prefetch: false } do %>
           Create New Post
         <% end %>
       <% end %>
       
-      <a href="#blog-posts">
+      <a href="#blog-posts" class="btn btn-secondary">
         Explore Posts
       </a>
     </div>
     
     <!-- Stats -->
-    <div>
-      <div>
-        <div>
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-number">
           <%= @blog_posts.count %>
         </div>
-        <div>Blog Posts</div>
+        <div class="stat-label">Blog Posts</div>
       </div>
-      <div>
-        <div>
+      <div class="stat-item">
+        <div class="stat-number">
           <%= User.count %>
         </div>
-        <div>Writers</div>
+        <div class="stat-label">Writers</div>
       </div>
-      <div>
-        <div>
+      <div class="stat-item">
+        <div class="stat-number">
           <%= User.where(role: 'admin').count %>
         </div>
-        <div>Admins</div>
+        <div class="stat-label">Admins</div>
       </div>
     </div>
     
@@ -49,10 +49,10 @@
     <div>
       <div>Stay updated with our RSS feeds</div>
       <div>
-        <%= link_to feeds_posts_path do %>
+        <%= link_to feeds_posts_path, class: "btn btn-secondary" do %>
           Latest Posts
         <% end %>
-        <%= link_to feeds_comments_path do %>
+        <%= link_to feeds_comments_path, class: "btn btn-secondary" do %>
           Latest Comments
         <% end %>
       </div>
@@ -61,54 +61,54 @@
 </div>
 
 <!-- Search and Filter Section -->
-<div>
-  <div>
-    <%= form_with url: blog_posts_path, method: :get, local: true do |form| %>
-      <div>
-        <!-- Search Input -->
-        <div>
-          <%= form.text_field "q[title_or_body_cont]", 
-                placeholder: "Search posts...", 
-                value: params.dig(:q, :title_or_body_cont) %>
-        </div>
-        
-        <!-- Author Filter -->
-        <div>
-          <%= form.select :author, 
-                options_for_select([["All Authors", ""]] + @authors.map { |author| [author, author] }, params[:author]) %>
-        </div>
-        
-        <!-- Date Filter -->
-        <div>
-          <%= form.select :date,
-                options_for_select([
-                  ["All Time", ""],
-                  ["Today", "today"],
-                  ["This Week", "week"],
-                  ["This Month", "month"],
-                  ["This Year", "year"]
-                ], params[:date]) %>
-        </div>
+<div class="search-section">
+  <div class="container">
+    <%= form_with url: blog_posts_path, method: :get, local: true, class: "search-form" do |form| %>
+      <!-- Search Input -->
+      <div class="form-group">
+        <%= form.text_field "q[title_or_body_cont]", 
+              placeholder: "Search posts...", 
+              value: params.dig(:q, :title_or_body_cont),
+              class: "form-input" %>
       </div>
       
-      <div>
-        <!-- Sort Options -->
-        <div>
-          <label>Sort by:</label>
-          <%= form.select :sort,
-                options_for_select([
-                  ["Latest", ""],
-                  ["Most Popular", "popular"],
-                  ["Oldest", "oldest"],
-                  ["Title A-Z", "title"]
-                ], params[:sort]) %>
-        </div>
-        
-        <!-- Action Buttons -->
-        <div>
-          <%= form.submit "Search" %>
-          <%= link_to "Clear", blog_posts_path %>
-        </div>
+      <!-- Author Filter -->
+      <div class="form-group">
+        <%= form.select :author, 
+              options_for_select([["All Authors", ""]] + @authors.map { |author| [author, author] }, params[:author]),
+              {}, { class: "form-select" } %>
+      </div>
+      
+      <!-- Date Filter -->
+      <div class="form-group">
+        <%= form.select :date,
+              options_for_select([
+                ["All Time", ""],
+                ["Today", "today"],
+                ["This Week", "week"],
+                ["This Month", "month"],
+                ["This Year", "year"]
+              ], params[:date]),
+              {}, { class: "form-select" } %>
+      </div>
+      
+      <!-- Sort Options -->
+      <div class="form-group">
+        <label class="form-label">Sort by:</label>
+        <%= form.select :sort,
+              options_for_select([
+                ["Latest", ""],
+                ["Most Popular", "popular"],
+                ["Oldest", "oldest"],
+                ["Title A-Z", "title"]
+              ], params[:sort]),
+              {}, { class: "form-select" } %>
+      </div>
+      
+      <!-- Action Buttons -->
+      <div class="search-actions">
+        <%= form.submit "Search", class: "btn btn-primary" %>
+        <%= link_to "Clear", blog_posts_path, class: "btn btn-cancel" %>
       </div>
     <% end %>
   </div>
@@ -134,11 +134,9 @@
   </div>
 
   <% if @blog_posts.any? %>
-    <div id="blog_posts">
+    <div class="blog-posts-grid">
       <% @blog_posts.each do |blog_post| %>
-        <div>
-          <%= render blog_post %>
-        </div>
+        <%= render blog_post %>
       <% end %>
     </div>
     

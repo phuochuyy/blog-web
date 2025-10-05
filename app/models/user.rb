@@ -10,6 +10,9 @@ class User < ApplicationRecord
   has_many :likes, dependent: :destroy
   has_many :liked_posts, through: :likes, source: :blog_post
 
+  # Profile attachments
+  has_one_attached :avatar
+
   # Validations
   validates :name, presence: { message: "can't be blank" },
                    length: { minimum: 2, maximum: 50, message: "must be between 2 and 50 characters" },
@@ -22,6 +25,14 @@ class User < ApplicationRecord
                        confirmation: { message: "confirmation doesn't match" }
   validates :role, presence: { message: "can't be blank" },
                    inclusion: { in: %w[admin author reader], message: "is not valid" }
+
+  # Profile validations
+  validates :bio, length: { maximum: 500, message: "must be less than 500 characters" }
+  validates :location, length: { maximum: 100, message: "must be less than 100 characters" }
+  validates :website, format: { with: URI.regexp(%w[http https]), message: "must be a valid URL" }, allow_blank: true
+  validates :twitter, format: { with: /\A@?[a-zA-Z0-9_]+\z/, message: "must be a valid Twitter handle" }, allow_blank: true
+  validates :linkedin, format: { with: /\A[a-zA-Z0-9-]+\z/, message: "must be a valid LinkedIn username" }, allow_blank: true
+  validates :github, format: { with: /\A[a-zA-Z0-9-]+\z/, message: "must be a valid GitHub username" }, allow_blank: true
 
   # Set default role
   before_validation :set_default_role, on: :create
@@ -78,6 +89,40 @@ class User < ApplicationRecord
   # Display name
   def display_name
     name.present? ? name : email.split("@").first
+  end
+
+  # Profile methods
+  def avatar_url
+    if avatar.attached?
+      Rails.application.routes.url_helpers.rails_blob_path(avatar, only_path: true)
+    else
+      "https://ui-avatars.com/api/?name=#{display_name}&background=4f46e5&color=fff&size=200"
+    end
+  end
+
+  def full_bio
+    bio.present? ? bio : "No bio available yet."
+  end
+
+  def social_links
+    {
+      website: website,
+      twitter: twitter.present? ? "https://twitter.com/#{twitter.gsub('@', '')}" : nil,
+      linkedin: linkedin.present? ? "https://linkedin.com/in/#{linkedin}" : nil,
+      github: github.present? ? "https://github.com/#{github}" : nil
+    }.compact
+  end
+
+  def published_posts_count
+    blog_posts.published.count
+  end
+
+  def total_likes_received
+    blog_posts.joins(:likes).count
+  end
+
+  def total_comments_count
+    comments.approved.count
   end
 
   private
