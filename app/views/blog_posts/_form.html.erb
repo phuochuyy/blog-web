@@ -1,143 +1,177 @@
-<div>
-  <div>
-    <!-- Form Header -->
-    <div>
-      <h2>
-        <%= blog_post.persisted? ? "Edit Blog Post" : "Create New Blog Post" %>
-      </h2>
-      <p>
-        <%= blog_post.persisted? ? "Update your blog post content and settings" : "Share your story with the community" %>
-      </p>
-    </div>
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <!-- Form Header -->
+      <div class="text-center mb-4">
+        <h1 class="display-6 fw-bold text-dark mb-2">
+          <i class="bi bi-pencil-square me-3"></i>
+          <%= blog_post.persisted? ? "Edit Blog Post" : "Create New Blog Post" %>
+        </h1>
+        <p class="text-muted">
+          <%= blog_post.persisted? ? "Update your blog post content and settings" : "Share your story with the community" %>
+        </p>
+      </div>
 
-    <%= form_with(model: blog_post, class: "p-8 space-y-8") do |form| %>
-      <!-- Error Messages -->
-      <% if blog_post.errors.any? %>
-        <div>
-          <div>
-            
-            <h3>
-              <%= pluralize(blog_post.errors.count, "error") %> prohibited this blog post from being saved:
-            </h3>
-          </div>
-          <ul>
-            <% blog_post.errors.each do |error| %>
-              <li><%= error.full_message %></li>
+      <div class="card border-0 shadow-sm">
+        <div class="card-body p-5">
+          <%= form_with(model: blog_post, class: "needs-validation", novalidate: true) do |form| %>
+            <!-- Error Messages -->
+            <% if blog_post.errors.any? %>
+              <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+                <h4 class="alert-heading">
+                  <i class="bi bi-exclamation-triangle me-2"></i>
+                  <%= pluralize(blog_post.errors.count, "error") %> prohibited this blog post from being saved:
+                </h4>
+                <ul class="mb-0">
+                  <% blog_post.errors.each do |error| %>
+                    <li><%= error.full_message %></li>
+                  <% end %>
+                </ul>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+              </div>
             <% end %>
-          </ul>
-        </div>
-      <% end %>
 
-      <!-- Title Field -->
-      <div>
-        <%= form.label :title, class: "block text-sm font-semibold text-gray-700" do %>
-          Post Title <span>*</span>
-        <% end %>
-        <%= form.text_field :title, 
-            placeholder: "Enter an engaging title for your blog post...",
-            class: "w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200 #{'border-red-500 focus:ring-red-500' if blog_post.errors[:title].any?}" %>
-      </div>
-
-      <!-- Body Field -->
-      <div>
-        <%= form.label :body, class: "block text-sm font-semibold text-gray-700" do %>
-          Content <span>*</span>
-        <% end %>
-        <divborder-red-500' if blog_post.errors[:body].any?}">
-          <%= form.rich_textarea :body, 
-              placeholder: "Write your blog post content here...",
-              class: "w-full min-h-[400px] p-4 focus:outline-none" %>
-        </div>
-      </div>
-
-      <!-- Meta Description -->
-      <div>
-        <%= form.label :meta_description, class: "block text-sm font-semibold text-gray-700" do %>
-          Meta Description
-          <span>(for SEO - appears in search results)</span>
-        <% end %>
-        <%= form.textarea :meta_description, 
-            rows: 3,
-            placeholder: "Write a brief description of your blog post for search engines...",
-            class: "w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200 #{'border-red-500 focus:ring-red-500' if blog_post.errors[:meta_description].any?}" %>
-      </div>
-
-      <!-- Meta Title -->
-      <div>
-        <%= form.label :meta_title, class: "block text-sm font-semibold text-gray-700" do %>
-          Meta Title
-          <span>(for SEO - appears in browser tabs)</span>
-        <% end %>
-        <%= form.text_field :meta_title, 
-            placeholder: "SEO-friendly title for search engines...",
-            class: "w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200 #{'border-red-500 focus:ring-red-500' if blog_post.errors[:meta_title].any?}" %>
-      </div>
-
-      <!-- File Uploads -->
-      <div>
-        <!-- Banner Image -->
-        <div>
-          <%= form.label :banner_image, class: "block text-sm font-semibold text-gray-700" do %>
-            Banner Image
-            <span>(main image for your post)</span>
-          <% end %>
-          <div>
-            <%= form.file_field :banner_image, 
-                class: "hidden",
-                id: "banner_image_input",
-                onchange: "previewImage(this, 'banner_preview')" %>
-            <label for="banner_image_input">
-              
-              <p>Click to upload banner image</p>
-            </label>
-            <div id="banner_preview">
-              <img />
+            <!-- Title Field -->
+            <div class="mb-4">
+              <div class="form-floating">
+                <%= form.text_field :title, 
+                    class: "form-control", 
+                    id: "blog_post_title", 
+                    placeholder: "Enter an engaging title for your blog post...", 
+                    required: true %>
+                <%= form.label :title, "Post Title", for: "blog_post_title" %>
+                <div class="invalid-feedback">
+                  Please provide a valid title.
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
 
-        <!-- Meta Image -->
-        <div>
-          <%= form.label :meta_image, class: "block text-sm font-semibold text-gray-700" do %>
-            Meta Image
-            <span>(for social media sharing)</span>
-          <% end %>
-          <div>
-            <%= form.file_field :meta_image, 
-                class: "hidden",
-                id: "meta_image_input",
-                onchange: "previewImage(this, 'meta_preview')" %>
-            <label for="meta_image_input">
-              
-              <p>Click to upload meta image</p>
-            </label>
-            <div id="meta_preview">
-              <img />
+            <!-- Body Field -->
+            <div class="mb-4">
+              <label for="blog_post_body" class="form-label">
+                <i class="bi bi-file-text me-2"></i>Content <span class="text-danger">*</span>
+              </label>
+              <div class="border rounded p-3">
+                <%= form.rich_textarea :body, 
+                    placeholder: "Write your blog post content here...",
+                    class: "form-control",
+                    id: "blog_post_body",
+                    style: "min-height: 400px;" %>
+              </div>
+              <div class="invalid-feedback">
+                Please provide content for your blog post.
+              </div>
             </div>
-          </div>
+
+            <!-- Meta Description -->
+            <div class="mb-4">
+              <div class="form-floating">
+                <%= form.textarea :meta_description, 
+                    class: "form-control", 
+                    id: "blog_post_meta_description", 
+                    placeholder: "Write a brief description of your blog post for search engines...",
+                    style: "height: 100px;" %>
+                <%= form.label :meta_description, "Meta Description (for SEO)", for: "blog_post_meta_description" %>
+              </div>
+              <div class="form-text">
+                <i class="bi bi-info-circle me-1"></i>
+                This description appears in search results and helps with SEO.
+              </div>
+            </div>
+
+            <!-- Meta Title -->
+            <div class="mb-4">
+              <div class="form-floating">
+                <%= form.text_field :meta_title, 
+                    class: "form-control", 
+                    id: "blog_post_meta_title", 
+                    placeholder: "SEO-friendly title for search engines..." %>
+                <%= form.label :meta_title, "Meta Title (for SEO)", for: "blog_post_meta_title" %>
+              </div>
+              <div class="form-text">
+                <i class="bi bi-info-circle me-1"></i>
+                This title appears in browser tabs and search results.
+              </div>
+            </div>
+
+            <!-- File Uploads -->
+            <div class="row mb-4">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">
+                  <i class="bi bi-image me-2"></i>Banner Image
+                </label>
+                <div class="upload-area">
+                  <%= form.file_field :banner_image, 
+                      class: "form-control d-none",
+                      id: "banner_image_input",
+                      onchange: "previewImage(this, 'banner_preview')" %>
+                  <label for="banner_image_input" class="upload-label">
+                    <div class="text-center">
+                      <i class="bi bi-cloud-upload fs-1 text-muted"></i>
+                      <p class="text-muted mb-0">Click to upload banner image</p>
+                      <small class="text-muted">Main image for your post</small>
+                    </div>
+                  </label>
+                  <div id="banner_preview" class="d-none mt-3">
+                    <img class="img-fluid rounded" style="max-height: 200px;" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label class="form-label">
+                  <i class="bi bi-share me-2"></i>Meta Image
+                </label>
+                <div class="upload-area">
+                  <%= form.file_field :meta_image, 
+                      class: "form-control d-none",
+                      id: "meta_image_input",
+                      onchange: "previewImage(this, 'meta_preview')" %>
+                  <label for="meta_image_input" class="upload-label">
+                    <div class="text-center">
+                      <i class="bi bi-cloud-upload fs-1 text-muted"></i>
+                      <p class="text-muted mb-0">Click to upload meta image</p>
+                      <small class="text-muted">For social media sharing</small>
+                    </div>
+                  </label>
+                  <div id="meta_preview" class="d-none mt-3">
+                    <img class="img-fluid rounded" style="max-height: 200px;" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tags -->
+            <div class="mb-4">
+              <div class="form-floating">
+                <%= form.textarea :tags, 
+                    class: "form-control", 
+                    id: "blog_post_tags", 
+                    placeholder: "technology, programming, web development, tutorial...",
+                    style: "height: 80px;" %>
+                <%= form.label :tags, "Tags (comma-separated keywords)", for: "blog_post_tags" %>
+              </div>
+              <div class="form-text">
+                <i class="bi bi-info-circle me-1"></i>
+                Separate tags with commas. These help readers find your post.
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="d-flex gap-3 justify-content-end pt-4 border-top">
+              <%= link_to blog_posts_path, class: "btn btn-outline-secondary" do %>
+                <i class="bi bi-arrow-left me-2"></i>Cancel
+              <% end %>
+              <%= form.submit blog_post.persisted? ? "Update Post" : "Create Post", 
+                  class: "btn btn-primary btn-lg" do %>
+                <i class="bi bi-check-circle me-2"></i>
+                <%= blog_post.persisted? ? "Update Post" : "Create Post" %>
+              <% end %>
+            </div>
+          <% end %>
         </div>
       </div>
-
-      <!-- Tags -->
-      <div>
-        <%= form.label :tags, class: "block text-sm font-semibold text-gray-700" do %>
-          Tags
-          <span>(comma-separated keywords)</span>
-        <% end %>
-        <%= form.textarea :tags, 
-            rows: 2,
-            placeholder: "technology, programming, web development, tutorial...",
-            class: "w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all duration-200 #{'border-red-500 focus:ring-red-500' if blog_post.errors[:tags].any?}" %>
-      </div>
-
-      <!-- Submit Button -->
-      <div>
-        <%= link_to "Cancel", blog_posts_path, 
-            class: "px-6 py-3 text-gray-600 hover:text-gray-800 font-medium transition-colors duration-200" %>
-        <%= form.submit blog_post.persisted? ? "Update Post" : "Create Post", 
-            class: "px-8 py-3 bg-primary hover:bg-primary-hover text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200" %>
-      </div>
-    <% end %>
+    </div>
   </div>
 </div>
 
@@ -151,11 +185,52 @@ function previewImage(input, previewId) {
     const reader = new FileReader();
     reader.onload = function(e) {
       previewImg.src = e.target.result;
-      preview.classList.remove('hidden');
+      preview.classList.remove('d-none');
     };
     reader.readAsDataURL(file);
   } else {
-    preview.classList.add('hidden');
+    preview.classList.add('d-none');
   }
 }
+
+// Bootstrap form validation
+(function() {
+  'use strict';
+  window.addEventListener('load', function() {
+    var forms = document.getElementsByClassName('needs-validation');
+    var validation = Array.prototype.filter.call(forms, function(form) {
+      form.addEventListener('submit', function(event) {
+        if (form.checkValidity() === false) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+        form.classList.add('was-validated');
+      }, false);
+    });
+  }, false);
+})();
 </script>
+
+<style>
+.upload-area {
+  border: 2px dashed #dee2e6;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.upload-area:hover {
+  border-color: #6366f1;
+  background-color: #f8fafc;
+}
+
+.upload-label {
+  display: block;
+  padding: 2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.upload-label:hover {
+  background-color: #f8fafc;
+}
+</style>

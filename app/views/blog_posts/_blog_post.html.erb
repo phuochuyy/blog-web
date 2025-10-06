@@ -1,78 +1,74 @@
-<article class="blog-post-card">
+<div class="card h-100 shadow-sm">
   <!-- Image Container -->
-  <div>
+  <div class="position-relative">
     <% if blog_post.banner_image.attached? %>
-      <%= image_tag blog_post.banner_image, class: "blog-post-image" %>
+      <%= image_tag blog_post.banner_image, class: "card-img-top", style: "height: 200px; object-fit: cover;" %>
     <% else %>
-      <%= image_tag "books.jpg", class: "blog-post-image" %>
+      <%= image_tag "books.jpg", class: "card-img-top", style: "height: 200px; object-fit: cover;" %>
     <% end %>
     
     <!-- Author Badge -->
-    <div style="position: absolute; top: 16px; left: 16px;">
-      <div style="display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.9); padding: 8px 12px; border-radius: 20px; backdrop-filter: blur(10px);">
-        <div style="width: 24px; height: 24px; background-color: #4f46e5; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 12px;">
+    <div class="position-absolute top-0 start-0 m-3">
+      <div class="d-flex align-items-center gap-2 bg-white bg-opacity-90 px-3 py-2 rounded-pill" style="backdrop-filter: blur(10px);">
+        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 24px; height: 24px; font-size: 12px; font-weight: bold;">
           <%= blog_post.user.display_name.first.upcase %>
         </div>
-        <span style="font-size: 14px; font-weight: 600; color: #374151;"><%= blog_post.user.display_name %></span>
+        <span class="small fw-semibold text-dark"><%= blog_post.user.display_name %></span>
       </div>
     </div>
     
     <!-- Read More Button -->
-    <div style="position: absolute; bottom: 16px; right: 16px;">
-      <%= link_to blog_post, class: "btn btn-primary" do %>
+    <div class="position-absolute bottom-0 end-0 m-3">
+      <%= link_to blog_post, class: "btn btn-primary btn-sm" do %>
         Read More
       <% end %>
     </div>
   </div>
 
-  <!-- Content -->
-  <div class="blog-post-content">
-    <h3 class="blog-post-title">
-      <%= link_to blog_post.title, blog_post, style: "text-decoration: none; color: inherit;" %>
-    </h3>
+  <!-- Card Body -->
+  <div class="card-body d-flex flex-column">
+    <!-- Title -->
+    <h5 class="card-title">
+      <%= link_to blog_post.title, blog_post, class: "text-decoration-none text-dark" %>
+    </h5>
     
+    <!-- Excerpt -->
     <% if blog_post.meta_description.present? %>
-      <p class="blog-post-excerpt">
-        <%= blog_post.meta_description %>
+      <p class="card-text text-muted small flex-grow-1">
+        <%= truncate(blog_post.meta_description, length: 120) %>
       </p>
     <% end %>
     
     <!-- Tags -->
     <% if blog_post.tags.present? %>
-      <div style="margin-bottom: 16px;">
-        <% blog_post.tags.split(',').first(3).each do |tag| %>
-          <span style="display: inline-block; background-color: #f3f4f6; color: #6b7280; padding: 4px 8px; border-radius: 4px; font-size: 12px; margin-right: 8px; margin-bottom: 4px;">
-            #<%= tag.strip %>
+      <div class="mb-3">
+        <% blog_post.tags.first(3).each do |tag| %>
+          <span class="badge bg-light text-dark me-1">
+            #<%= tag.name %>
           </span>
         <% end %>
       </div>
     <% end %>
     
     <!-- Footer -->
-    <div class="blog-post-meta">
-      <div>
-        <span class="blog-post-date"><%= blog_post.created_at.strftime("%b %d, %Y") %></span>
-      </div>
-      
-      <div class="blog-post-stats">
+    <div class="d-flex justify-content-between align-items-center mt-auto">
+      <div class="d-flex gap-3">
         <!-- Like Button -->
         <%= render 'likes/like_button', blog_post: blog_post %>
         
-        <!-- Comments Count -->
-        <div class="blog-post-stat">
-          <span>💬</span>
-          <span><%= blog_post.approved_comments.count %></span>
-        </div>
-        
-        <!-- Views Count -->
-        <div class="blog-post-stat">
-          <span>👁️</span>
-          <span><%= blog_post.view_count %></span>
-        </div>
+        <small class="text-muted">
+          💬 <%= blog_post.approved_comments.count %>
+        </small>
+        <small class="text-muted">
+          👁️ <%= blog_post.view_count %>
+        </small>
       </div>
+      <small class="text-muted">
+        <%= blog_post.created_at.strftime("%b %d, %Y") %>
+      </small>
     </div>
   </div>
-</article>
+</div>
 
 <!--<div id="<%#= dom_id blog_post %>">
   <div>

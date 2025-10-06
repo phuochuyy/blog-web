@@ -1,37 +1,57 @@
-<article class="blog-post-card">
-  <!-- Image Container -->
-  <div>
+<div class="card h-100 shadow-sm">
+  <!-- Image -->
+  <div class="position-relative">
     <% if blog_post.banner_image.attached? %>
-      <%= image_tag blog_post.banner_image, class: "blog-post-image" %>
+      <%= image_tag blog_post.banner_image, class: "card-img-top", style: "height: 200px; object-fit: cover;" %>
     <% else %>
-      <%= image_tag "books.jpg", class: "blog-post-image" %>
+      <%= image_tag "books.jpg", class: "card-img-top", style: "height: 200px; object-fit: cover;" %>
     <% end %>
     
-    <!-- Read More Button -->
-    <div style="position: absolute; bottom: 16px; right: 16px;">
-      <%= link_to blog_post, class: "btn btn-primary" do %>
-        Read More
+    <!-- Category Badge -->
+    <% if blog_post.category.present? %>
+      <span class="badge bg-primary position-absolute top-0 start-0 m-3">
+        <%= blog_post.category.name %>
+      </span>
+    <% end %>
+    
+    <!-- Read More Overlay -->
+    <div class="position-absolute top-50 start-50 translate-middle">
+      <%= link_to blog_post, class: "btn btn-light btn-sm opacity-75" do %>
+        📖 Read More
       <% end %>
     </div>
   </div>
 
-  <!-- Content -->
-  <div class="blog-post-content">
-    <h3 class="blog-post-title">
-      <%= link_to blog_post.title, blog_post, style: "text-decoration: none; color: inherit;" %>
-    </h3>
+  <!-- Card Body -->
+  <div class="card-body d-flex flex-column">
+    <!-- Title -->
+    <h5 class="card-title">
+      <%= link_to blog_post.title, blog_post, class: "text-decoration-none text-dark" %>
+    </h5>
     
+    <!-- Meta Info -->
+    <div class="d-flex align-items-center mb-2">
+      <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px; font-size: 12px;">
+        <%= blog_post.user.display_name.first.upcase %>
+      </div>
+      <div>
+        <div class="fw-bold small"><%= blog_post.user.display_name %></div>
+        <div class="text-muted small"><%= blog_post.created_at.strftime("%b %d, %Y") %></div>
+      </div>
+    </div>
+    
+    <!-- Excerpt -->
     <% if blog_post.meta_description.present? %>
-      <p class="blog-post-excerpt">
-        <%= blog_post.meta_description %>
+      <p class="card-text text-muted small flex-grow-1">
+        <%= truncate(blog_post.meta_description, length: 120) %>
       </p>
     <% end %>
     
     <!-- Tags -->
     <% if blog_post.tags.present? %>
-      <div style="margin-bottom: 16px;">
+      <div class="mb-3">
         <% blog_post.tags.split(',').first(3).each do |tag| %>
-          <span style="display: inline-block; background-color: #f3f4f6; color: #6b7280; padding: 4px 8px; border-radius: 4px; font-size: 12px; margin-right: 8px; margin-bottom: 4px;">
+          <span class="badge bg-light text-dark me-1">
             #<%= tag.strip %>
           </span>
         <% end %>
@@ -39,27 +59,19 @@
     <% end %>
     
     <!-- Footer -->
-    <div class="blog-post-meta">
-      <div>
-        <span class="blog-post-date"><%= blog_post.created_at.strftime("%b %d, %Y") %></span>
-      </div>
-      
-      <div class="blog-post-stats">
+    <div class="d-flex justify-content-between align-items-center mt-auto">
+      <div class="d-flex gap-3">
         <!-- Like Button -->
         <%= render 'likes/like_button', blog_post: blog_post %>
         
-        <!-- Comments Count -->
-        <div class="blog-post-stat">
-          <span>💬</span>
-          <span><%= blog_post.approved_comments.count %></span>
-        </div>
-        
-        <!-- Views Count -->
-        <div class="blog-post-stat">
-          <span>👁️</span>
-          <span><%= blog_post.view_count %></span>
-        </div>
+        <small class="text-muted">
+          💬 <%= blog_post.approved_comments.count %>
+        </small>
+        <small class="text-muted">
+          👁️ <%= blog_post.view_count %>
+        </small>
       </div>
+      <small class="text-muted">⏱️ 5 min</small>
     </div>
   </div>
-</article>
+</div>

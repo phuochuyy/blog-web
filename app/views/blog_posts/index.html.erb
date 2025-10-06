@@ -1,86 +1,81 @@
 <% content_for :title, "Blog Posts - BlogHub" %>
 
 <!-- Hero Section -->
-<div class="hero">
+<section class="bg-primary text-white py-5" style="background: linear-gradient(135deg, #1e3a8a 0%, #3730a3 25%, #7c3aed 50%, #c026d3 75%, #dc2626 100%); min-height: 80vh;">
   <div class="container">
-    <h1>
-      Discover Amazing Stories
-    </h1>
-    <p>
-      Explore a world of knowledge, insights, and inspiration through our curated collection of blog posts. 
-      Join our community of writers and readers sharing their stories.
-    </p>
-    
-    <div class="hero-buttons">
-      <% if user_signed_in? && current_user.can_create_posts? %>
-        <%= link_to new_blog_post_path, class: "btn btn-primary", data: { turbo_prefetch: false } do %>
-          Create New Post
-        <% end %>
-      <% end %>
-      
-      <a href="#blog-posts" class="btn btn-secondary">
-        Explore Posts
-      </a>
-    </div>
-    
-    <!-- Stats -->
-    <div class="stats">
-      <div class="stat-item">
-        <div class="stat-number">
-          <%= @blog_posts.count %>
+    <div class="row justify-content-center text-center">
+      <div class="col-lg-8">
+        <!-- Badge -->
+        <div class="mb-4">
+          <span class="badge bg-light text-dark fs-6 px-3 py-2">
+            📝 Welcome to Blog
+          </span>
         </div>
-        <div class="stat-label">Blog Posts</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-number">
-          <%= User.count %>
+        
+        <!-- Main Title -->
+        <h1 class="display-4 fw-bold mb-4">
+          Discover Amazing
+          <span class="text-warning">Stories & Ideas</span>
+        </h1>
+        
+        <!-- Description -->
+        <p class="lead mb-5">
+          Join our vibrant community of writers and readers. Explore insightful articles, 
+          share your knowledge, and connect with like-minded individuals.
+        </p>
+        
+        <!-- Action Buttons -->
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+          <% if user_signed_in? && current_user.can_create_posts? %>
+            <%= link_to new_blog_post_path, class: "btn btn-light btn-lg px-4", data: { turbo_prefetch: false } do %>
+              ✍️ Start Writing
+            <% end %>
+          <% else %>
+            <%= link_to new_user_registration_path, class: "btn btn-light btn-lg px-4" do %>
+              👤 Join Community
+            <% end %>
+          <% end %>
+          
+          <a href="#blog-posts" class="btn btn-outline-light btn-lg px-4">
+            📚 Explore Stories
+          </a>
         </div>
-        <div class="stat-label">Writers</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-number">
-          <%= User.where(role: 'admin').count %>
-        </div>
-        <div class="stat-label">Admins</div>
-      </div>
-    </div>
-    
-    <!-- RSS Feeds -->
-    <div>
-      <div>Stay updated with our RSS feeds</div>
-      <div>
-        <%= link_to feeds_posts_path, class: "btn btn-secondary" do %>
-          Latest Posts
-        <% end %>
-        <%= link_to feeds_comments_path, class: "btn btn-secondary" do %>
-          Latest Comments
-        <% end %>
       </div>
     </div>
   </div>
-</div>
+</section>
 
 <!-- Search and Filter Section -->
-<div class="search-section">
+<section class="py-5 bg-light">
   <div class="container">
-    <%= form_with url: blog_posts_path, method: :get, local: true, class: "search-form" do |form| %>
+    <div class="row justify-content-center mb-4">
+      <div class="col-lg-8 text-center">
+        <h2 class="h3 fw-bold">Find Your Perfect Read</h2>
+        <p class="text-muted">Search through our collection of amazing stories</p>
+      </div>
+    </div>
+    
+    <%= form_with url: blog_posts_path, method: :get, local: true, class: "row g-3 justify-content-center" do |form| %>
       <!-- Search Input -->
-      <div class="form-group">
-        <%= form.text_field "q[title_or_body_cont]", 
-              placeholder: "Search posts...", 
-              value: params.dig(:q, :title_or_body_cont),
-              class: "form-input" %>
+      <div class="col-md-6">
+        <div class="input-group">
+          <span class="input-group-text">🔍</span>
+          <%= form.text_field "q[title_or_body_cont]", 
+                placeholder: "Search posts, authors, or topics...", 
+                value: params.dig(:q, :title_or_body_cont),
+                class: "form-control" %>
+        </div>
       </div>
       
       <!-- Author Filter -->
-      <div class="form-group">
+      <div class="col-md-2">
         <%= form.select :author, 
               options_for_select([["All Authors", ""]] + @authors.map { |author| [author, author] }, params[:author]),
               {}, { class: "form-select" } %>
       </div>
       
       <!-- Date Filter -->
-      <div class="form-group">
+      <div class="col-md-2">
         <%= form.select :date,
               options_for_select([
                 ["All Time", ""],
@@ -93,8 +88,7 @@
       </div>
       
       <!-- Sort Options -->
-      <div class="form-group">
-        <label class="form-label">Sort by:</label>
+      <div class="col-md-2">
         <%= form.select :sort,
               options_for_select([
                 ["Latest", ""],
@@ -105,92 +99,257 @@
               {}, { class: "form-select" } %>
       </div>
       
-      <!-- Action Buttons -->
-      <div class="search-actions">
-        <%= form.submit "Search", class: "btn btn-primary" %>
-        <%= link_to "Clear", blog_posts_path, class: "btn btn-cancel" %>
+      <!-- Search Buttons -->
+      <div class="col-12 text-center">
+        <%= form.submit "Search", class: "btn btn-primary me-2" %>
+        <%= link_to "Clear", blog_posts_path, class: "btn btn-outline-secondary" %>
       </div>
     <% end %>
   </div>
-</div>
+</section>
 
 <!-- Blog Posts Section -->
-<div id="blog-posts">
-  <div>
-    <h2>
-      <% if params.dig(:q, :title_or_body_cont).present? %>
-        Search Results
-      <% else %>
-        Latest Blog Posts
-      <% end %>
-    </h2>
-    <p>
-      <% if params.dig(:q, :title_or_body_cont).present? %>
-        Found <%= @blog_posts.total_count %> results for "<%= params.dig(:q, :title_or_body_cont) %>"
-      <% else %>
-        Stay updated with our latest articles, insights, and stories from our amazing community of writers
-      <% end %>
-    </p>
-  </div>
+<section id="blog-posts" class="py-5">
+  <div class="container">
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-8 text-center">
+        <h2 class="h3 fw-bold">
+          <% if params.dig(:q, :title_or_body_cont).present? %>
+            🔍 Search Results
+          <% else %>
+            📚 Latest Stories
+          <% end %>
+        </h2>
+        <p class="text-muted">
+          <% if params.dig(:q, :title_or_body_cont).present? %>
+            Found <span class="badge bg-primary"><%= @blog_posts.total_count %></span> results for "<span class="fw-bold"><%= params.dig(:q, :title_or_body_cont) %></span>"
+          <% else %>
+            Stay updated with our latest articles, insights, and stories from our amazing community of writers
+          <% end %>
+        </p>
+      </div>
+    </div>
 
   <% if @blog_posts.any? %>
-    <div class="blog-posts-grid">
+    <div class="row g-4">
       <% @blog_posts.each do |blog_post| %>
-        <%= render blog_post %>
+        <div class="col-lg-4 col-md-6">
+          <%= render blog_post %>
+        </div>
       <% end %>
     </div>
     
     <!-- Pagination -->
-    <div>
-      <% if @blog_posts.respond_to?(:current_page) %>
-        <div>
+    <div class="row justify-content-center mt-5">
+      <div class="col-auto">
+        <% if @blog_posts.respond_to?(:current_page) %>
           <%= paginate @blog_posts, 
                 params: { 
                   q: params[:q], 
                   author: params[:author], 
                   date: params[:date], 
                   sort: params[:sort] 
-                } %>
-        </div>
-        
-        <div>
-          Showing <%= @blog_posts.offset_value + 1 %> to <%= [@blog_posts.offset_value + @blog_posts.limit_value, @blog_posts.total_count].min %> 
-          of <%= @blog_posts.total_count %> results
-        </div>
-      <% end %>
+                },
+                theme: 'bootstrap' %>
+          
+          <div class="text-center mt-3">
+            <small class="text-muted">
+              Showing <%= @blog_posts.offset_value + 1 %> to <%= [@blog_posts.offset_value + @blog_posts.limit_value, @blog_posts.total_count].min %> 
+              of <%= @blog_posts.total_count %> results
+            </small>
+          </div>
+        <% end %>
+      </div>
     </div>
   <% else %>
-    <div>
-      <div>
-        No blog posts yet
+    <div class="row justify-content-center">
+      <div class="col-lg-6 text-center">
+        <div class="py-5">
+          <div class="mb-4">
+            <span class="display-1 text-muted">📝</span>
+          </div>
+          <h3 class="h4 fw-bold mb-3">No blog posts yet</h3>
+          <p class="text-muted mb-4">
+            Be the first to share your story with the community! Your voice matters.
+          </p>
+          <% if user_signed_in? && current_user.can_create_posts? %>
+            <%= link_to new_blog_post_path, class: "btn btn-primary btn-lg", data: { turbo_prefetch: false } do %>
+              Create First Post
+            <% end %>
+          <% else %>
+            <%= link_to new_user_session_path, class: "btn btn-primary btn-lg" do %>
+              Sign In to Create Post
+            <% end %>
+          <% end %>
+        </div>
       </div>
-      <h3>No blog posts yet</h3>
-      <p>
-        Be the first to share your story with the community! Your voice matters.
-      </p>
-      <% if user_signed_in? && current_user.can_create_posts? %>
-        <%= link_to new_blog_post_path, data: { turbo_prefetch: false } do %>
-          Create First Post
-        <% end %>
-      <% end %>
     </div>
   <% end %>
-</div>
-<!--  <div id="blog_posts">-->
-<%# if @blog_posts.any? %>
-<%# @blog_posts.each do |blog_post| %>
-  <!--        <div>-->
-  <%#= render blog_post %>
-  <!--          <div>-->
-  <%#= link_to "Show", blog_post, class: "rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-  <%#= link_to "Edit", edit_blog_post_path(blog_post), class: "rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-  <!--            <div>-->
-  <%#= button_to "Destroy", blog_post, method: :delete, class: "rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 font-medium cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
-  <!--            </div>
+  </div>
+</section>
+
+<!-- Footer Section -->
+<footer class="bg-dark text-white py-5">
+  <div class="container">
+    <!-- Main Footer Content -->
+    <div class="row g-4 mb-5">
+      <!-- Brand Section -->
+      <div class="col-lg-4 col-md-6">
+        <div class="mb-4">
+          <div class="d-flex align-items-center mb-3">
+            <span class="fs-2 me-2">📝</span>
+            <h4 class="fw-bold mb-0">Blog</h4>
+          </div>
+          <p class="text-light mb-4">
+            A vibrant community where writers and readers come together to share knowledge, 
+            insights, and stories that inspire and educate.
+          </p>
+          <div class="d-flex gap-3">
+            <a href="#" class="btn btn-outline-light btn-sm rounded-circle" aria-label="Twitter">
+              🐦
+            </a>
+            <a href="#" class="btn btn-outline-light btn-sm rounded-circle" aria-label="Facebook">
+              📘
+            </a>
+            <a href="#" class="btn btn-outline-light btn-sm rounded-circle" aria-label="LinkedIn">
+              💼
+            </a>
+            <a href="#" class="btn btn-outline-light btn-sm rounded-circle" aria-label="GitHub">
+              🐙
+            </a>
           </div>
         </div>
-      <%# end %>-->
-  <%# else %>
-  <!--      <p>No blog posts found.</p>-->
-  <%# end %>
-  <!--  </div>--> 
+      </div>
+      
+      <!-- Platform Links -->
+      <div class="col-lg-2 col-md-6">
+        <h6 class="fw-bold mb-3">Platform</h6>
+        <ul class="list-unstyled">
+          <li class="mb-2">
+            <%= link_to "Home", root_path, class: "text-light text-decoration-none" %>
+          </li>
+          <li class="mb-2">
+            <%= link_to "Blog Posts", blog_posts_path, class: "text-light text-decoration-none" %>
+          </li>
+          <li class="mb-2">
+            <%= link_to "Authors", users_path, class: "text-light text-decoration-none" %>
+          </li>
+          <li class="mb-2">
+            <%= link_to "Categories", "#", class: "text-light text-decoration-none" %>
+          </li>
+        </ul>
+      </div>
+      
+      <!-- Community Links -->
+      <div class="col-lg-2 col-md-6">
+        <h6 class="fw-bold mb-3">Community</h6>
+        <ul class="list-unstyled">
+          <% if user_signed_in? %>
+            <li class="mb-2">
+              <%= link_to "My Profile", user_path(current_user), class: "text-light text-decoration-none" %>
+            </li>
+            <li class="mb-2">
+              <%= link_to "Create Post", new_blog_post_path, class: "text-light text-decoration-none" %>
+            </li>
+            <li class="mb-2">
+              <%= link_to "Settings", edit_user_registration_path, class: "text-light text-decoration-none" %>
+            </li>
+          <% else %>
+            <li class="mb-2">
+              <%= link_to "Sign In", new_user_session_path, class: "text-light text-decoration-none" %>
+            </li>
+            <li class="mb-2">
+              <%= link_to "Sign Up", new_user_registration_path, class: "text-light text-decoration-none" %>
+            </li>
+          <% end %>
+          <li class="mb-2">
+            <%= link_to "Help Center", "#", class: "text-light text-decoration-none" %>
+          </li>
+        </ul>
+      </div>
+      
+      <!-- Resources Links -->
+      <div class="col-lg-2 col-md-6">
+        <h6 class="fw-bold mb-3">Resources</h6>
+        <ul class="list-unstyled">
+          <li class="mb-2">
+            <%= link_to "RSS Feed", feeds_posts_path, class: "text-light text-decoration-none" %>
+          </li>
+          <li class="mb-2">
+            <%= link_to "Comments Feed", feeds_comments_path, class: "text-light text-decoration-none" %>
+          </li>
+          <li class="mb-2">
+            <%= link_to "API Documentation", "#", class: "text-light text-decoration-none" %>
+          </li>
+          <li class="mb-2">
+            <%= link_to "Developer Guide", "#", class: "text-light text-decoration-none" %>
+          </li>
+        </ul>
+      </div>
+      
+      <!-- Company Links -->
+      <div class="col-lg-2 col-md-6">
+        <h6 class="fw-bold mb-3">Company</h6>
+        <ul class="list-unstyled">
+          <li class="mb-2">
+            <%= link_to "About Us", "#", class: "text-light text-decoration-none" %>
+          </li>
+          <li class="mb-2">
+            <%= link_to "Contact", "#", class: "text-light text-decoration-none" %>
+          </li>
+          <li class="mb-2">
+            <%= link_to "Privacy Policy", "#", class: "text-light text-decoration-none" %>
+          </li>
+          <li class="mb-2">
+            <%= link_to "Terms of Service", "#", class: "text-light text-decoration-none" %>
+          </li>
+        </ul>
+      </div>
+    </div>
+    
+    <!-- Newsletter Section -->
+    <div class="row mb-4">
+      <div class="col-lg-8 mx-auto">
+        <div class="bg-primary rounded p-4 text-center">
+          <h5 class="fw-bold mb-2">Stay Updated</h5>
+          <p class="mb-3">Get the latest articles and updates delivered to your inbox.</p>
+          <form class="row g-2 justify-content-center">
+            <div class="col-md-6">
+              <input type="email" class="form-control" placeholder="Enter your email" required>
+            </div>
+            <div class="col-md-3">
+              <button type="submit" class="btn btn-light w-100">
+                📧 Subscribe
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Footer Bottom -->
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <p class="mb-0 text-light">
+          &copy; <%= Date.current.year %> Blog. All rights reserved.
+        </p>
+      </div>
+      <div class="col-md-6">
+        <div class="d-flex justify-content-md-end gap-4 mt-3 mt-md-0">
+          <div class="text-center">
+            <div class="fw-bold fs-5"><%= @blog_posts.count %></div>
+            <small class="text-light">Articles</small>
+          </div>
+          <div class="text-center">
+            <div class="fw-bold fs-5"><%= User.count %></div>
+            <small class="text-light">Writers</small>
+          </div>
+          <div class="text-center">
+            <div class="fw-bold fs-5"><%= Like.count %></div>
+            <small class="text-light">Likes</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

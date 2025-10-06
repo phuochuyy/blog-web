@@ -1,150 +1,167 @@
-<% content_for :title, "#{@blog_post.title} - BlogHub" %>
+<% content_for :title, "#{@blog_post.title} - Blog" %>
 
 <!-- Hero Section -->
-<div>
-  <div></div>
-  <div>
-    <div>
-      <h1>
-        <%= @blog_post.title %>
-      </h1>
-      
-      <div>
-        <div>
-          <div>
-            <span><%= @blog_post.user.display_name.first.upcase %></span>
+<div class="bg-gradient-primary text-white py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="text-center">
+          <h1 class="display-4 fw-bold mb-4">
+            <%= @blog_post.title %>
+          </h1>
+          
+          <div class="d-flex flex-wrap justify-content-center align-items-center gap-4 mb-4">
+            <div class="d-flex align-items-center">
+              <div class="user-avatar me-3">
+                <%= @blog_post.user.display_name.first.upcase %>
+              </div>
+              <span class="text-white-50">By <%= @blog_post.user.display_name %></span>
+            </div>
+            
+            <div class="d-flex align-items-center text-white-50">
+              <i class="bi bi-calendar3 me-2"></i>
+              <span><%= @blog_post.created_at.strftime("%B %d, %Y") %></span>
+            </div>
+            
+            <div class="d-flex align-items-center text-white-50">
+              <i class="bi bi-eye me-2"></i>
+              <span><%= @blog_post.view_count %> views</span>
+            </div>
           </div>
-          <span>By <%= @blog_post.user.display_name %></span>
-        </div>
-        
-        <div>
           
-          <span><%= @blog_post.created_at.strftime("%B %d, %Y") %></span>
-        </div>
-        
-        <div>
-          
-          <span><%= @blog_post.view_count %> views</span>
+          <% if @blog_post.meta_description.present? %>
+            <p class="lead text-white-50">
+              <%= @blog_post.meta_description %>
+            </p>
+          <% end %>
         </div>
       </div>
-      
-      <% if @blog_post.meta_description.present? %>
-        <p>
-          <%= @blog_post.meta_description %>
-        </p>
-      <% end %>
     </div>
   </div>
 </div>
 
 <!-- Content Section -->
-<div>
-  <article>
-    <!-- Banner Image -->
-    <% if @blog_post.banner_image.attached? %>
-      <div>
-        <%= image_tag @blog_post.banner_image, class: "w-full h-96 object-cover" %>
-      </div>
-    <% end %>
-    
-    <!-- Tags -->
-    <% if @blog_post.tags.present? %>
-      <div>
-        <% @blog_post.tags.split(',').each do |tag| %>
-          <span>
-            #<%= tag.strip %>
-          </span>
-        <% end %>
-      </div>
-    <% end %>
-    
-    <!-- Blog Content -->
-    <div>
-      <%= @blog_post.body %>
-    </div>
-  </article>
-  
-  <!-- Action Buttons -->
-  <div>
-    <div>
-      <div>
-        <%= link_to blog_posts_path, class: "inline-flex items-center px-6 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium rounded-lg transition-all duration-200" do %>
-          
-          Back to Posts
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <article class="card border-0 shadow-sm">
+        <!-- Banner Image -->
+        <% if @blog_post.banner_image.attached? %>
+          <div class="card-img-top">
+            <%= image_tag @blog_post.banner_image, class: "img-fluid", style: "width: 100%; height: 400px; object-fit: cover;" %>
+          </div>
         <% end %>
         
-        <!-- Like Button -->
-        <%= render 'likes/like_button', blog_post: @blog_post %>
-      </div>
-      
-      <% if user_signed_in? && (current_user.can_edit_post?(@blog_post) || current_user.can_delete_post?(@blog_post)) %>
-        <div>
-          <% if current_user.can_edit_post?(@blog_post) %>
-            <%= link_to edit_blog_post_path(@blog_post), class: "inline-flex items-center px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg shadow-sm hover:shadow-md transition-all duration-200" do %>
-              
-              Edit Post
-            <% end %>
+        <div class="card-body p-5">
+          <!-- Tags -->
+          <% if @blog_post.tags.present? %>
+            <div class="d-flex flex-wrap gap-2 mb-4">
+              <% @blog_post.tags.split(',').each do |tag| %>
+                <span class="badge bg-light text-dark px-3 py-2">
+                  <i class="bi bi-tag me-1"></i><%= tag.strip %>
+                </span>
+              <% end %>
+            </div>
           <% end %>
           
-          <% if current_user.can_delete_post?(@blog_post) %>
-            <%= button_to @blog_post, method: :delete, 
-                class: "inline-flex items-center px-6 py-3 bg-red-600 hover:bg-red-700 text-white font-medium rounded-lg shadow-sm hover:shadow-md transition-all duration-200", 
-                data: { turbo_confirm: "Are you sure you want to delete this post? This action cannot be undone." } do %>
-              
-              Delete Post
-            <% end %>
-          <% end %>
+          <!-- Blog Content -->
+          <div class="blog-content">
+            <%= @blog_post.body %>
+          </div>
         </div>
-      <% end %>
+      </article>
+    </div>
+  </div>
+  
+  <!-- Action Buttons -->
+  <div class="row justify-content-center mt-4">
+    <div class="col-lg-10">
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div class="d-flex align-items-center gap-3">
+              <%= link_to blog_posts_path, class: "btn btn-outline-secondary" do %>
+                <i class="bi bi-arrow-left me-2"></i>Back to Posts
+              <% end %>
+              
+              <!-- Like Button -->
+              <%= render 'likes/like_button', blog_post: @blog_post %>
+            </div>
+            
+            <% if user_signed_in? && (current_user.can_edit_post?(@blog_post) || current_user.can_delete_post?(@blog_post)) %>
+              <div class="d-flex align-items-center gap-3">
+                <% if current_user.can_edit_post?(@blog_post) %>
+                  <%= link_to edit_blog_post_path(@blog_post), class: "btn btn-primary" do %>
+                    <i class="bi bi-pencil-square me-2"></i>Edit Post
+                  <% end %>
+                <% end %>
+                
+                <% if current_user.can_delete_post?(@blog_post) %>
+                  <%= button_to @blog_post, method: :delete, 
+                      class: "btn btn-outline-danger", 
+                      data: { turbo_confirm: "Are you sure you want to delete this post? This action cannot be undone." } do %>
+                    <i class="bi bi-trash me-2"></i>Delete Post
+                  <% end %>
+                <% end %>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
 
 <!-- Comments Section -->
-<div>
-  <div>
-    <div>
-      <h2>
-        Comments (<%= @blog_post.approved_comments.count %>)
-      </h2>
-      
-      <% if user_signed_in? %>
-        <%= link_to new_blog_post_comment_path(@blog_post), 
-              class: "inline-flex items-center px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-lg shadow-sm hover:shadow-md transition-all duration-200" do %>
-          
-          Add Comment
-        <% end %>
-      <% end %>
-    </div>
-    
-    <!-- Comments List -->
-    <div id="comments_list">
-      <% if @blog_post.approved_comments.top_level.any? %>
-        <% @blog_post.approved_comments.top_level.includes(:user, :replies).order(:created_at).each do |comment| %>
-          <%= render 'comments/comment', comment: comment %>
-        <% end %>
-      <% else %>
-        <div>
-          <div>
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-light">
+          <div class="d-flex justify-content-between align-items-center">
+            <h3 class="card-title mb-0">
+              <i class="bi bi-chat-dots me-2"></i>Comments (<%= @blog_post.approved_comments.count %>)
+            </h3>
             
+            <% if user_signed_in? %>
+              <%= link_to new_blog_post_comment_path(@blog_post), 
+                    class: "btn btn-primary btn-sm" do %>
+                <i class="bi bi-plus-circle me-2"></i>Add Comment
+              <% end %>
+            <% end %>
           </div>
-          <h3>No comments yet</h3>
-          <p>Be the first to share your thoughts!</p>
-          <% if user_signed_in? %>
-            <%= link_to new_blog_post_comment_path(@blog_post), 
-                  class: "inline-flex items-center px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg shadow-sm hover:shadow-md transition-all duration-200" do %>
-              
-              Write First Comment
-            <% end %>
-          <% else %>
-            <%= link_to new_user_session_path, 
-                  class: "inline-flex items-center px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg shadow-sm hover:shadow-md transition-all duration-200" do %>
-              
-              Login to Comment
-            <% end %>
-          <% end %>
         </div>
-      <% end %>
+        
+        <div class="card-body">
+          <!-- Comments List -->
+          <div id="comments_list">
+            <% if @blog_post.approved_comments.top_level.any? %>
+              <% @blog_post.approved_comments.top_level.includes(:user, :replies).order(:created_at).each do |comment| %>
+                <%= render 'comments/comment', comment: comment %>
+              <% end %>
+            <% else %>
+              <div class="text-center py-5">
+                <div class="empty-state-icon mb-4">
+                  <i class="bi bi-chat-dots text-muted" style="font-size: 4rem;"></i>
+                </div>
+                <h3 class="fw-bold text-dark mb-3">No comments yet</h3>
+                <p class="text-muted mb-4">Be the first to share your thoughts!</p>
+                <% if user_signed_in? %>
+                  <%= link_to new_blog_post_comment_path(@blog_post), 
+                        class: "btn btn-primary" do %>
+                    <i class="bi bi-pencil-square me-2"></i>Write First Comment
+                  <% end %>
+                <% else %>
+                  <%= link_to new_user_session_path, 
+                        class: "btn btn-primary" do %>
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Login to Comment
+                  <% end %>
+                <% end %>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
