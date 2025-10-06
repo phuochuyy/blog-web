@@ -1,116 +1,110 @@
 <% content_for :title, "Sign Up" %>
 
-<div>
-  <div>
-    <!-- Header Section -->
-    <div>
-      <div>
-        
-      </div>
-      <h2>Create new account</h2>
-      <p>
-        Sign up to join the BlogHub community
-      </p>
-    </div>
-
-    <!-- Registration Form -->
-    <div>
-      <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "space-y-6", "data-turbo": "false", "data-turbo-frame": "_top", id: "signup-form" }) do |f| %>
-        <!-- Error Messages -->
-        <%= render "devise/shared/error_messages", resource: resource %>
-
-        <!-- Form Fields -->
-        <div>
-          <!-- Name Field -->
-          <div>
-            <%= f.label :name, class: "block text-sm font-semibold text-gray-700" %>
-            <div>
-              <%= f.text_field :name, autofocus: true, autocomplete: "name", 
-                  class: "w-full px-4 py-3 pl-12 border border-gray-300 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all duration-200 bg-white/50 backdrop-blur-sm", 
-                  placeholder: "Enter your full name",
-                  required: true %>
-              <div>
-                
+<div class="min-vh-100 d-flex align-items-center bg-light">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-8 col-lg-6 col-xl-5">
+        <!-- Registration Card -->
+        <div class="card shadow-lg border-0">
+          <div class="card-body p-5">
+            <!-- Header Section -->
+            <div class="text-center mb-4">
+              <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 64px; height: 64px;">
+                <span class="fs-2">👤</span>
               </div>
+              <h2 class="fw-bold text-dark mb-2">Create new account</h2>
+              <p class="text-muted">
+                Sign up to join the BlogHub community
+              </p>
+            </div>
+
+            <!-- Registration Form -->
+            <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { "data-turbo": "false", "data-turbo-frame": "_top", id: "signup-form" }) do |f| %>
+              <!-- Error Messages -->
+              <%= render "devise/shared/error_messages", resource: resource %>
+
+              <!-- Name Field -->
+              <div class="mb-3">
+                <%= f.label :name, class: "form-label fw-semibold" %>
+                <div class="input-group">
+                  <span class="input-group-text">
+                    <i class="bi bi-person"></i>
+                  </span>
+                  <%= f.text_field :name, autofocus: true, autocomplete: "name", 
+                      class: "form-control", 
+                      placeholder: "Enter your full name",
+                      required: true %>
+                </div>
+              </div>
+
+              <!-- Email Field -->
+              <div class="mb-3">
+                <%= f.label :email, class: "form-label fw-semibold" %>
+                <div class="input-group">
+                  <span class="input-group-text">
+                    <i class="bi bi-envelope"></i>
+                  </span>
+                  <%= f.email_field :email, autocomplete: "email", 
+                      class: "form-control", 
+                      placeholder: "Enter your email address",
+                      required: true %>
+                </div>
+              </div>
+
+              <!-- Password Field -->
+              <div class="mb-3">
+                <%= f.label :password, class: "form-label fw-semibold" do %>
+                  Password
+                  <small class="text-muted">(6+ characters minimum)</small>
+                <% end %>
+                <div class="input-group">
+                  <span class="input-group-text">
+                    <i class="bi bi-lock"></i>
+                  </span>
+                  <%= f.password_field :password, autocomplete: "new-password", 
+                      class: "form-control", 
+                      placeholder: "Enter your password",
+                      id: "user_password",
+                      required: true,
+                      minlength: "6" %>
+                  <button class="btn btn-outline-secondary" type="button" onclick="togglePasswordSignup()">
+                    <i id="eye-icon-signup" class="bi bi-eye"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Password Confirmation Field -->
+              <div class="mb-4">
+                <%= f.label :password_confirmation, class: "form-label fw-semibold" %>
+                <div class="input-group">
+                  <span class="input-group-text">
+                    <i class="bi bi-lock-fill"></i>
+                  </span>
+                  <%= f.password_field :password_confirmation, autocomplete: "new-password", 
+                      class: "form-control", 
+                      placeholder: "Confirm your password",
+                      required: true,
+                      minlength: "6" %>
+                </div>
+              </div>
+
+              <!-- Submit Button -->
+              <div class="d-grid mb-4">
+                <%= f.submit "Sign Up", 
+                    class: "btn btn-success btn-lg",
+                    onclick: "console.log('Button clicked!'); return true;" %>
+              </div>
+            <% end %>
+
+            <!-- Divider -->
+            <div class="text-center">
+              <hr class="my-4">
+              <p class="text-muted mb-3">Already have an account?</p>
+              <%= link_to new_user_session_path, class: "btn btn-outline-primary btn-lg w-100" do %>
+                Sign In
+              <% end %>
             </div>
           </div>
-
-          <!-- Email Field -->
-          <div>
-            <%= f.label :email, class: "block text-sm font-semibold text-gray-700" %>
-            <div>
-              <%= f.email_field :email, autocomplete: "email", 
-                  class: "w-full px-4 py-3 pl-12 border border-gray-300 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all duration-200 bg-white/50 backdrop-blur-sm", 
-                  placeholder: "Enter your email address",
-                  required: true %>
-              <div>
-                
-              </div>
-            </div>
-          </div>
-
-          <!-- Password Field -->
-          <div>
-            <%= f.label :password, class: "block text-sm font-semibold text-gray-700" %>
-            <span>(6+ characters minimum)</span>
-            <div>
-              <%= f.password_field :password, autocomplete: "new-password", 
-                  class: "w-full px-4 py-3 pl-12 pr-12 border border-gray-300 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all duration-200 bg-white/50 backdrop-blur-sm", 
-                  placeholder: "Enter your password",
-                  id: "user_password",
-                  required: true,
-                  minlength: "6" %>
-              <div>
-                
-              </div>
-              <button type="button" onclick="togglePasswordSignup()">
-                
-              </button>
-            </div>
-          </div>
-
-          <!-- Password Confirmation Field -->
-          <div>
-            <%= f.label :password_confirmation, class: "block text-sm font-semibold text-gray-700" %>
-            <div>
-              <%= f.password_field :password_confirmation, autocomplete: "new-password", 
-                  class: "w-full px-4 py-3 pl-12 border border-gray-300 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all duration-200 bg-white/50 backdrop-blur-sm", 
-                  placeholder: "Confirm your password",
-                  required: true,
-                  minlength: "6" %>
-              <div>
-                
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Submit Button -->
-        <div>
-          <%= f.submit "Sign Up", 
-              class: "w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-xl shadow-sm text-sm font-semibold text-white bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition-all duration-200 transform hover:-translate-y-0.5 hover:shadow-lg",
-              onclick: "console.log('Button clicked!'); return true;" %>
-        </div>
-      <% end %>
-
-      <!-- Divider -->
-      <div>
-        <div>
-          <div>
-            <div></div>
-          </div>
-          <div>
-            <span>Already have an account?</span>
-          </div>
-        </div>
-
-        <!-- Sign In Link -->
-        <div>
-          <%= link_to new_user_session_path, 
-              class: "inline-flex items-center px-6 py-3 border border-gray-300 rounded-xl shadow-sm text-sm font-semibold text-gray-700 bg-white/50 backdrop-blur-sm hover:bg-white hover:shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition-all duration-200 transform hover:-translate-y-0.5" do %>
-            
-            Sign In
-          <% end %>
         </div>
       </div>
     </div>
@@ -124,46 +118,10 @@
     
     if (passwordField.type === 'password') {
       passwordField.type = 'text';
-      eyeIcon.innerHTML = `
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.878 9.878L3 3m6.878 6.878L21 21"></path>
-      `;
+      eyeIcon.className = 'bi bi-eye-slash';
     } else {
       passwordField.type = 'password';
-      eyeIcon.innerHTML = `
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
-      `;
+      eyeIcon.className = 'bi bi-eye';
     }
   }
-
-  // Debug form submission
-  document.addEventListener('DOMContentLoaded', function() {
-    const form = document.getElementById('signup-form');
-    const submitButton = form.querySelector('input[type="submit"]');
-    
-    console.log('Form found:', form);
-    console.log('Submit button found:', submitButton);
-    
-    // Add click event listener to submit button
-    submitButton.addEventListener('click', function(e) {
-      console.log('Submit button clicked!');
-      console.log('Form data:', new FormData(form));
-      
-      // Check if form is valid
-      if (!form.checkValidity()) {
-        console.log('Form is not valid');
-        e.preventDefault();
-        return false;
-      }
-      
-      console.log('Form is valid, submitting...');
-    });
-    
-    // Add form submit event listener
-    form.addEventListener('submit', function(e) {
-      console.log('Form submit event triggered!');
-      console.log('Form action:', form.action);
-      console.log('Form method:', form.method);
-    });
-  });
 </script>

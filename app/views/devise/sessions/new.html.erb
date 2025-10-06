@@ -1,92 +1,100 @@
 <% content_for :title, "Sign In" %>
 
-<div class="form-container">
-  <div>
-    <!-- Header Section -->
-    <div style="text-align: center; margin-bottom: 30px;">
-      <h2 class="form-title">Welcome back</h2>
-      <p class="form-subtitle">
-        Sign in to your account to continue
-      </p>
-    </div>
-
-    <!-- Login Form -->
-    <div>
-      <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { "data-turbo": "false" }) do |f| %>
-        <!-- Error Messages -->
-        <% if alert %>
-          <div>
-            <div>
-              
-              <span><%= alert %></span>
-            </div>
-          </div>
-        <% end %>
-
-        <!-- Form Fields -->
-        <div>
-          <!-- Email Field -->
-          <div class="form-field">
-            <%= f.label :email, class: "form-label" %>
-            <%= f.email_field :email, autofocus: true, autocomplete: "email", 
-                class: "form-input", 
-                placeholder: "Enter your email address",
-                required: true %>
-          </div>
-
-          <!-- Password Field -->
-          <div class="form-field">
-            <%= f.label :password, class: "form-label" %>
-            <%= f.password_field :password, autocomplete: "current-password", 
-                class: "form-input", 
-                placeholder: "Enter your password",
-                required: true,
-                minlength: "6" %>
-          </div>
-
-          <!-- Remember Me & Forgot Password -->
-          <% if devise_mapping.rememberable? %>
-            <div>
-              <div>
-                <%= f.check_box :remember_me, class: "h-4 w-4 text-blue-600 focus:ring-indigo-500 border-gray-300 rounded transition-colors duration-200" %>
-                <%= f.label :remember_me, class: "ml-2 block text-sm text-gray-700 font-medium" %>
+<div class="min-vh-100 d-flex align-items-center bg-light">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6 col-lg-5 col-xl-4">
+        <!-- Login Card -->
+        <div class="card shadow-lg border-0">
+          <div class="card-body p-5">
+            <!-- Header Section -->
+            <div class="text-center mb-4">
+              <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 64px; height: 64px;">
+                <span class="fs-2">🔐</span>
               </div>
-              <% if devise_mapping.recoverable? %>
-                <%= link_to "Forgot password?", new_password_path(resource_name), 
-                    class: "text-sm text-blue-600 hover:text-indigo-700 font-medium transition-colors duration-200" %>
+              <h2 class="fw-bold text-dark mb-2">Welcome back</h2>
+              <p class="text-muted">
+                Sign in to your account to continue
+              </p>
+            </div>
+
+            <!-- Login Form -->
+            <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { "data-turbo": "false" }) do |f| %>
+              <!-- Error Messages -->
+              <% if alert %>
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                  <%= alert %>
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+              <% end %>
+
+              <!-- Email Field -->
+              <div class="mb-3">
+                <%= f.label :email, class: "form-label fw-semibold" %>
+                <div class="input-group">
+                  <span class="input-group-text">
+                    <i class="bi bi-envelope"></i>
+                  </span>
+                  <%= f.email_field :email, autofocus: true, autocomplete: "email", 
+                      class: "form-control", 
+                      placeholder: "Enter your email address",
+                      required: true %>
+                </div>
+              </div>
+
+              <!-- Password Field -->
+              <div class="mb-3">
+                <%= f.label :password, class: "form-label fw-semibold" %>
+                <div class="input-group">
+                  <span class="input-group-text">
+                    <i class="bi bi-lock"></i>
+                  </span>
+                  <%= f.password_field :password, autocomplete: "current-password", 
+                      class: "form-control", 
+                      placeholder: "Enter your password",
+                      required: true,
+                      minlength: "6" %>
+                  <button class="btn btn-outline-secondary" type="button" onclick="togglePassword()">
+                    <i id="eye-icon" class="bi bi-eye"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Remember Me & Forgot Password -->
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <% if devise_mapping.rememberable? %>
+                  <div class="form-check">
+                    <%= f.check_box :remember_me, class: "form-check-input" %>
+                    <%= f.label :remember_me, "Remember me", class: "form-check-label text-muted" %>
+                  </div>
+                <% end %>
+                <% if devise_mapping.recoverable? %>
+                  <%= link_to "Forgot password?", new_password_path(resource_name), 
+                      class: "text-decoration-none small" %>
+                <% end %>
+              </div>
+
+              <!-- Submit Button -->
+              <div class="d-grid mb-4">
+                <%= f.submit "Sign In", 
+                    class: "btn btn-primary btn-lg",
+                    id: "sign-in-button",
+                    data: { 
+                      disable_with: "Signing in...",
+                      turbo_submits_with: "Signing in..."
+                    } %>
+              </div>
+            <% end %>
+
+            <!-- Divider -->
+            <div class="text-center">
+              <hr class="my-4">
+              <p class="text-muted mb-3">Don't have an account?</p>
+              <%= link_to new_user_registration_path, class: "btn btn-outline-primary btn-lg w-100" do %>
+                Create new account
               <% end %>
             </div>
-          <% end %>
-        </div>
-
-        <!-- Submit Button -->
-        <div class="form-actions">
-          <%= f.submit "Sign In", 
-              class: "btn-submit",
-              id: "sign-in-button",
-              data: { 
-                disable_with: "Signing in...",
-                turbo_submits_with: "Signing in..."
-              } %>
-        </div>
-      <% end %>
-
-      <!-- Divider -->
-      <div>
-        <div>
-          <div>
-            <div></div>
           </div>
-          <div>
-            <span>Don't have an account?</span>
-          </div>
-        </div>
-
-        <!-- Sign Up Link -->
-        <div>
-          <%= link_to new_user_registration_path, class: "btn btn-cancel" do %>
-            Create new account
-          <% end %>
         </div>
       </div>
     </div>
@@ -100,15 +108,10 @@
     
     if (passwordField.type === 'password') {
       passwordField.type = 'text';
-      eyeIcon.innerHTML = `
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.878 9.878L3 3m6.878 6.878L21 21"></path>
-      `;
+      eyeIcon.className = 'bi bi-eye-slash';
     } else {
       passwordField.type = 'password';
-      eyeIcon.innerHTML = `
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
-      `;
+      eyeIcon.className = 'bi bi-eye';
     }
   }
 </script>

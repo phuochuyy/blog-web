@@ -1,54 +1,52 @@
 <% content_for :title, "Reset Password" %>
 
-<div>
-  <div>
+<div class="min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+  <div class="sm:mx-auto sm:w-full sm:max-w-md">
     <!-- Header Section -->
-    <div>
-      <div>
-        
+    <div class="text-center">
+      <div class="w-16 h-16 mx-auto mb-4 bg-blue-100 rounded-full flex items-center justify-center">
+        <span class="text-3xl text-blue-600">🔑</span>
       </div>
-      <h2>Reset Password</h2>
-      <p>
+      <h2 class="text-3xl font-bold text-gray-900">Reset Password</h2>
+      <p class="mt-2 text-sm text-gray-600">
         Enter your new password below
       </p>
     </div>
 
     <!-- Reset Password Form -->
-    <div>
+    <div class="mt-8 bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10">
       <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :put, class: "space-y-6", "data-turbo": "false" }) do |f| %>
         <!-- Error Messages -->
         <%= render "devise/shared/error_messages", resource: resource %>
         <%= f.hidden_field :reset_password_token %>
 
         <!-- Form Fields -->
-        <div>
+        <div class="space-y-4">
           <!-- New Password Field -->
-          <div>
-            <%= f.label :password, "New Password", class: "block text-sm font-semibold text-gray-700" %>
-            <span>(6+ characters minimum)</span>
-            <div>
+          <div class="form-group">
+            <%= f.label :password, "New Password", class: "form-label" do %>
+              New Password
+              <span class="text-gray-500 text-sm">(6+ characters minimum)</span>
+            <% end %>
+            <div class="relative">
               <%= f.password_field :password, autofocus: true, autocomplete: "new-password", 
-                  class: "w-full px-4 py-3 pl-12 pr-12 border border-gray-300 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-200 bg-white/50 backdrop-blur-sm", 
-                  placeholder: "Enter your new password",
-                  id: "user_password_reset" %>
-              <div>
-                
+                  class: "form-input pl-10", 
+                  placeholder: "Enter your new password" %>
+              <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <span class="text-gray-400">🔒</span>
               </div>
-              <button type="button" onclick="togglePasswordReset()">
-                
-              </button>
             </div>
           </div>
 
           <!-- Password Confirmation Field -->
-          <div>
-            <%= f.label :password_confirmation, "Confirm New Password", class: "block text-sm font-semibold text-gray-700" %>
-            <div>
+          <div class="form-group">
+            <%= f.label :password_confirmation, "Confirm New Password", class: "form-label" %>
+            <div class="relative">
               <%= f.password_field :password_confirmation, autocomplete: "new-password", 
-                  class: "w-full px-4 py-3 pl-12 border border-gray-300 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all duration-200 bg-white/50 backdrop-blur-sm", 
+                  class: "form-input pl-10", 
                   placeholder: "Confirm your new password" %>
-              <div>
-                
+              <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <span class="text-gray-400">🔒</span>
               </div>
             </div>
           </div>
@@ -56,26 +54,25 @@
 
         <!-- Submit Button -->
         <div>
-          <%= f.submit "Reset Password", 
-              class: "w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-xl shadow-sm text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-all duration-200 transform hover:-translate-y-0.5 hover:shadow-lg" %>
+          <%= f.submit "Reset Password", class: "btn btn-primary w-full" %>
         </div>
       <% end %>
 
       <!-- Divider -->
-      <div>
-        <div>
-          <div>
-            <div></div>
+      <div class="mt-6">
+        <div class="relative">
+          <div class="absolute inset-0 flex items-center">
+            <div class="w-full border-t border-gray-300"></div>
           </div>
-          <div>
-            <span>Need help?</span>
+          <div class="relative flex justify-center text-sm">
+            <span class="px-2 bg-white text-gray-500">Need help?</span>
           </div>
         </div>
 
         <!-- Links -->
-        <div>
+        <div class="mt-6">
           <%= link_to new_user_session_path, 
-              class: "block text-sm text-indigo-600 hover:text-indigo-700 font-medium transition-colors duration-200" do %>
+              class: "block text-sm text-blue-600 hover:text-blue-700 font-medium transition-colors duration-200" do %>
             Back to Sign In
           <% end %>
         </div>
@@ -83,23 +80,3 @@
     </div>
   </div>
 </div>
-
-<script>
-  function togglePasswordReset() {
-    const passwordField = document.getElementById('user_password_reset');
-    const eyeIcon = document.getElementById('eye-icon-reset');
-    
-    if (passwordField.type === 'password') {
-      passwordField.type = 'text';
-      eyeIcon.innerHTML = `
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.878 9.878L3 3m6.878 6.878L21 21"></path>
-      `;
-    } else {
-      passwordField.type = 'password';
-      eyeIcon.innerHTML = `
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
-      `;
-    }
-  }
-</script>
