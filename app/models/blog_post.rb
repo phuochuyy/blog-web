@@ -52,6 +52,7 @@ class BlogPost < ApplicationRecord
   # Callbacks
   before_save :set_slug
   before_save :set_meta_defaults
+  after_update :notify_author_if_published
 
   # Instance methods
   def display_title
@@ -134,5 +135,128 @@ class BlogPost < ApplicationRecord
     if banner_image.byte_size > 10.megabytes
       errors.add(:banner_image, "must be less than 10MB")
     end
+  end
+
+  def notify_author_if_published
+    # Send notification if post was just published
+    if saved_change_to_published? && published?
+      NotificationMailer.post_published_notification(self).deliver_later
+    end
+  end
+
+  # Complex operations with explicit transactions
+  def self.create_with_tags_and_category(attributes, tag_names = [], category_id = nil)
+    ActiveRecord::Base.transaction do
+      # Create the blog post
+      blog_post = create!(attributes)
+
+      # Associate category if provided
+      if category_id.present?
+        category = Category.find(category_id)
+        blog_post.update!(category: category)
+      end
+
+      # Create and associate tags
+      tag_names.each do |tag_name|
+        tag = Tag.find_or_create_by!(name: tag_name.strip.downcase) do |t|
+          t.slug = tag_name.strip.parameterize
+        end
+        blog_post.tags << tag unless blog_post.tags.include?(tag)
+      end
+
+      # Send notification if published
+      if blog_post.published?
+        NotificationMailer.post_published_notification(blog_post).deliver_later
+      end
+
+      blog_post
+    end
+  rescue ActiveRecord::RecordInvalid => e
+    Rails.logger.error "Failed to create blog post with tags: #{e.message}"
+    raise e
+  end
+
+  def update_with_tags_and_category(attributes, tag_names = [], category_id = nil)
+    ActiveRecord::Base.transaction do
+      # Update the blog post
+      update!(attributes)
+
+      # Update category
+      if category_id.present?
+        category = Category.find(category_id)
+        update!(category: category)
+      elsif category_id == ""
+        update!(category: nil)
+      end
+
+      # Update tags
+      if tag_names.present?
+        # Remove existing tags
+        tags.clear
+
+        # Add new tags
+        tag_names.each do |tag_name|
+          tag = Tag.find_or_create_by!(name: tag_name.strip.downcase) do |t|
+            t.slug = tag_name.strip.parameterize
+          end
+          tags << tag unless tags.include?(tag)
+        end
+      end
+
+      # Send notification if just published
+      if saved_change_to_published? && published?
+        NotificationMailer.post_published_notification(self).deliver_later
+      end
+
+      self
+    end
+  rescue ActiveRecord::RecordInvalid => e
+    Rails.logger.error "Failed to update blog post with tags: #{e.message}"
+    raise e
+  end
+
+  def delete_with_cleanup
+    ActiveRecord::Base.transaction do
+      # Delete associated records
+      comments.destroy_all
+      likes.destroy_all
+      blog_post_tags.destroy_all
+
+      # Delete the blog post
+      destroy!
+
+      # Clean up orphaned tags (optional)
+      Tag.left_joins(:blog_post_tags)
+         .where(blog_post_tags: { id: nil })
+         .destroy_all
+    end
+  rescue ActiveRecord::RecordNotDestroyed => e
+    Rails.logger.error "Failed to delete blog post: #{e.message}"
+    raise e
+  end
+
+  # Cache invalidation callbacks
+  after_update :expire_cache
+  after_destroy :expire_cache
+
+  private
+
+  def expire_cache
+    # Expire blog post specific cache
+    Rails.cache.delete_matched("views/blog_posts/#{id}-*")
+
+    # Expire blog post index cache
+    Rails.cache.delete_matched("blog_posts_index_*")
+
+    # Expire individual blog post cache
+    Rails.cache.delete_matched("blog_post_#{id}_*")
+
+    # Expire related caches
+    Rails.cache.delete_matched("views/comments/*")
+
+    # Expire sidebar cache
+    Rails.cache.delete("sidebar_data")
+
+    Rails.logger.info "Cache expired for blog post #{id}"
   end
 end

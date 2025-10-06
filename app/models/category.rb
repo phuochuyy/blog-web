@@ -83,4 +83,18 @@ class Category < ApplicationRecord
       errors.add(:parent_id, "cannot be self")
     end
   end
+
+  # Cache invalidation callbacks
+  after_update :expire_cache
+  after_destroy :expire_cache
+
+  def expire_cache
+    # Expire sidebar cache since categories are part of sidebar
+    Rails.cache.delete("sidebar_data")
+
+    # Expire blog post caches that might include category information
+    Rails.cache.delete_matched("blog_posts_index_*")
+
+    Rails.logger.info "Cache expired for category #{id}"
+  end
 end

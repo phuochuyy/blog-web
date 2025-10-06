@@ -1,3 +1,4 @@
+<% cache blog_post do %>
 <div class="card h-100 shadow-sm">
   <!-- Image -->
   <div class="position-relative">
@@ -43,16 +44,20 @@
     <!-- Excerpt -->
     <% if blog_post.meta_description.present? %>
       <p class="card-text text-muted small flex-grow-1">
-        <%= truncate(blog_post.meta_description, length: 120) %>
+        <% if params.dig(:q, :title_or_body_cont).present? %>
+          <%= search_result_excerpt(blog_post.meta_description, params.dig(:q, :title_or_body_cont), 120) %>
+        <% else %>
+          <%= truncate(blog_post.meta_description, length: 120) %>
+        <% end %>
       </p>
     <% end %>
     
     <!-- Tags -->
-    <% if blog_post.tags.present? %>
+    <% if blog_post.tags.any? %>
       <div class="mb-3">
-        <% blog_post.tags.split(',').first(3).each do |tag| %>
+        <% blog_post.tags.first(3).each do |tag| %>
           <span class="badge bg-light text-dark me-1">
-            #<%= tag.strip %>
+            #<%= tag.name %>
           </span>
         <% end %>
       </div>
@@ -75,3 +80,4 @@
     </div>
   </div>
 </div>
+<% end %>

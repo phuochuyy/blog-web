@@ -101,4 +101,30 @@ class ApplicationController < ActionController::Base
   def meta_description
     @meta_description || "Simple and clean blogging platform. Share your thoughts and read amazing articles."
   end
+
+  # Cached sidebar data for better performance
+  def self.cached_sidebar_data
+    Rails.cache.fetch("sidebar_data", expires_in: 1.hour) do
+      {
+        recent_posts: BlogPost.published.includes(:user, :category).limit(5),
+        popular_tags: Tag.joins(:blog_posts)
+                         .where(blog_posts: { published: true })
+                         .group("tags.id, tags.name, tags.slug")
+                         .order("COUNT(blog_posts.id) DESC")
+                         .limit(10)
+                         .pluck(:name, :slug),
+        categories: Category.includes(:blog_posts).where(blog_posts: { published: true }).distinct,
+        popular_posts: BlogPost.published
+                               .includes(:user, :category)
+                               .order(view_count: :desc)
+                               .limit(5)
+      }
+    end
+  end
+
+  # Cache invalidation for sidebar data
+  def self.expire_sidebar_cache
+    Rails.cache.delete("sidebar_data")
+    Rails.logger.info "Sidebar cache expired"
+  end
 end

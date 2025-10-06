@@ -49,4 +49,18 @@ class Tag < ApplicationRecord
   def normalize_name
     self.name = name.strip.downcase if name.present?
   end
+
+  # Cache invalidation callbacks
+  after_update :expire_cache
+  after_destroy :expire_cache
+
+  def expire_cache
+    # Expire sidebar cache since tags are part of sidebar
+    Rails.cache.delete("sidebar_data")
+
+    # Expire blog post caches that might include tag information
+    Rails.cache.delete_matched("blog_posts_index_*")
+
+    Rails.logger.info "Cache expired for tag #{id}"
+  end
 end
