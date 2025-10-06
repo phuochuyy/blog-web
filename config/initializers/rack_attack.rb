@@ -9,13 +9,13 @@ class Rack::Attack
     "127.0.0.1" == req.ip || "::1" == req.ip if Rails.env.development?
   end
 
-  # Rate limiting for login attempts
-  Rack::Attack.throttle("logins/ip", limit: 5, period: 20.minutes) do |req|
+  # Rate limiting for login attempts (relaxed for development)
+  Rack::Attack.throttle("logins/ip", limit: Rails.env.development? ? 50 : 5, period: 20.minutes) do |req|
     req.ip if req.path == "/users/sign_in" && req.post?
   end
 
-  # Rate limiting for login attempts by email
-  Rack::Attack.throttle("logins/email", limit: 3, period: 20.minutes) do |req|
+  # Rate limiting for login attempts by email (relaxed for development)
+  Rack::Attack.throttle("logins/email", limit: Rails.env.development? ? 30 : 3, period: 20.minutes) do |req|
     if req.path == "/users/sign_in" && req.post?
       # Extract email from request params
       req.params["user"]["email"] if req.params["user"] && req.params["user"]["email"]
