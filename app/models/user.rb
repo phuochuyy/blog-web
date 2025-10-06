@@ -16,16 +16,12 @@ class User < ApplicationRecord
   # Validations
   validates :name, presence: { message: "can't be blank" },
                    length: { minimum: 2, maximum: 50, message: "must be between 2 and 50 characters" },
-                   format: { with: /\A[a-zA-ZÀ-ỹ\s]+\z/, message: "can only contain letters and spaces" }
+                   format: { with: /\A[a-zA-ZÀ-ỹ\s0-9]+\z/, message: "can only contain letters, numbers and spaces" }
   validates :email, presence: { message: "can't be blank" },
                     format: { with: URI::MailTo::EMAIL_REGEXP, message: "is invalid" },
                     uniqueness: { case_sensitive: false, message: "has already been taken" }
   validates :password, presence: { message: "can't be blank" },
-                       length: { minimum: 8, message: "must be at least 8 characters" },
-                       format: {
-                         with: /\A(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/,
-                         message: "must contain at least one uppercase letter, one lowercase letter, one number, and one special character"
-                       },
+                       length: { minimum: 6, message: "must be at least 6 characters" },
                        confirmation: { message: "confirmation doesn't match" }
   validates :role, presence: { message: "can't be blank" },
                    inclusion: { in: %w[admin author reader], message: "is not valid" }
@@ -44,6 +40,9 @@ class User < ApplicationRecord
 
   # Set default role
   before_validation :set_default_role, on: :create
+
+  # Send welcome email after user creation
+  after_create :send_welcome_email
 
   # Security callbacks
   before_save :normalize_email
@@ -175,10 +174,14 @@ class User < ApplicationRecord
     end
   end
 
-  # Custom validation for password strength
-  validate :password_strength_validation, if: :password_required?
+  # Custom validation for password strength (optional - can be enabled for stronger passwords)
+  # validate :password_strength_validation, if: :password_required?
 
   private
+
+  def send_welcome_email
+    NotificationMailer.welcome_email(self).deliver_later
+  end
 
   def password_strength_validation
     return unless password.present?
@@ -215,5 +218,74 @@ class User < ApplicationRecord
     if avatar.byte_size > 5.megabytes
       errors.add(:avatar, "must be less than 5MB")
     end
+  end
+
+  # Complex operations with explicit transactions
+  def self.create_with_profile(attributes, profile_attributes = {})
+    ActiveRecord::Base.transaction do
+      user = create!(attributes)
+
+      # Update profile attributes if provided
+      if profile_attributes.present?
+        user.update!(profile_attributes)
+      end
+
+      # Send welcome email
+      NotificationMailer.welcome_email(user).deliver_later
+
+      user
+    end
+  rescue ActiveRecord::RecordInvalid => e
+    Rails.logger.error "Failed to create user with profile: #{e.message}"
+    raise e
+  end
+
+  def update_profile_with_validation(attributes)
+    ActiveRecord::Base.transaction do
+      # Validate before updating
+      assign_attributes(attributes)
+
+      if valid?
+        save!
+
+        # Send notification if email changed
+        if saved_change_to_email?
+          NotificationMailer.email_changed_notification(self).deliver_later
+        end
+
+        self
+      else
+        raise ActiveRecord::RecordInvalid.new(self)
+      end
+    end
+  rescue ActiveRecord::RecordInvalid => e
+    Rails.logger.error "Failed to update user profile: #{e.message}"
+    raise e
+  end
+
+  def deactivate_with_cleanup
+    ActiveRecord::Base.transaction do
+      # Soft delete: mark as inactive instead of hard delete
+      update!(locked_at: Time.current)
+
+      # Cancel pending notifications
+      # (This would require a notifications table)
+
+      # Send deactivation email
+      NotificationMailer.account_deactivated_notification(self).deliver_later
+    end
+  rescue ActiveRecord::RecordInvalid => e
+    Rails.logger.error "Failed to deactivate user: #{e.message}"
+    raise e
+  end
+
+  def reactivate_account
+    ActiveRecord::Base.transaction do
+      update!(locked_at: nil, failed_attempts: 0)
+      NotificationMailer.account_reactivated_notification(self).deliver_later
+    end
+  rescue ActiveRecord::RecordInvalid => e
+    Rails.logger.error "Failed to reactivate user: #{e.message}"
+    raise e
   end
 end

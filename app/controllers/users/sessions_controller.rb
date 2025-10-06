@@ -13,7 +13,12 @@ class Users::SessionsController < Devise::SessionsController
 
   # POST /resource/sign_in
   def create
-    super
+    super do |resource|
+      if resource.persisted?
+        # User successfully signed in
+        flash[:notice] = "Welcome back, #{resource.display_name}! You have been successfully logged in."
+      end
+    end
   end
 
   # DELETE /resource/sign_out
@@ -45,6 +50,8 @@ class Users::SessionsController < Devise::SessionsController
   def after_sign_in_path_for(resource_or_scope)
     # Clear any existing flash messages to prevent duplicates
     flash.clear
+    # Add success message for login
+    flash[:notice] = "Welcome back, #{resource_or_scope.display_name}! You have been successfully logged in."
     stored_location_for(resource_or_scope) || root_path
   end
 

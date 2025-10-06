@@ -2,6 +2,26 @@ Rails.application.routes.draw do
   # Admin routes
   namespace :admin do
     get "dashboard", to: "dashboard#index"
+
+    # Analytics routes
+    get "analytics", to: "analytics#index"
+    get "analytics/posts", to: "analytics#posts"
+    get "analytics/users", to: "analytics#users"
+    get "analytics/activity", to: "analytics#activity"
+    get "analytics/content_performance", to: "analytics#content_performance"
+    get "analytics/export", to: "analytics#export"
+
+    resources :tags do
+      collection do
+        post :bulk_action
+      end
+    end
+
+    resources :categories do
+      collection do
+        post :bulk_action
+      end
+    end
   end
   devise_for :users, controllers: {
     registrations: "users/registrations",
@@ -25,9 +45,18 @@ Rails.application.routes.draw do
   get "feeds/comments", to: "feeds#comments", defaults: { format: :rss }
   get "feeds/author/:id", to: "feeds#author", defaults: { format: :rss }, as: :feeds_author
 
+  # Search suggestions
+  get "search/suggestions", to: "search#suggestions"
+
+  # Test routes
+  get "test_tags", to: "test_tags#index"
+  get "test_categories", to: "test_categories#index"
+
   resources :blog_posts do
     collection do
       get :search
+      get :advanced_search
+      get :search_suggestions
     end
 
     resources :comments, except: [ :index ] do

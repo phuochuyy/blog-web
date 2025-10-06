@@ -60,3 +60,5 @@ Thumbs.db
 
 # Development commands cheat sheet (not to be committed)
 RAILS_DEV_COMMANDS.md
+DATABASE_IMPROVEMENTS.md
+EMAIL_NOTIFICATIONS.md

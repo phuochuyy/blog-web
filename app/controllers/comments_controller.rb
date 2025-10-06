@@ -1,8 +1,8 @@
 class CommentsController < ApplicationController
-  before_action :authenticate_user!, except: [:index, :show]
+  before_action :authenticate_user!, except: [ :index, :show ]
   before_action :set_blog_post
-  before_action :set_comment, only: [:show, :edit, :update, :destroy, :approve, :disapprove]
-  before_action :authorize_comment!, only: [:edit, :update, :destroy]
+  before_action :set_comment, only: [ :show, :edit, :update, :destroy, :approve, :disapprove ]
+  before_action :authorize_comment!, only: [ :edit, :update, :destroy ]
 
   # GET /blog_posts/:blog_post_id/comments
   def index
@@ -35,11 +35,11 @@ class CommentsController < ApplicationController
 
     respond_to do |format|
       if @comment.save
-        format.html { 
-          redirect_to @blog_post, 
-          notice: @comment.approved? ? 'Comment was successfully created.' : 'Comment submitted for approval.'
+        format.html {
+          redirect_to @blog_post,
+          notice: @comment.approved? ? "Comment was successfully created." : "Comment submitted for approval."
         }
-        format.json { render :show, status: :created, location: [@blog_post, @comment] }
+        format.json { render :show, status: :created, location: [ @blog_post, @comment ] }
         format.turbo_stream
       else
         format.html { render :new, status: :unprocessable_entity }
@@ -53,8 +53,8 @@ class CommentsController < ApplicationController
   def update
     respond_to do |format|
       if @comment.update(comment_params)
-        format.html { redirect_to @blog_post, notice: 'Comment was successfully updated.' }
-        format.json { render :show, status: :ok, location: [@blog_post, @comment] }
+        format.html { redirect_to @blog_post, notice: "Comment was successfully updated." }
+        format.json { render :show, status: :ok, location: [ @blog_post, @comment ] }
         format.turbo_stream
       else
         format.html { render :edit, status: :unprocessable_entity }
@@ -69,7 +69,7 @@ class CommentsController < ApplicationController
     @comment.destroy!
 
     respond_to do |format|
-      format.html { redirect_to @blog_post, notice: 'Comment was successfully deleted.' }
+      format.html { redirect_to @blog_post, notice: "Comment was successfully deleted." }
       format.json { head :no_content }
       format.turbo_stream { render turbo_stream: turbo_stream.remove("comment_#{@comment.id}") }
     end
@@ -77,22 +77,23 @@ class CommentsController < ApplicationController
 
   # PATCH /blog_posts/:blog_post_id/comments/1/approve
   def approve
-    @comment.update!(approved: true)
-    
+    @comment.approve!
+
     respond_to do |format|
-      format.html { redirect_to @blog_post, notice: 'Comment approved.' }
-      format.json { render json: { status: 'approved' } }
+      format.html { redirect_to @blog_post, notice: "Comment approved and notification sent." }
+      format.json { render json: { status: "approved" } }
       format.turbo_stream { render turbo_stream: turbo_stream.replace("comment_#{@comment.id}", partial: "comments/comment", locals: { comment: @comment }) }
     end
   end
 
   # PATCH /blog_posts/:blog_post_id/comments/1/disapprove
   def disapprove
-    @comment.update!(approved: false)
-    
+    reason = params[:reason]
+    @comment.reject!(reason)
+
     respond_to do |format|
-      format.html { redirect_to @blog_post, notice: 'Comment disapproved.' }
-      format.json { render json: { status: 'disapproved' } }
+      format.html { redirect_to @blog_post, notice: "Comment rejected and notification sent." }
+      format.json { render json: { status: "rejected" } }
       format.turbo_stream { render turbo_stream: turbo_stream.replace("comment_#{@comment.id}", partial: "comments/comment", locals: { comment: @comment }) }
     end
   end
@@ -113,7 +114,7 @@ class CommentsController < ApplicationController
 
   def authorize_comment!
     unless @comment.can_be_edited_by?(current_user)
-      redirect_to @blog_post, alert: 'You are not authorized to perform this action.'
+      redirect_to @blog_post, alert: "You are not authorized to perform this action."
     end
   end
 end
