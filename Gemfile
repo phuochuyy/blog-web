@@ -14,8 +14,9 @@ gem "importmap-rails"
 gem "turbo-rails"
 # Hotwire's modest JavaScript framework [https://stimulus.hotwired.dev]
 gem "stimulus-rails"
-# Use Tailwind CSS [https://github.com/rails/tailwindcss-rails]
-gem "tailwindcss-rails"
+# Tailwind CSS removed - using Bootstrap instead
+
+# Bootstrap will be loaded via CDN
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem "jbuilder"
 
@@ -56,6 +57,9 @@ gem "rss"
 
 # Authorization
 gem "cancancan"
+
+# Rate limiting and security
+gem "rack-attack"
 
 # SEO-friendly URLs
 gem "friendly_id"
