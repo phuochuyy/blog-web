@@ -14,7 +14,7 @@ Rails.application.routes.draw do
   # end
   resources :users, only: [ :index, :show, :edit, :update, :destroy ] do
     member do
-      get :profile
+      get :profile, to: "user_profiles#show"
       get "profile/edit", to: "user_profiles#edit"
       patch :profile, to: "user_profiles#update"
     end

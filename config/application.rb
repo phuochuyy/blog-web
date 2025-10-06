@@ -43,6 +43,9 @@ module Blog
     # Enable gzip compression
     config.middleware.use Rack::Deflater
 
+    # Enable rate limiting with rack-attack
+    config.middleware.use Rack::Attack
+
     # Configure Action Mailer
     config.action_mailer.perform_deliveries = true
     config.action_mailer.raise_delivery_errors = false

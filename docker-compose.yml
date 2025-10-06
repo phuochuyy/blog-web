@@ -20,6 +20,7 @@ services:
     command: bash -c "rm -f tmp/pids/server.pid && bundle exec rails s -p 3000 -b '0.0.0.0'"
     volumes:
       - bundle_cache:/usr/local/bundle
+      - .:/rails  # Mount current directory to /rails in container
     ports:
       - "3001:3000"
     environment:
