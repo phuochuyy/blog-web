@@ -95,10 +95,10 @@ class ApplicationController < ActionController::Base
   end
 
   def page_title
-    @page_title || "BlogHub - Your Ultimate Blogging Platform"
+    @page_title || "Blog - Simple Blogging Platform"
   end
 
   def meta_description
-    @meta_description || "Discover, read, and share amazing blog posts on BlogHub. Join our community of writers and readers today."
+    @meta_description || "Simple and clean blogging platform. Share your thoughts and read amazing articles."
   end
 end

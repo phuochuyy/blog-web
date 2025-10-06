@@ -13,7 +13,7 @@ class BlogPost < ApplicationRecord
   has_many :blog_post_tags, dependent: :destroy
   has_many :tags, through: :blog_post_tags
 
-  # Rich text and file attachments
+  # Rich text and file attachments with security validation
   has_rich_text :body
   has_one_attached :meta_image
   has_one_attached :banner_image
@@ -23,6 +23,12 @@ class BlogPost < ApplicationRecord
   validates :body, presence: true
   validates :meta_title, length: { maximum: 255 }, allow_blank: true
   validates :meta_description, length: { maximum: 500 }, allow_blank: true
+
+  # File upload security validations
+  validate :meta_image_content_type
+  validate :meta_image_size
+  validate :banner_image_content_type
+  validate :banner_image_size
 
   # Scopes for better query performance
   scope :published, -> { where(published: true) }
@@ -94,5 +100,39 @@ class BlogPost < ApplicationRecord
   def set_meta_defaults
     self.meta_title = title if meta_title.blank?
     self.meta_description = ActionController::Base.helpers.truncate(ActionController::Base.helpers.strip_tags(body.to_s), length: 160) if meta_description.blank?
+  end
+
+  def meta_image_content_type
+    return unless meta_image.attached?
+
+    allowed_types = [ "image/png", "image/jpg", "image/jpeg", "image/gif", "image/webp" ]
+    unless allowed_types.include?(meta_image.content_type)
+      errors.add(:meta_image, "must be a valid image format (PNG, JPG, JPEG, GIF, WebP)")
+    end
+  end
+
+  def meta_image_size
+    return unless meta_image.attached?
+
+    if meta_image.byte_size > 10.megabytes
+      errors.add(:meta_image, "must be less than 10MB")
+    end
+  end
+
+  def banner_image_content_type
+    return unless banner_image.attached?
+
+    allowed_types = [ "image/png", "image/jpg", "image/jpeg", "image/gif", "image/webp" ]
+    unless allowed_types.include?(banner_image.content_type)
+      errors.add(:banner_image, "must be a valid image format (PNG, JPG, JPEG, GIF, WebP)")
+    end
+  end
+
+  def banner_image_size
+    return unless banner_image.attached?
+
+    if banner_image.byte_size > 10.megabytes
+      errors.add(:banner_image, "must be less than 10MB")
+    end
   end
 end

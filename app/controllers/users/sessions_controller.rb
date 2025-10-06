@@ -3,7 +3,8 @@
 class Users::SessionsController < Devise::SessionsController
   before_action :configure_sign_in_params, only: [ :create ]
   before_action :check_user_status, only: [ :create ]
-  skip_before_action :verify_authenticity_token, if: -> { request.format.json? }
+  # CSRF protection enabled for all requests - no bypass for JSON
+  # Use proper API authentication instead of bypassing CSRF
 
   # GET /resource/sign_in
   # def new
@@ -42,15 +43,13 @@ class Users::SessionsController < Devise::SessionsController
 
   # The path used after sign in.
   def after_sign_in_path_for(resource_or_scope)
+    # Clear any existing flash messages to prevent duplicates
+    flash.clear
     stored_location_for(resource_or_scope) || root_path
   end
 
-  # Handle CSRF token issues
+  # Handle CSRF token issues - require CSRF for all requests
   def handle_unverified_request
-    if request.format.html?
-      super
-    else
-      head :unauthorized
-    end
+    super
   end
 end

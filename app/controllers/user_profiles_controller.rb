@@ -30,10 +30,10 @@ class UserProfilesController < ApplicationController
     respond_to do |format|
       if @user.update(user_profile_params)
         format.html {
-          redirect_to user_profile_path(@user),
+          redirect_to profile_user_path(@user),
           notice: "Profile was successfully updated."
         }
-        format.json { render :show, status: :ok, location: user_profile_path(@user) }
+        format.json { render :show, status: :ok, location: profile_user_path(@user) }
       else
         format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @user.errors, status: :unprocessable_entity }
@@ -54,8 +54,9 @@ class UserProfilesController < ApplicationController
   end
 
   def user_profile_params
+    # Only allow profile fields, not sensitive fields like role, email, etc.
     params.require(:user).permit(
-      :name, :bio, :location, :website, :twitter, :linkedin, :github, :avatar
+      :bio, :location, :website, :twitter, :linkedin, :github, :avatar
     )
   end
 end

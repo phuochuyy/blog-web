@@ -21,7 +21,14 @@ class UsersController < ApplicationController
   # PATCH/PUT /users/1
   def update
     respond_to do |format|
-      if @user.update(user_params)
+      # Update basic user info
+      basic_params = user_params
+      role_changes = role_params
+
+      # Combine params safely
+      update_params = basic_params.merge(role_changes)
+
+      if @user.update(update_params)
         format.html { redirect_to @user, notice: "User was successfully updated." }
         format.json { render :show, status: :ok, location: @user }
       else
@@ -48,9 +55,24 @@ class UsersController < ApplicationController
 
   def user_params
     if current_user.admin?
-      params.require(:user).permit(:name, :email, :role)
-    else
+      # Admin can only edit basic info, not role (role changes require special process)
       params.require(:user).permit(:name, :email)
+    else
+      # Regular users can only edit their own basic info
+      params.require(:user).permit(:name, :email)
+    end
+  end
+
+  # Separate method for role changes (admin only, with additional validation)
+  def role_params
+    return {} unless current_user.admin?
+
+    # Additional validation for role changes
+    new_role = params.require(:user).permit(:role)[:role]
+    if %w[admin author reader].include?(new_role)
+      { role: new_role }
+    else
+      {}
     end
   end
 

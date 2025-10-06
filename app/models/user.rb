@@ -10,7 +10,7 @@ class User < ApplicationRecord
   has_many :likes, dependent: :destroy
   has_many :liked_posts, through: :likes, source: :blog_post
 
-  # Profile attachments
+  # Profile attachments with security validation
   has_one_attached :avatar
 
   # Validations
@@ -21,7 +21,11 @@ class User < ApplicationRecord
                     format: { with: URI::MailTo::EMAIL_REGEXP, message: "is invalid" },
                     uniqueness: { case_sensitive: false, message: "has already been taken" }
   validates :password, presence: { message: "can't be blank" },
-                       length: { minimum: 6, message: "must be at least 6 characters" },
+                       length: { minimum: 8, message: "must be at least 8 characters" },
+                       format: {
+                         with: /\A(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/,
+                         message: "must contain at least one uppercase letter, one lowercase letter, one number, and one special character"
+                       },
                        confirmation: { message: "confirmation doesn't match" }
   validates :role, presence: { message: "can't be blank" },
                    inclusion: { in: %w[admin author reader], message: "is not valid" }
@@ -33,6 +37,10 @@ class User < ApplicationRecord
   validates :twitter, format: { with: /\A@?[a-zA-Z0-9_]+\z/, message: "must be a valid Twitter handle" }, allow_blank: true
   validates :linkedin, format: { with: /\A[a-zA-Z0-9-]+\z/, message: "must be a valid LinkedIn username" }, allow_blank: true
   validates :github, format: { with: /\A[a-zA-Z0-9-]+\z/, message: "must be a valid GitHub username" }, allow_blank: true
+
+  # Avatar validation for security
+  validate :avatar_content_type
+  validate :avatar_size
 
   # Set default role
   before_validation :set_default_role, on: :create
@@ -168,7 +176,7 @@ class User < ApplicationRecord
   end
 
   # Custom validation for password strength
-  # validate :password_strength_validation, if: :password_required?
+  validate :password_strength_validation, if: :password_required?
 
   private
 
@@ -189,6 +197,23 @@ class User < ApplicationRecord
 
     unless password.match?(/[^a-zA-Z\d]/)
       errors.add(:password, "must contain at least one special character")
+    end
+  end
+
+  def avatar_content_type
+    return unless avatar.attached?
+
+    allowed_types = [ "image/png", "image/jpg", "image/jpeg", "image/gif", "image/webp" ]
+    unless allowed_types.include?(avatar.content_type)
+      errors.add(:avatar, "must be a valid image format (PNG, JPG, JPEG, GIF, WebP)")
+    end
+  end
+
+  def avatar_size
+    return unless avatar.attached?
+
+    if avatar.byte_size > 5.megabytes
+      errors.add(:avatar, "must be less than 5MB")
     end
   end
 end
