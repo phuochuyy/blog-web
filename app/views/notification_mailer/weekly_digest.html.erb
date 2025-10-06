@@ -1,0 +1,47 @@
+<h2>Weekly Digest from <%= @app_name %> 📰</h2>
+
+<p>Hi <%= @user.display_name %>,</p>
+
+<p>Here is your weekly roundup of the most interesting content from our community!</p>
+
+<div class="card">
+  <h3>This Week in Numbers:</h3>
+  <ul>
+    <li><strong><%= @posts.count %></strong> new blog posts published</li>
+    <li><strong><%= @comments_count %></strong> new comments added</li>
+    <li>Lots of engaging discussions happening!</li>
+  </ul>
+</div>
+
+<% if @posts.any? %>
+  <h3>Featured Posts This Week:</h3>
+  
+  <% @posts.each do |post| %>
+    <div class="post-preview">
+      <h4><%= post.title %></h4>
+      <div class="post-meta">
+        By <%= post.user.display_name %> • <%= post.created_at.strftime("%B %d, %Y") %>
+      </div>
+      <% if post.meta_description.present? %>
+        <p><%= truncate(post.meta_description, length: 150) %></p>
+      <% end %>
+      <div class="text-center">
+        <a href="<%= Rails.application.routes.url_helpers.blog_post_url(post) %>" class="btn">Read More</a>
+      </div>
+    </div>
+  <% end %>
+<% end %>
+
+<div class="text-center">
+  <a href="<%= @app_url %>" class="btn">Visit <%= @app_name %></a>
+</div>
+
+<div class="divider"></div>
+
+<p class="text-muted">
+  You are receiving this weekly digest because you are an active member of our community. 
+  Keep engaging with great content and discussions!
+</p>
+
+<p>Happy reading!<br>
+The <%= @app_name %> Team</p>

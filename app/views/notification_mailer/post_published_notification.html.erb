@@ -1,0 +1,39 @@
+<h2>Your Post Has Been Published! 🚀</h2>
+
+<p>Hi <%= @author.display_name %>,</p>
+
+<p>Congratulations! Your blog post "<%= @blog_post.title %>" has been published and is now live for everyone to read.</p>
+
+<div class="post-preview">
+  <h3><%= @blog_post.title %></h3>
+  <div class="post-meta">
+    Published on <%= @blog_post.created_at.strftime("%B %d, %Y at %I:%M %p") %>
+  </div>
+  <% if @blog_post.meta_description.present? %>
+    <p><%= truncate(@blog_post.meta_description, length: 200) %></p>
+  <% end %>
+</div>
+
+<div class="text-center">
+  <a href="<%= @post_url %>" class="btn">View Your Published Post</a>
+</div>
+
+<div class="divider"></div>
+
+<div class="card">
+  <h3>Share Your Success! 📢</h3>
+  <p>Now that your post is live, consider sharing it with your network:</p>
+  <ul>
+    <li>Share on social media</li>
+    <li>Send to friends and colleagues</li>
+    <li>Engage with readers who comment</li>
+    <li>Keep writing more great content!</li>
+  </ul>
+</div>
+
+<p class="text-muted">
+  Your post is now part of our community library and will help inspire other writers and readers.
+</p>
+
+<p>Keep up the great work!<br>
+The <%= @app_name %> Team</p>

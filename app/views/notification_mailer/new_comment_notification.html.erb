@@ -1,0 +1,37 @@
+<h2>New Comment on Your Post! 💬</h2>
+
+<p>Hi <%= @post_author.display_name %>,</p>
+
+<p><%= @commenter.display_name %> just commented on your post "<%= @blog_post.title %>".</p>
+
+<div class="post-preview">
+  <h3><%= @blog_post.title %></h3>
+  <div class="post-meta">
+    Published on <%= @blog_post.created_at.strftime("%B %d, %Y") %>
+  </div>
+</div>
+
+<div class="comment-preview">
+  <div style="display: flex; align-items: center; margin-bottom: 15px;">
+    <div class="user-avatar"><%= @commenter.display_name.first.upcase %></div>
+    <div>
+      <strong><%= @commenter.display_name %></strong><br>
+      <span class="text-muted"><%= @comment.created_at.strftime("%B %d, %Y at %I:%M %p") %></span>
+    </div>
+  </div>
+  <p><%= truncate(@comment.content, length: 200) %></p>
+</div>
+
+<div class="text-center">
+  <a href="<%= @post_url %>" class="btn">View Comment & Reply</a>
+</div>
+
+<div class="divider"></div>
+
+<p class="text-muted">
+  You are receiving this notification because someone commented on your blog post. 
+  You can manage your notification preferences in your account settings.
+</p>
+
+<p>Keep the conversation going!<br>
+The <%= @app_name %> Team</p>

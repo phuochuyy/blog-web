@@ -1,0 +1,36 @@
+<h2>Your Comment Has Been Approved! ✅</h2>
+
+<p>Hi <%= @commenter.display_name %>,</p>
+
+<p>Great news! Your comment on "<%= @blog_post.title %>" has been approved and is now visible to everyone.</p>
+
+<div class="post-preview">
+  <h3><%= @blog_post.title %></h3>
+  <div class="post-meta">
+    By <%= @blog_post.user.display_name %> • <%= @blog_post.created_at.strftime("%B %d, %Y") %>
+  </div>
+</div>
+
+<div class="comment-preview">
+  <div style="display: flex; align-items: center; margin-bottom: 15px;">
+    <div class="user-avatar"><%= @commenter.display_name.first.upcase %></div>
+    <div>
+      <strong><%= @commenter.display_name %></strong><br>
+      <span class="text-muted"><%= @comment.created_at.strftime("%B %d, %Y at %I:%M %p") %></span>
+    </div>
+  </div>
+  <p><%= @comment.content %></p>
+</div>
+
+<div class="text-center">
+  <a href="<%= @post_url %>" class="btn">View Your Comment</a>
+</div>
+
+<div class="divider"></div>
+
+<p class="text-muted">
+  Thank you for contributing to our community! Your thoughtful comments help make our platform a better place for everyone.
+</p>
+
+<p>Keep engaging!<br>
+The <%= @app_name %> Team</p>

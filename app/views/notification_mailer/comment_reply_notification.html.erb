@@ -1,0 +1,50 @@
+<h2>Someone Replied to Your Comment! 🔄</h2>
+
+<p>Hi <%= @original_commenter.display_name %>,</p>
+
+<p><%= @replier.display_name %> just replied to your comment on "<%= @blog_post.title %>".</p>
+
+<div class="post-preview">
+  <h3><%= @blog_post.title %></h3>
+  <div class="post-meta">
+    By <%= @blog_post.user.display_name %> • <%= @blog_post.created_at.strftime("%B %d, %Y") %>
+  </div>
+</div>
+
+<div class="comment-preview">
+  <h4>Your original comment:</h4>
+  <div style="display: flex; align-items: center; margin-bottom: 15px;">
+    <div class="user-avatar"><%= @original_commenter.display_name.first.upcase %></div>
+    <div>
+      <strong><%= @original_commenter.display_name %></strong><br>
+      <span class="text-muted"><%= @original_comment.created_at.strftime("%B %d, %Y at %I:%M %p") %></span>
+    </div>
+  </div>
+  <p><%= truncate(@original_comment.content, length: 150) %></p>
+</div>
+
+<div class="comment-preview" style="border-left-color: #28a745;">
+  <h4>Reply from <%= @replier.display_name %>:</h4>
+  <div style="display: flex; align-items: center; margin-bottom: 15px;">
+    <div class="user-avatar" style="background: #16a34a;"><%= @replier.display_name.first.upcase %></div>
+    <div>
+      <strong><%= @replier.display_name %></strong><br>
+      <span class="text-muted"><%= @reply.created_at.strftime("%B %d, %Y at %I:%M %p") %></span>
+    </div>
+  </div>
+  <p><%= truncate(@reply.content, length: 200) %></p>
+</div>
+
+<div class="text-center">
+  <a href="<%= @post_url %>" class="btn">View Full Conversation</a>
+</div>
+
+<div class="divider"></div>
+
+<p class="text-muted">
+  You are receiving this notification because someone replied to your comment. 
+  Join the conversation and keep the discussion going!
+</p>
+
+<p>Happy discussing!<br>
+The <%= @app_name %> Team</p>

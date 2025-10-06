@@ -1,0 +1,184 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-12">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">
+          <i class="bi bi-<%= @tag.persisted? ? 'pencil' : 'plus-circle' %> me-2"></i><%= @tag.persisted? ? 'Edit Tag' : 'New Tag' %>
+        </h1>
+        <%= link_to admin_tags_path, class: "btn btn-outline-secondary" do %>
+          <i class="bi bi-arrow-left me-1"></i>Back to Tags
+        <% end %>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-8">
+          <div class="card">
+            <div class="card-header">
+              <h5 class="card-title mb-0">Tag Information</h5>
+            </div>
+            <div class="card-body">
+              <%= form_with model: [:admin, @tag], local: true, class: "needs-validation", novalidate: true do |form| %>
+                <% if @tag.errors.any? %>
+                  <div class="alert alert-danger">
+                    <h6>Please fix the following errors:</h6>
+                    <ul class="mb-0">
+                      <% @tag.errors.full_messages.each do |message| %>
+                        <li><%= message %></li>
+                      <% end %>
+                    </ul>
+                  </div>
+                <% end %>
+
+                <div class="row">
+                  <div class="col-md-8">
+                    <div class="mb-3">
+                      <%= form.label :name, class: "form-label" do %>
+                        Tag Name <span class="text-danger">*</span>
+                      <% end %>
+                      <%= form.text_field :name, 
+                            class: "form-control #{'is-invalid' if @tag.errors[:name].any?}",
+                            placeholder: "e.g., ruby, rails, javascript",
+                            required: true %>
+                      <div class="form-text">
+                        Enter a descriptive name for the tag. It will be automatically converted to lowercase and slugified.
+                      </div>
+                      <% if @tag.errors[:name].any? %>
+                        <div class="invalid-feedback">
+                          <%= @tag.errors[:name].first %>
+                        </div>
+                      <% end %>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="mb-3">
+                      <%= form.label :color, class: "form-label" do %>
+                        Color <span class="text-danger">*</span>
+                      <% end %>
+                      <div class="input-group">
+                        <%= form.color_field :color, 
+                              value: @tag.color || '#3b82f6',
+                              class: "form-control form-control-color #{'is-invalid' if @tag.errors[:color].any?}" %>
+                        <span class="input-group-text">
+                          <i class="bi bi-palette"></i>
+                        </span>
+                      </div>
+                      <div class="form-text">
+                        Choose a color for the tag badge.
+                      </div>
+                      <% if @tag.errors[:color].any? %>
+                        <div class="invalid-feedback">
+                          <%= @tag.errors[:color].first %>
+                        </div>
+                      <% end %>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <%= form.label :description, class: "form-label" do %>
+                    Description
+                  <% end %>
+                  <%= form.text_area :description, 
+                        class: "form-control #{'is-invalid' if @tag.errors[:description].any?}",
+                        rows: 3,
+                        placeholder: "Optional description for the tag..." %>
+                  <div class="form-text">
+                    Provide a brief description of what this tag represents.
+                  </div>
+                  <% if @tag.errors[:description].any? %>
+                    <div class="invalid-feedback">
+                      <%= @tag.errors[:description].first %>
+                    </div>
+                  <% end %>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                  <%= link_to admin_tags_path, class: "btn btn-secondary" do %>
+                    <i class="bi bi-x-circle me-1"></i>Cancel
+                  <% end %>
+                  <%= form.submit (@tag.persisted? ? "Update Tag" : "Create Tag"), class: "btn btn-primary" do %>
+                    <i class="bi bi-check-circle me-1"></i><%= @tag.persisted? ? "Update Tag" : "Create Tag" %>
+                  <% end %>
+                </div>
+              <% end %>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="card">
+            <div class="card-header">
+              <h5 class="card-title mb-0">Tag Preview</h5>
+            </div>
+            <div class="card-body">
+              <div class="text-center">
+                <div id="tag-preview" class="mb-3">
+                  <span class="badge fs-6" style="background-color: #3b82f6; color: white;">
+                    Sample Tag
+                  </span>
+                </div>
+                <p class="text-muted small mb-0">
+                  This is how your tag will appear in the blog posts.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card mt-3">
+            <div class="card-header">
+              <h5 class="card-title mb-0">Tips</h5>
+            </div>
+            <div class="card-body">
+              <ul class="list-unstyled mb-0">
+                <li class="mb-2">
+                  <i class="bi bi-lightbulb text-warning me-2"></i>
+                  Use descriptive, specific names
+                </li>
+                <li class="mb-2">
+                  <i class="bi bi-lightbulb text-warning me-2"></i>
+                  Keep names short and memorable
+                </li>
+                <li class="mb-2">
+                  <i class="bi bi-lightbulb text-warning me-2"></i>
+                  Use consistent naming conventions
+                </li>
+                <li class="mb-0">
+                  <i class="bi bi-lightbulb text-warning me-2"></i>
+                  Choose colors that stand out
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const nameInput = document.querySelector('input[name="tag[name]"]');
+  const colorInput = document.querySelector('input[name="tag[color]"]');
+  const preview = document.getElementById('tag-preview');
+  
+  function updatePreview() {
+    const name = nameInput.value || 'Sample Tag';
+    const color = colorInput.value || '#3b82f6';
+    
+    preview.innerHTML = `<span class="badge fs-6" style="background-color: ${color}; color: white;">${name}</span>`;
+  }
+  
+  nameInput.addEventListener('input', updatePreview);
+  colorInput.addEventListener('input', updatePreview);
+  
+  // Form validation
+  const form = document.querySelector('.needs-validation');
+  form.addEventListener('submit', function(event) {
+    if (!form.checkValidity()) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    form.classList.add('was-validated');
+  });
+});
+</script>

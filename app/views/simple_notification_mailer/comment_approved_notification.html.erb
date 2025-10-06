@@ -1,0 +1,13 @@
+<h2>Comment Approved!</h2>
+
+<p>Hello <%= @commenter.display_name %>,</p>
+
+<p>Great news! Your comment on "<%= @blog_post.title %>" has been approved and is now visible to other readers.</p>
+
+<div style="background: #d4edda; padding: 15px; border-left: 4px solid #28a745; margin: 15px 0;">
+  <p><%= @comment.content %></p>
+</div>
+
+<p>Thank you for contributing to our community!</p>
+
+<p>The <%= @app_name %> Team</p>

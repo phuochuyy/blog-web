@@ -1,0 +1,23 @@
+<h2>Weekly Digest</h2>
+
+<p>Hello <%= @user.display_name %>,</p>
+
+<p>Here is your weekly digest from <%= @app_name %>:</p>
+
+<h3>Recent Posts</h3>
+<% if @posts.any? %>
+  <ul>
+    <% @posts.each do |post| %>
+      <li><strong><%= post.title %></strong> by <%= post.user.display_name %></li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No new posts this week.</p>
+<% end %>
+
+<h3>Community Activity</h3>
+<p><%= @comments_count %> new comments were posted this week!</p>
+
+<p>Thank you for being part of our community!</p>
+
+<p>The <%= @app_name %> Team</p>

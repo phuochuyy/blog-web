@@ -1,0 +1,13 @@
+<h2>New Comment on Your Post</h2>
+
+<p>Hello <%= @post_author.display_name %>,</p>
+
+<p><%= @commenter.display_name %> has commented on your post "<%= @blog_post.title %>":</p>
+
+<div style="background: #f8f9fa; padding: 15px; border-left: 4px solid #007bff; margin: 15px 0;">
+  <p><%= @comment.content %></p>
+</div>
+
+<p>Thank you for sharing your content with our community!</p>
+
+<p>The <%= @app_name %> Team</p>

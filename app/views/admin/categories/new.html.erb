@@ -1,0 +1,238 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-12">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">
+          <i class="bi bi-<%= @category.persisted? ? 'pencil' : 'plus-circle' %> me-2"></i><%= @category.persisted? ? 'Edit Category' : 'New Category' %>
+        </h1>
+        <%= link_to admin_categories_path, class: "btn btn-outline-secondary" do %>
+          <i class="bi bi-arrow-left me-1"></i>Back to Categories
+        <% end %>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-8">
+          <div class="card">
+            <div class="card-header">
+              <h5 class="card-title mb-0">Category Information</h5>
+            </div>
+            <div class="card-body">
+              <%= form_with model: [:admin, @category], local: true, class: "needs-validation", novalidate: true do |form| %>
+                <% if @category.errors.any? %>
+                  <div class="alert alert-danger">
+                    <h6>Please fix the following errors:</h6>
+                    <ul class="mb-0">
+                      <% @category.errors.full_messages.each do |message| %>
+                        <li><%= message %></li>
+                      <% end %>
+                    </ul>
+                  </div>
+                <% end %>
+
+                <div class="row">
+                  <div class="col-md-8">
+                    <div class="mb-3">
+                      <%= form.label :name, class: "form-label" do %>
+                        Category Name <span class="text-danger">*</span>
+                      <% end %>
+                      <%= form.text_field :name, 
+                            class: "form-control #{'is-invalid' if @category.errors[:name].any?}",
+                            placeholder: "e.g., Technology, Web Development, Lifestyle",
+                            required: true %>
+                      <div class="form-text">
+                        Enter a descriptive name for the category. It will be automatically converted to lowercase and slugified.
+                      </div>
+                      <% if @category.errors[:name].any? %>
+                        <div class="invalid-feedback">
+                          <%= @category.errors[:name].first %>
+                        </div>
+                      <% end %>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="mb-3">
+                      <%= form.label :color, class: "form-label" do %>
+                        Color <span class="text-danger">*</span>
+                      <% end %>
+                      <div class="input-group">
+                        <%= form.color_field :color, 
+                              value: @category.color || '#10b981',
+                              class: "form-control form-control-color #{'is-invalid' if @category.errors[:color].any?}" %>
+                        <span class="input-group-text">
+                          <i class="bi bi-palette"></i>
+                        </span>
+                      </div>
+                      <div class="form-text">
+                        Choose a color for the category badge.
+                      </div>
+                      <% if @category.errors[:color].any? %>
+                        <div class="invalid-feedback">
+                          <%= @category.errors[:color].first %>
+                        </div>
+                      <% end %>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <%= form.label :parent_id, class: "form-label" do %>
+                    Parent Category
+                  <% end %>
+                  <%= form.select :parent_id, 
+                        options_from_collection_for_select(@parent_categories, :id, :name, @category.parent_id),
+                        { prompt: "Select parent category (optional)" },
+                        class: "form-select #{'is-invalid' if @category.errors[:parent_id].any?}" %>
+                  <div class="form-text">
+                    Select a parent category to create a subcategory. Leave empty for root category.
+                  </div>
+                  <% if @category.errors[:parent_id].any? %>
+                    <div class="invalid-feedback">
+                      <%= @category.errors[:parent_id].first %>
+                    </div>
+                  <% end %>
+                </div>
+
+                <div class="mb-3">
+                  <%= form.label :description, class: "form-label" do %>
+                    Description
+                  <% end %>
+                  <%= form.text_area :description, 
+                        class: "form-control #{'is-invalid' if @category.errors[:description].any?}",
+                        rows: 3,
+                        placeholder: "Optional description for the category..." %>
+                  <div class="form-text">
+                    Provide a brief description of what this category represents.
+                  </div>
+                  <% if @category.errors[:description].any? %>
+                    <div class="invalid-feedback">
+                      <%= @category.errors[:description].first %>
+                    </div>
+                  <% end %>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                  <%= link_to admin_categories_path, class: "btn btn-secondary" do %>
+                    <i class="bi bi-x-circle me-1"></i>Cancel
+                  <% end %>
+                  <%= form.submit (@category.persisted? ? "Update Category" : "Create Category"), class: "btn btn-primary" do %>
+                    <i class="bi bi-check-circle me-1"></i><%= @category.persisted? ? "Update Category" : "Create Category" %>
+                  <% end %>
+                </div>
+              <% end %>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="card">
+            <div class="card-header">
+              <h5 class="card-title mb-0">Category Preview</h5>
+            </div>
+            <div class="card-body">
+              <div class="text-center">
+                <div id="category-preview" class="mb-3">
+                  <span class="badge fs-6" style="background-color: #10b981; color: white;">
+                    Sample Category
+                  </span>
+                </div>
+                <p class="text-muted small mb-0">
+                  This is how your category will appear in the blog posts.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card mt-3">
+            <div class="card-header">
+              <h5 class="card-title mb-0">Category Hierarchy</h5>
+            </div>
+            <div class="card-body">
+              <% if Category.root_categories.any? %>
+                <div class="category-tree">
+                  <% Category.root_categories.each do |root| %>
+                    <div class="mb-2">
+                      <div class="d-flex align-items-center">
+                        <i class="bi bi-folder me-2"></i>
+                        <span class="badge" style="background-color: <%= root.color %>; color: white;">
+                          <%= root.name %>
+                        </span>
+                      </div>
+                      <% if root.children.any? %>
+                        <div class="ms-4">
+                          <% root.children.each do |child| %>
+                            <div class="d-flex align-items-center mb-1">
+                              <i class="bi bi-arrow-right me-2"></i>
+                              <span class="badge" style="background-color: <%= child.color %>; color: white;">
+                                <%= child.name %>
+                              </span>
+                            </div>
+                          <% end %>
+                        </div>
+                      <% end %>
+                    </div>
+                  <% end %>
+                </div>
+              <% else %>
+                <p class="text-muted mb-0">No categories created yet.</p>
+              <% end %>
+            </div>
+          </div>
+
+          <div class="card mt-3">
+            <div class="card-header">
+              <h5 class="card-title mb-0">Tips</h5>
+            </div>
+            <div class="card-body">
+              <ul class="list-unstyled mb-0">
+                <li class="mb-2">
+                  <i class="bi bi-lightbulb text-warning me-2"></i>
+                  Use clear, descriptive names
+                </li>
+                <li class="mb-2">
+                  <i class="bi bi-lightbulb text-warning me-2"></i>
+                  Create logical hierarchies
+                </li>
+                <li class="mb-2">
+                  <i class="bi bi-lightbulb text-warning me-2"></i>
+                  Use consistent naming conventions
+                </li>
+                <li class="mb-0">
+                  <i class="bi bi-lightbulb text-warning me-2"></i>
+                  Choose colors that stand out
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const nameInput = document.querySelector('input[name="category[name]"]');
+  const colorInput = document.querySelector('input[name="category[color]"]');
+  const preview = document.getElementById('category-preview');
+  
+  function updatePreview() {
+    const name = nameInput.value || 'Sample Category';
+    const color = colorInput.value || '#10b981';
+    
+    preview.innerHTML = `<span class="badge fs-6" style="background-color: ${color}; color: white;">${name}</span>`;
+  }
+  
+  nameInput.addEventListener('input', updatePreview);
+  colorInput.addEventListener('input', updatePreview);
+  
+  // Form validation
+  const form = document.querySelector('.needs-validation');
+  form.addEventListener('submit', function(event) {
+    if (!form.checkValidity()) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    form.classList.add('was-validated');
+  });
+});
+</script>

@@ -1,0 +1,342 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-12">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">
+          <span class="badge me-2" style="background-color: <%= @category.color %>; color: white;">
+            <%= @category.name %>
+          </span>
+          Category Details
+        </h1>
+        <div>
+          <%= link_to edit_admin_category_path(@category), class: "btn btn-outline-primary me-2" do %>
+            <i class="bi bi-pencil me-1"></i>Edit
+          <% end %>
+          <%= link_to admin_categories_path, class: "btn btn-outline-secondary" do %>
+            <i class="bi bi-arrow-left me-1"></i>Back to Categories
+          <% end %>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-8">
+          <!-- Category Information -->
+          <div class="card mb-4">
+            <div class="card-header">
+              <h5 class="card-title mb-0">Category Information</h5>
+            </div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-6">
+                  <dl class="row">
+                    <dt class="col-sm-4">Name:</dt>
+                    <dd class="col-sm-8">
+                      <span class="badge fs-6" style="background-color: <%= @category.color %>; color: white;">
+                        <%= @category.name %>
+                      </span>
+                    </dd>
+                    
+                    <dt class="col-sm-4">Slug:</dt>
+                    <dd class="col-sm-8">
+                      <code>#<%= @category.slug %></code>
+                    </dd>
+                    
+                    <dt class="col-sm-4">Type:</dt>
+                    <dd class="col-sm-8">
+                      <% if @category.root? %>
+                        <span class="badge bg-primary">Root Category</span>
+                      <% else %>
+                        <span class="badge bg-secondary">Subcategory</span>
+                      <% end %>
+                    </dd>
+                    
+                    <dt class="col-sm-4">Color:</dt>
+                    <dd class="col-sm-8">
+                      <div class="d-flex align-items-center">
+                        <div class="color-preview me-2" style="width: 20px; height: 20px; background-color: <%= @category.color %>; border-radius: 3px;"></div>
+                        <code><%= @category.color %></code>
+                      </div>
+                    </dd>
+                  </dl>
+                </div>
+                <div class="col-md-6">
+                  <dl class="row">
+                    <dt class="col-sm-4">Posts:</dt>
+                    <dd class="col-sm-8">
+                      <span class="badge bg-secondary">
+                        <%= @category.blog_posts_count %> posts
+                      </span>
+                    </dd>
+                    
+                    <% if @category.parent %>
+                      <dt class="col-sm-4">Parent:</dt>
+                      <dd class="col-sm-8">
+                        <%= link_to admin_category_path(@category.parent), class: "text-decoration-none" do %>
+                          <span class="badge" style="background-color: <%= @category.parent.color %>; color: white;">
+                            <%= @category.parent.name %>
+                          </span>
+                        <% end %>
+                      </dd>
+                    <% end %>
+                    
+                    <% if @category.children.any? %>
+                      <dt class="col-sm-4">Children:</dt>
+                      <dd class="col-sm-8">
+                        <span class="badge bg-info">
+                          <%= @category.children.count %> subcategories
+                        </span>
+                      </dd>
+                    <% end %>
+                    
+                    <dt class="col-sm-4">Created:</dt>
+                    <dd class="col-sm-8">
+                      <%= @category.created_at.strftime("%B %d, %Y at %I:%M %p") %>
+                    </dd>
+                    
+                    <dt class="col-sm-4">Updated:</dt>
+                    <dd class="col-sm-8">
+                      <%= @category.updated_at.strftime("%B %d, %Y at %I:%M %p") %>
+                    </dd>
+                  </dl>
+                </div>
+              </div>
+              
+              <% if @category.description.present? %>
+                <hr>
+                <h6>Description:</h6>
+                <p class="text-muted"><%= @category.description %></p>
+              <% end %>
+              
+              <% if @category.children.any? %>
+                <hr>
+                <h6>Subcategories:</h6>
+                <div class="d-flex flex-wrap gap-2">
+                  <% @category.children.each do |child| %>
+                    <%= link_to admin_category_path(child), class: "text-decoration-none" do %>
+                      <span class="badge" style="background-color: <%= child.color %>; color: white;">
+                        <%= child.name %>
+                        <span class="badge bg-light text-dark ms-1">
+                          <%= child.blog_posts_count %>
+                        </span>
+                      </span>
+                    <% end %>
+                  <% end %>
+                </div>
+              <% end %>
+            </div>
+          </div>
+
+          <!-- Associated Blog Posts -->
+          <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <h5 class="card-title mb-0">Associated Blog Posts</h5>
+              <span class="badge bg-primary"><%= @blog_posts.total_count %> posts</span>
+            </div>
+            <div class="card-body p-0">
+              <% if @blog_posts.any? %>
+                <div class="table-responsive">
+                  <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Tags</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                        <th width="100">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <% @blog_posts.each do |post| %>
+                        <tr>
+                          <td>
+                            <div class="d-flex align-items-center">
+                              <% if post.banner_image.attached? %>
+                                <%= image_tag post.banner_image, 
+                                      class: "rounded me-2", 
+                                      style: "width: 40px; height: 30px; object-fit: cover;" %>
+                              <% end %>
+                              <div>
+                                <div class="fw-medium">
+                                  <%= link_to post.title, blog_post_path(post), 
+                                        class: "text-decoration-none" %>
+                                </div>
+                                <small class="text-muted">
+                                  <%= truncate(strip_tags(post.body.to_s), length: 60) %>
+                                </small>
+                              </div>
+                            </div>
+                          </td>
+                          <td>
+                            <%= link_to post.user.name, user_path(post.user), 
+                                  class: "text-decoration-none" %>
+                          </td>
+                          <td>
+                            <% if post.tags.any? %>
+                              <div class="d-flex flex-wrap gap-1">
+                                <% post.tags.first(3).each do |tag| %>
+                                  <span class="badge" style="background-color: <%= tag.color %>; color: white; font-size: 0.7em;">
+                                    <%= tag.name %>
+                                  </span>
+                                <% end %>
+                                <% if post.tags.count > 3 %>
+                                  <span class="badge bg-light text-dark" style="font-size: 0.7em;">
+                                    +<%= post.tags.count - 3 %>
+                                  </span>
+                                <% end %>
+                              </div>
+                            <% else %>
+                              <span class="text-muted">No tags</span>
+                            <% end %>
+                          </td>
+                          <td>
+                            <% if post.published? %>
+                              <span class="badge bg-success">Published</span>
+                            <% else %>
+                              <span class="badge bg-warning">Draft</span>
+                            <% end %>
+                          </td>
+                          <td>
+                            <small class="text-muted">
+                              <%= post.created_at.strftime("%b %d, %Y") %>
+                            </small>
+                          </td>
+                          <td>
+                            <%= link_to blog_post_path(post), 
+                                  class: "btn btn-sm btn-outline-primary", 
+                                  title: "View" do %>
+                              <i class="bi bi-eye"></i>
+                            <% end %>
+                          </td>
+                        </tr>
+                      <% end %>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Pagination -->
+                <div class="card-footer">
+                  <%= paginate @blog_posts, theme: 'twitter-bootstrap-4' %>
+                </div>
+              <% else %>
+                <div class="text-center py-5">
+                  <i class="bi bi-file-text display-1 text-muted"></i>
+                  <h5 class="mt-3">No blog posts found</h5>
+                  <p class="text-muted">This category is not associated with any blog posts yet.</p>
+                </div>
+              <% end %>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <!-- Quick Actions -->
+          <div class="card mb-4">
+            <div class="card-header">
+              <h5 class="card-title mb-0">Quick Actions</h5>
+            </div>
+            <div class="card-body">
+              <div class="d-grid gap-2">
+                <%= link_to edit_admin_category_path(@category), class: "btn btn-primary" do %>
+                  <i class="bi bi-pencil me-1"></i>Edit Category
+                <% end %>
+                
+                <% unless @category.children.any? || @category.blog_posts.any? %>
+                  <%= link_to admin_category_path(@category), 
+                        method: :delete,
+                        data: { 
+                          confirm: "Are you sure? This will permanently delete the category.",
+                          turbo_method: :delete 
+                        },
+                        class: "btn btn-outline-danger" do %>
+                    <i class="bi bi-trash me-1"></i>Delete Category
+                  <% end %>
+                <% end %>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category Statistics -->
+          <div class="card mb-4">
+            <div class="card-header">
+              <h5 class="card-title mb-0">Statistics</h5>
+            </div>
+            <div class="card-body">
+              <div class="row text-center">
+                <div class="col-6">
+                  <div class="border-end">
+                    <h4 class="text-primary mb-1"><%= @category.blog_posts_count %></h4>
+                    <small class="text-muted">Total Posts</small>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <h4 class="text-success mb-1">
+                    <%= @category.blog_posts.published.count %>
+                  </h4>
+                  <small class="text-muted">Published</small>
+                </div>
+              </div>
+              <% if @category.children.any? %>
+                <hr>
+                <div class="text-center">
+                  <h4 class="text-info mb-1"><%= @category.children.count %></h4>
+                  <small class="text-muted">Subcategories</small>
+                </div>
+              <% end %>
+            </div>
+          </div>
+
+          <!-- Category Hierarchy -->
+          <div class="card">
+            <div class="card-header">
+              <h5 class="card-title mb-0">Category Hierarchy</h5>
+            </div>
+            <div class="card-body">
+              <div class="category-tree">
+                <% if @category.parent %>
+                  <div class="mb-2">
+                    <small class="text-muted">Parent:</small>
+                    <div class="d-flex align-items-center">
+                      <i class="bi bi-arrow-up me-2"></i>
+                      <%= link_to admin_category_path(@category.parent), class: "text-decoration-none" do %>
+                        <span class="badge" style="background-color: <%= @category.parent.color %>; color: white;">
+                          <%= @category.parent.name %>
+                        </span>
+                      <% end %>
+                    </div>
+                  </div>
+                <% end %>
+                
+                <div class="mb-2">
+                  <small class="text-muted">Current:</small>
+                  <div class="d-flex align-items-center">
+                    <i class="bi bi-folder me-2"></i>
+                    <span class="badge" style="background-color: <%= @category.color %>; color: white;">
+                      <%= @category.name %>
+                    </span>
+                  </div>
+                </div>
+                
+                <% if @category.children.any? %>
+                  <div class="mb-2">
+                    <small class="text-muted">Children:</small>
+                    <% @category.children.each do |child| %>
+                      <div class="d-flex align-items-center ms-3">
+                        <i class="bi bi-arrow-down me-2"></i>
+                        <%= link_to admin_category_path(child), class: "text-decoration-none" do %>
+                          <span class="badge" style="background-color: <%= child.color %>; color: white;">
+                            <%= child.name %>
+                          </span>
+                        <% end %>
+                      </div>
+                    <% end %>
+                  </div>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
