@@ -1,19 +1,20 @@
-<div>
-  <div>
-    <%= link_to @blog_post, class: "inline-flex items-center text-indigo-600 hover:text-indigo-800 font-medium" do %>
+<div class="container py-12">
+  <div class="max-w-4xl mx-auto">
+    <!-- Header -->
+    <div class="mb-8">
+      <%= link_to @blog_post, class: "inline-flex items-center text-blue-600 hover:text-blue-800 font-medium mb-4" do %>
+        ← Back to Post
+      <% end %>
       
-      Back to Post
-    <% end %>
+      <h1 class="text-3xl font-bold text-gray-900 mb-2">
+        Edit Comment
+      </h1>
+      <p class="text-lg text-gray-600">
+        Editing your comment on "<%= @blog_post.title %>"
+      </p>
+    </div>
+    
+    <!-- Comment Form -->
+    <%= render 'form', comment: @comment %>
   </div>
-  
-  <div>
-    <h1>
-      Edit Comment
-    </h1>
-    <p>
-      Editing your comment on "<%= @blog_post.title %>"
-    </p>
-  </div>
-  
-  <%= render 'form', comment: @comment %>
 </div>
