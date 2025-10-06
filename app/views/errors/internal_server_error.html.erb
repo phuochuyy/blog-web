@@ -1,29 +1,30 @@
-<% content_for :title, "Server Error - BlogHub" %>
+<% content_for :title, "Server Error - Blog" %>
 <% content_for :description, "Something went wrong on our end. Please try again later." %>
 
-<div>
-  <div>
-    <div>
-      <div>
-        
+<div class="min-vh-100 d-flex align-items-center justify-content-center bg-light">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-6 col-md-8 col-sm-10">
+        <div class="text-center">
+          <div class="error-icon mb-4">
+            <i class="bi bi-exclamation-triangle text-warning" style="font-size: 6rem;"></i>
+          </div>
+          <h1 class="display-1 fw-bold text-danger mb-3">500</h1>
+          <h2 class="h3 fw-bold text-dark mb-3">Server Error</h2>
+          <p class="text-muted mb-4">
+            Something went wrong on our end. We're working to fix this issue.
+          </p>
+          <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
+            <%= link_to root_path, class: "btn btn-primary btn-lg" do %>
+              <i class="bi bi-house me-2"></i>Go Home
+            <% end %>
+            
+            <button onclick="window.location.reload()" class="btn btn-outline-secondary btn-lg">
+              <i class="bi bi-arrow-clockwise me-2"></i>Try Again
+            </button>
+          </div>
+        </div>
       </div>
-      <h2>
-        500 - Server Error
-      </h2>
-      <p>
-        Something went wrong on our end. We're working to fix this issue.
-      </p>
-    </div>
-    <div>
-      <%= link_to root_path, class: "group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors duration-200" do %>
-        
-        Go Home
-      <% end %>
-      
-      <button onclick="window.location.reload()">
-        
-        Try Again
-      </button>
     </div>
   </div>
 </div>
