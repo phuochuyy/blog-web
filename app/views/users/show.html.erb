@@ -1,77 +1,234 @@
 <% content_for :title, @user.display_name %>
 
-<div>
-  <% if notice.present? %>
-    <p id="notice"><%= notice %></p>
-  <% end %>
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <% if notice.present? %>
+        <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+          <i class="bi bi-check-circle me-2"></i>
+          <span id="notice"><%= notice %></span>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      <% end %>
 
-  <div>
-    <h1><%= @user.display_name %></h1>
-    <% if current_user.can_edit_user?(@user) %>
-      <%= link_to "Edit Profile", edit_user_path(@user), class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-indigo-500 text-white block font-medium" %>
-    <% end %>
-  </div>
-
-  <!-- User Info Card -->
-  <div>
-    <div>
-      <h3>User Information</h3>
-    </div>
-    <div>
-      <dl>
-        <div>
-          <dt>Name</dt>
-          <dd><%= @user.name %></dd>
-        </div>
-        <div>
-          <dt>Email</dt>
-          <dd><%= @user.email %></dd>
-        </div>
-        <div>
-          <dt>Role</dt>
-          <dd>
-            <spanbg-red-100 text-red-800' : @user.author? ? 'bg-blue-100 text-blue-800' : 'bg-gray-100 text-gray-800' %>">
-              <%= @user.role.capitalize %>
-            </span>
-          </dd>
-        </div>
-        <div>
-          <dt>Member since</dt>
-          <dd><%= @user.created_at.strftime("%B %d, %Y") %></dd>
-        </div>
-        <div>
-          <dt>Total Posts</dt>
-          <dd>
-            <%= @user.blog_posts.count %>
-            <% if @user.blog_posts.published.any? %>
-              <span>
-                <%= link_to feeds_author_path(@user), class: "inline-flex items-center text-orange-600 hover:text-orange-700 text-xs" do %>
-                  
-                  RSS Feed
-                <% end %>
-              </span>
+      <!-- Header Section -->
+      <div class="row mb-4">
+        <div class="col-12">
+          <div class="d-flex align-items-center justify-content-between">
+            <div>
+              <h1 class="display-6 fw-bold text-dark mb-2">
+                <i class="bi bi-person-circle me-3"></i><%= @user.display_name %>
+              </h1>
+              <p class="text-muted mb-0">User Profile</p>
+            </div>
+            <% if current_user.can_edit_user?(@user) %>
+              <%= link_to edit_user_path(@user), class: "btn btn-primary btn-lg" do %>
+                <i class="bi bi-pencil-square me-2"></i>Edit Profile
+              <% end %>
             <% end %>
-          </dd>
+          </div>
         </div>
-      </dl>
-    </div>
-  </div>
+      </div>
 
-  <!-- User's Blog Posts -->
-  <% if @blog_posts.any? %>
-    <div>
-      <h2>Blog Posts by <%= @user.display_name %></h2>
-      <div>
-        <%= render @blog_posts %>
+      <!-- User Profile Card -->
+      <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+          <h3 class="card-title mb-0">
+            <i class="bi bi-person-lines-fill me-2"></i>User Information
+          </h3>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <!-- User Avatar -->
+            <div class="col-md-3 text-center mb-4 mb-md-0">
+              <div class="user-avatar-large mx-auto mb-3">
+                <%= @user.display_name.first.upcase %>
+              </div>
+              <h5 class="fw-bold text-dark"><%= @user.display_name %></h5>
+              <p class="text-muted small">Member since <%= @user.created_at.strftime("%B %Y") %></p>
+            </div>
+            
+            <!-- User Details -->
+            <div class="col-md-9">
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <div class="d-flex align-items-center">
+                    <div class="me-3">
+                      <i class="bi bi-person-fill text-primary fs-4"></i>
+                    </div>
+                    <div>
+                      <h6 class="fw-bold text-dark mb-1">Full Name</h6>
+                      <p class="text-muted mb-0"><%= @user.name %></p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                  <div class="d-flex align-items-center">
+                    <div class="me-3">
+                      <i class="bi bi-envelope-fill text-primary fs-4"></i>
+                    </div>
+                    <div>
+                      <h6 class="fw-bold text-dark mb-1">Email</h6>
+                      <p class="text-muted mb-0"><%= @user.email %></p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                  <div class="d-flex align-items-center">
+                    <div class="me-3">
+                      <i class="bi bi-shield-check text-primary fs-4"></i>
+                    </div>
+                    <div>
+                      <h6 class="fw-bold text-dark mb-1">Role</h6>
+                      <div>
+                        <% if @user.admin? %>
+                          <span class="badge bg-danger fs-6 px-3 py-2">
+                            <i class="bi bi-shield-check me-1"></i>Admin
+                          </span>
+                        <% elsif @user.author? %>
+                          <span class="badge bg-success fs-6 px-3 py-2">
+                            <i class="bi bi-pencil-square me-1"></i>Author
+                          </span>
+                        <% else %>
+                          <span class="badge bg-info fs-6 px-3 py-2">
+                            <i class="bi bi-person me-1"></i>Reader
+                          </span>
+                        <% end %>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                  <div class="d-flex align-items-center">
+                    <div class="me-3">
+                      <i class="bi bi-calendar-check text-primary fs-4"></i>
+                    </div>
+                    <div>
+                      <h6 class="fw-bold text-dark mb-1">Member Since</h6>
+                      <p class="text-muted mb-0"><%= @user.created_at.strftime("%B %d, %Y") %></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- User Stats Cards -->
+      <div class="row mb-4">
+        <div class="col-md-3 col-sm-6 mb-3">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body text-center">
+              <div class="text-primary mb-2">
+                <i class="bi bi-journal-text fs-1"></i>
+              </div>
+              <h5 class="fw-bold text-dark"><%= @user.blog_posts.count %></h5>
+              <p class="text-muted mb-0">Total Posts</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-3 col-sm-6 mb-3">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body text-center">
+              <div class="text-success mb-2">
+                <i class="bi bi-eye-fill fs-1"></i>
+              </div>
+              <h5 class="fw-bold text-dark"><%= @user.blog_posts.published.count %></h5>
+              <p class="text-muted mb-0">Published</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-3 col-sm-6 mb-3">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body text-center">
+              <div class="text-warning mb-2">
+                <i class="bi bi-heart-fill fs-1"></i>
+              </div>
+              <h5 class="fw-bold text-dark"><%= @user.likes.count %></h5>
+              <p class="text-muted mb-0">Likes Received</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-3 col-sm-6 mb-3">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body text-center">
+              <div class="text-info mb-2">
+                <i class="bi bi-chat-dots-fill fs-1"></i>
+              </div>
+              <h5 class="fw-bold text-dark"><%= @user.comments.count %></h5>
+              <p class="text-muted mb-0">Comments</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- User's Blog Posts -->
+      <% if @blog_posts.any? %>
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-header bg-light">
+            <div class="d-flex align-items-center justify-content-between">
+              <h3 class="card-title mb-0">
+                <i class="bi bi-journal-text me-2"></i>Blog Posts by <%= @user.display_name %>
+              </h3>
+              <% if @user.blog_posts.published.any? %>
+                <%= link_to feeds_author_path(@user), class: "btn btn-outline-primary btn-sm" do %>
+                  <i class="bi bi-rss me-1"></i>RSS Feed
+                <% end %>
+              <% end %>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <%= render @blog_posts %>
+            </div>
+          </div>
+        </div>
+      <% else %>
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-body text-center py-5">
+            <div class="empty-state-icon mb-4">
+              <i class="bi bi-journal-x text-muted" style="font-size: 4rem;"></i>
+            </div>
+            <h3 class="fw-bold text-dark mb-3">No blog posts yet</h3>
+            <p class="text-muted mb-4">
+              <%= @user.display_name %> hasn't written any blog posts yet.
+            </p>
+            <% if current_user == @user %>
+              <%= link_to new_blog_post_path, class: "btn btn-primary" do %>
+                <i class="bi bi-plus-circle me-2"></i>Write Your First Post
+              <% end %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+
+      <!-- Action Buttons -->
+      <div class="d-flex gap-3 justify-content-center">
+        <%= link_to users_path, class: "btn btn-outline-secondary" do %>
+          <i class="bi bi-arrow-left me-2"></i>Back to Users
+        <% end %>
+        
+        <% if current_user.can_edit_user?(@user) %>
+          <%= link_to edit_user_path(@user), class: "btn btn-primary" do %>
+            <i class="bi bi-pencil-square me-2"></i>Edit Profile
+          <% end %>
+        <% end %>
+        
+        <% if current_user.can_delete_user?(@user) %>
+          <%= button_to @user, method: :delete, 
+              class: "btn btn-outline-danger", 
+              data: { turbo_confirm: "Are you sure you want to delete this user?" } do %>
+            <i class="bi bi-trash me-2"></i>Delete User
+          <% end %>
+        <% end %>
       </div>
     </div>
-  <% else %>
-    <div>
-      <p>No blog posts yet.</p>
-    </div>
-  <% end %>
-
-  <div>
-    <%= link_to "Back to Users", users_path, class: "rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
   </div>
 </div>
