@@ -1,136 +1,196 @@
 <% content_for :title, "Admin Dashboard" %>
 
-<div>
-  <h1>Admin Dashboard</h1>
-
-  <!-- Stats Cards -->
-  <div>
-    <div>
-      <div>
-        <div>
-          <div>
-            <div>
-              
-            </div>
-          </div>
-          <div>
-            <dl>
-              <dt>Total Users</dt>
-              <dd><%= @total_users %></dd>
-            </dl>
-          </div>
-        </div>
+<div class="container py-5">
+  <div class="row">
+    <div class="col-12">
+      <!-- Header -->
+      <div class="mb-4">
+        <h1 class="display-6 fw-bold text-dark mb-2">
+          <i class="bi bi-speedometer2 me-3"></i>Admin Dashboard
+        </h1>
+        <p class="text-muted">Manage your blog platform</p>
       </div>
-    </div>
 
-    <div>
-      <div>
-        <div>
-          <div>
-            <div>
-              
-            </div>
-          </div>
-          <div>
-            <dl>
-              <dt>Total Posts</dt>
-              <dd><%= @total_posts %></dd>
-            </dl>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div>
-      <div>
-        <div>
-          <div>
-            <div>
-              
-            </div>
-          </div>
-          <div>
-            <dl>
-              <dt>Admins</dt>
-              <dd><%= @admin_count %></dd>
-            </dl>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div>
-      <div>
-        <div>
-          <div>
-            <div>
-              
-            </div>
-          </div>
-          <div>
-            <dl>
-              <dt>Authors</dt>
-              <dd><%= @author_count %></dd>
-            </dl>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Users Table -->
-  <div>
-    <div>
-      <h3>Users Management</h3>
-      <p>Manage user accounts and roles</p>
-    </div>
-    <ul>
-      <% @users.each do |user| %>
-        <li>
-          <div>
-            <div>
-              <div>
-                <div>
-                  <span><%= user.display_name.first.upcase %></span>
+      <!-- Stats Cards -->
+      <div class="row mb-4">
+        <div class="col-lg-3 col-md-6 mb-3">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-center">
+                <div class="flex-shrink-0">
+                  <div class="bg-primary bg-opacity-10 rounded-3 p-3">
+                    <i class="bi bi-people-fill text-primary fs-4"></i>
+                  </div>
+                </div>
+                <div class="flex-grow-1 ms-3">
+                  <h5 class="fw-bold text-dark mb-1"><%= @total_users %></h5>
+                  <p class="text-muted mb-0">Total Users</p>
                 </div>
               </div>
-              <div>
-                <div><%= user.display_name %></div>
-                <div><%= user.email %></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-3">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-center">
+                <div class="flex-shrink-0">
+                  <div class="bg-success bg-opacity-10 rounded-3 p-3">
+                    <i class="bi bi-journal-text text-success fs-4"></i>
+                  </div>
+                </div>
+                <div class="flex-grow-1 ms-3">
+                  <h5 class="fw-bold text-dark mb-1"><%= @total_posts %></h5>
+                  <p class="text-muted mb-0">Total Posts</p>
+                </div>
               </div>
             </div>
-            <div>
-              <spanbg-red-100 text-red-800' : user.author? ? 'bg-blue-100 text-blue-800' : 'bg-gray-100 text-gray-800' %>">
-                <%= user.role.capitalize %>
-              </span>
-              <span><%= user.blog_posts.count %> posts</span>
-            </div>
           </div>
-        </li>
-      <% end %>
-    </ul>
-  </div>
+        </div>
 
-  <!-- Recent Posts -->
-  <div>
-    <div>
-      <h3>Recent Posts</h3>
-      <p>Latest blog posts</p>
-    </div>
-    <ul>
-      <% @blog_posts.limit(5).each do |post| %>
-        <li>
-          <div>
-            <div>
-              <div><%= post.title %></div>
-              <div>by <%= post.user.display_name %> • <%= post.created_at.strftime("%B %d, %Y") %></div>
-            </div>
-            <div>
-              <%= link_to "View", post, class: "text-blue-600 hover:text-blue-800" %>
+        <div class="col-lg-3 col-md-6 mb-3">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-center">
+                <div class="flex-shrink-0">
+                  <div class="bg-danger bg-opacity-10 rounded-3 p-3">
+                    <i class="bi bi-shield-check text-danger fs-4"></i>
+                  </div>
+                </div>
+                <div class="flex-grow-1 ms-3">
+                  <h5 class="fw-bold text-dark mb-1"><%= @admin_count %></h5>
+                  <p class="text-muted mb-0">Admins</p>
+                </div>
+              </div>
             </div>
           </div>
-        </li>
-      <% end %>
-    </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-3">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+              <div class="d-flex align-items-center">
+                <div class="flex-shrink-0">
+                  <div class="bg-info bg-opacity-10 rounded-3 p-3">
+                    <i class="bi bi-pencil-square text-info fs-4"></i>
+                  </div>
+                </div>
+                <div class="flex-grow-1 ms-3">
+                  <h5 class="fw-bold text-dark mb-1"><%= @author_count %></h5>
+                  <p class="text-muted mb-0">Authors</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Users Table -->
+      <div class="row mb-4">
+        <div class="col-12">
+          <div class="card border-0 shadow-sm">
+            <div class="card-header bg-light">
+              <h3 class="card-title mb-0">
+                <i class="bi bi-people me-2"></i>Users Management
+              </h3>
+              <p class="text-muted mb-0">Manage user accounts and roles</p>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th>User</th>
+                      <th>Role</th>
+                      <th>Posts</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <% @users.each do |user| %>
+                      <tr>
+                        <td>
+                          <div class="d-flex align-items-center">
+                            <div class="user-avatar me-3">
+                              <%= user.display_name.first.upcase %>
+                            </div>
+                            <div>
+                              <h6 class="fw-bold text-dark mb-0"><%= user.display_name %></h6>
+                              <small class="text-muted"><%= user.email %></small>
+                            </div>
+                          </div>
+                        </td>
+                        <td>
+                          <% if user.admin? %>
+                            <span class="badge bg-danger">
+                              <i class="bi bi-shield-check me-1"></i>Admin
+                            </span>
+                          <% elsif user.author? %>
+                            <span class="badge bg-success">
+                              <i class="bi bi-pencil-square me-1"></i>Author
+                            </span>
+                          <% else %>
+                            <span class="badge bg-info">
+                              <i class="bi bi-person me-1"></i>Reader
+                            </span>
+                          <% end %>
+                        </td>
+                        <td>
+                          <span class="badge bg-light text-dark">
+                            <i class="bi bi-journal-text me-1"></i><%= user.blog_posts.count %> posts
+                          </span>
+                        </td>
+                        <td>
+                          <%= link_to user, class: "btn btn-sm btn-outline-primary" do %>
+                            <i class="bi bi-eye me-1"></i>View
+                          <% end %>
+                        </td>
+                      </tr>
+                    <% end %>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Posts -->
+      <div class="row">
+        <div class="col-12">
+          <div class="card border-0 shadow-sm">
+            <div class="card-header bg-light">
+              <h3 class="card-title mb-0">
+                <i class="bi bi-journal-text me-2"></i>Recent Posts
+              </h3>
+              <p class="text-muted mb-0">Latest blog posts</p>
+            </div>
+            <div class="card-body p-0">
+              <div class="list-group list-group-flush">
+                <% @blog_posts.limit(5).each do |post| %>
+                  <div class="list-group-item">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <div class="flex-grow-1">
+                        <h6 class="fw-bold text-dark mb-1"><%= post.title %></h6>
+                        <small class="text-muted">
+                          <i class="bi bi-person me-1"></i>by <%= post.user.display_name %> • 
+                          <i class="bi bi-calendar3 me-1"></i><%= post.created_at.strftime("%B %d, %Y") %>
+                        </small>
+                      </div>
+                      <div class="flex-shrink-0">
+                        <%= link_to post, class: "btn btn-sm btn-outline-primary" do %>
+                          <i class="bi bi-eye me-1"></i>View
+                        <% end %>
+                      </div>
+                    </div>
+                  </div>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
