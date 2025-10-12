@@ -42,7 +42,6 @@
 
 # Docker
 .dockerignore
-docker-compose.override.yml
 
 # IDE
 .vscode/
@@ -55,10 +54,5 @@ docker-compose.override.yml
 Thumbs.db
 
 # Documentation files (not to be committed)
-# *.md
-# !README.md
-
-# Development commands cheat sheet (not to be committed)
-RAILS_DEV_COMMANDS.md
-DATABASE_IMPROVEMENTS.md
-EMAIL_NOTIFICATIONS.md
+/docs/
+my_cv.tex

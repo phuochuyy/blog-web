@@ -16,6 +16,9 @@ development:
   password: <%= ENV.fetch("DATABASE_PASSWORD") { "password" } %>
   host: <%= ENV.fetch("DATABASE_HOST") { "localhost" } %>
   port: <%= ENV.fetch("DATABASE_PORT") { 5433 } %>
+  # Connection pool settings for development
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  timeout: 5000
 
 # Warning: The database defined as "test" will be erased and
 # re-generated from your development database when you run "rake".

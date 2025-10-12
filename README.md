@@ -38,7 +38,7 @@ rails server
 ## 🛠️ Tech Stack
 
 - **Backend**: Ruby on Rails 8.0, PostgreSQL
-- **Frontend**: Bootstrap 5, Stimulus, Turbo
+- **Frontend**: Bootstrap 5 (via gem), Stimulus, Turbo
 - **Caching**: Fragment caching, Redis-ready
 - **Security**: CSRF protection, rate limiting, secure headers
 - **Deployment**: Docker, production-ready

@@ -14,9 +14,9 @@ gem "importmap-rails"
 gem "turbo-rails"
 # Hotwire's modest JavaScript framework [https://stimulus.hotwired.dev]
 gem "stimulus-rails"
-# Tailwind CSS removed - using Bootstrap instead
-
-# Bootstrap will be loaded via CDN
+# Bootstrap CSS framework
+gem "bootstrap", "~> 5.3"
+gem "dartsass-rails"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem "jbuilder"
 
@@ -70,7 +70,7 @@ gem "meta-tags"
 # Form helpers
 gem "simple_form"
 
-group :development, :test do
+group :development do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"
 
@@ -79,16 +79,6 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
-
-  # Testing framework
-  gem "rspec-rails"
-
-  # Test data generation
-  gem "factory_bot_rails"
-  gem "faker"
-
-  # Test matchers
-  gem "shoulda-matchers"
 end
 
 group :development do
@@ -97,10 +87,4 @@ group :development do
   
   # Email preview in development
   gem "letter_opener"
-end
-
-group :test do
-  # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
-  gem "capybara"
-  gem "selenium-webdriver"
 end

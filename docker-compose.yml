@@ -6,21 +6,29 @@ services:
       POSTGRES_DB: blog_web_development
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: password
+      POSTGRES_INITDB_ARGS: "--encoding=UTF-8 --lc-collate=C --lc-ctype=C"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
       - "5433:5432"
     networks:
       - blog_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   web:
     build:
       context: .
-      dockerfile: Dockerfile
+      dockerfile: Dockerfile.dev
     command: bash -c "rm -f tmp/pids/server.pid && bundle exec rails s -p 3000 -b '0.0.0.0'"
     volumes:
       - bundle_cache:/usr/local/bundle
       - .:/rails  # Mount current directory to /rails in container
+      - /rails/node_modules  # Exclude node_modules from volume mount
+      - /rails/tmp/cache     # Exclude cache from volume mount
     ports:
       - "3001:3000"
     environment:
@@ -30,10 +38,21 @@ services:
       - DATABASE_PORT=5432
       - DATABASE_USERNAME=postgres
       - DATABASE_PASSWORD=password
+      - RAILS_LOG_LEVEL=debug
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     networks:
       - blog_network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/up"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    # Enable debugging and interactive mode for development
+    stdin_open: true
+    tty: true
 
 volumes:
   bundle_cache:
