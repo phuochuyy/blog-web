@@ -87,6 +87,3 @@ db/
 - **Monitoring**: Comprehensive logging and performance metrics
 - **Scalability**: Caching strategy ready for high traffic
 
-## 📄 License
-
-MIT License - feel free to use and modify.
