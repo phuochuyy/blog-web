@@ -2,7 +2,8 @@
 Rails.application.configure do
   # Enable asset compression
   config.assets.compress = true
-  config.assets.css_compressor = :sass
+  # CSS thuần, không dùng Sass
+  # config.assets.css_compressor = :sass
   config.assets.js_compressor = :terser
   
   # Configure asset caching
@@ -13,8 +14,6 @@ Rails.application.configure do
   config.assets.precompile += %w[
     application.css
     application.js
-    admin.css
-    admin.js
     *.png
     *.jpg
     *.jpeg
@@ -42,16 +41,3 @@ Rails.application.configure do
     'application.css' => 'application.css'
   }
 end
-
-# Configure Rack::Deflater for gzip compression
-Rails.application.config.middleware.use Rack::Deflater, 
-  if: ->(env, status, headers, body) {
-    # Only compress text-based content
-    content_type = headers['Content-Type'] || ''
-    content_type.include?('text/') || 
-    content_type.include?('application/json') ||
-    content_type.include?('application/javascript') ||
-    content_type.include?('application/css')
-  },
-  include: %w[text/html text/plain text/css text/javascript application/javascript application/json],
-  if: ->(env, status, headers, body) { status == 200 && headers['Content-Encoding'].nil? }

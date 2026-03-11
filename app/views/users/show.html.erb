@@ -96,6 +96,11 @@
                             <i class="bi bi-person me-1"></i>Reader
                           </span>
                         <% end %>
+                        <% if @user.account_locked? %>
+                          <span class="badge bg-secondary fs-6 px-3 py-2 ms-1">
+                            <i class="bi bi-lock-fill me-1"></i>Đã khóa
+                          </span>
+                        <% end %>
                       </div>
                     </div>
                   </div>
@@ -221,6 +226,17 @@
           <% end %>
         <% end %>
         
+        <% if current_user.admin? && @user != current_user %>
+          <% if @user.account_locked? %>
+            <%= button_to unlock_user_path(@user), method: :patch, class: "btn btn-outline-success" do %>
+              <i class="bi bi-unlock me-2"></i>Mở khóa
+            <% end %>
+          <% else %>
+            <%= button_to lock_user_path(@user), method: :patch, class: "btn btn-outline-warning", data: { turbo_confirm: "Khóa tài khoản này? User sẽ không đăng nhập được." } do %>
+              <i class="bi bi-lock me-2"></i>Khóa tài khoản
+            <% end %>
+          <% end %>
+        <% end %>
         <% if current_user.can_delete_user?(@user) %>
           <%= button_to @user, method: :delete, 
               class: "btn btn-outline-danger", 

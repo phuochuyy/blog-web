@@ -93,6 +93,11 @@ class User < ApplicationRecord
     admin? && self != user
   end
 
+  # Lock status (public for controller/views)
+  def account_locked?
+    locked_at.present?
+  end
+
   # Display name
   def display_name
     name.present? ? name : email.split("@").first
@@ -154,10 +159,6 @@ class User < ApplicationRecord
     password.present? && password.length >= 8 &&
     password.match?(/[a-z]/) && password.match?(/[A-Z]/) &&
     password.match?(/\d/) && password.match?(/[^a-zA-Z\d]/)
-  end
-
-  def account_locked?
-    locked_at.present?
   end
 
   def failed_attempts_exceeded?
@@ -271,9 +272,7 @@ class User < ApplicationRecord
       # Soft delete: mark as inactive instead of hard delete
       update!(locked_at: Time.current)
 
-      # Cancel pending notifications
-      # (This would require a notifications table)
-
+      # Gửi email thông báo khóa tài khoản (job đã queue có thể vẫn gửi, không hủy)
       # Send deactivation email
       NotificationMailer.account_deactivated_notification(self).deliver_later
     end

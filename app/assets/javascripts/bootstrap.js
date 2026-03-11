@@ -1,8 +1,9 @@
-// Bootstrap 5.3.2 JavaScript components
-import * as bootstrap from "bootstrap"
+// Bootstrap 5: dùng window.bootstrap (load từ CDN trong layout)
+var bootstrap = window.bootstrap
 
 // Initialize all Bootstrap components
 document.addEventListener('DOMContentLoaded', function() {
+  if (!bootstrap) return
   // Initialize tooltips
   var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
   var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {

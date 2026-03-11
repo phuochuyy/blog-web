@@ -13,9 +13,16 @@ class Users::SessionsController < Devise::SessionsController
 
   # POST /resource/sign_in
   def create
+    email = params.dig(:user, :email)&.downcase
+    if email.present?
+      user = User.find_by(email: email)
+      if user&.account_locked?
+        flash[:alert] = "Tài khoản đã bị khóa. Liên hệ quản trị viên."
+        redirect_to new_user_session_path and return
+      end
+    end
     super do |resource|
       if resource.persisted?
-        # User successfully signed in
         flash[:notice] = "Welcome back, #{resource.display_name}! You have been successfully logged in."
       end
     end
@@ -33,9 +40,8 @@ class Users::SessionsController < Devise::SessionsController
     devise_parameter_sanitizer.permit(:sign_in, keys: [ :email, :password, :remember_me ])
   end
 
-  # Check if user account is active before allowing login
+  # Check if user account is active (locked users are blocked in create)
   def check_user_status
-    # Simplified for now - no additional checks
   end
 
   # The path used after sign out.

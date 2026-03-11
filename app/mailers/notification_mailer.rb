@@ -100,6 +100,30 @@ class NotificationMailer < ApplicationMailer
     )
   end
 
+  # Account deactivated (locked) by admin
+  def account_deactivated_notification(user)
+    @user = user
+    @app_name = app_name
+    @app_url = app_url
+
+    mail(
+      to: @user.email,
+      subject: "Your #{@app_name} account has been deactivated"
+    )
+  end
+
+  # Account reactivated (unlocked) by admin
+  def account_reactivated_notification(user)
+    @user = user
+    @app_name = app_name
+    @app_url = app_url
+
+    mail(
+      to: @user.email,
+      subject: "Your #{@app_name} account has been reactivated"
+    )
+  end
+
   # Weekly digest for active users
   def weekly_digest(user, posts, comments_count)
     @user = user

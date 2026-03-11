@@ -14,9 +14,7 @@ gem "importmap-rails"
 gem "turbo-rails"
 # Hotwire's modest JavaScript framework [https://stimulus.hotwired.dev]
 gem "stimulus-rails"
-# Bootstrap CSS framework
-gem "bootstrap", "~> 5.3"
-gem "dartsass-rails"
+# Bootstrap: CSS + JS dùng CDN trong layout (không dùng gem để tránh phụ thuộc Sass)
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem "jbuilder"
 
@@ -66,6 +64,10 @@ gem "meta-tags"
 
 # Form helpers
 gem "simple_form"
+
+group :development, :test do
+  gem "dotenv-rails"
+end
 
 group :development do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem

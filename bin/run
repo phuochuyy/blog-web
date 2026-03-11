@@ -1,0 +1,10 @@
+#!/bin/bash
+# Load .env (RUBYOPT, DATABASE_*, REDIS_URL...) rồi chạy bundle exec.
+# Dùng: ./bin/run rails server   hoặc   ./bin/run rails console
+cd "$(dirname "$0")/.."
+if [ -f .env ]; then
+  set -a
+  source .env
+  set +a
+fi
+exec bundle exec "$@"

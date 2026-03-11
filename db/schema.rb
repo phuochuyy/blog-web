@@ -76,18 +76,12 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_06_214057) do
     t.integer "view_count", default: 0, null: false
     t.integer "likes_count", default: 0, null: false
     t.bigint "category_id"
-    t.index ["category_id", "created_at"], name: "idx_blog_posts_category_published", order: { created_at: :desc }, where: "((published = true) AND (category_id IS NOT NULL))"
     t.index ["category_id"], name: "index_blog_posts_on_category_id"
-    t.index ["created_at"], name: "idx_blog_posts_draft_recent", order: :desc, where: "(published = false)"
-    t.index ["created_at"], name: "idx_blog_posts_published_recent", order: :desc, where: "(published = true)"
-    t.index ["likes_count", "created_at"], name: "idx_blog_posts_liked_published", order: :desc, where: "((published = true) AND (likes_count > 0))"
     t.index ["published", "created_at"], name: "index_blog_posts_on_published_and_created_at"
     t.index ["published"], name: "index_blog_posts_on_published"
     t.index ["slug"], name: "index_blog_posts_on_slug", unique: true
-    t.index ["user_id", "created_at"], name: "idx_blog_posts_user_published_recent", order: { created_at: :desc }, where: "(published = true)"
     t.index ["user_id", "published"], name: "index_blog_posts_on_user_id_and_published"
     t.index ["user_id"], name: "index_blog_posts_on_user_id"
-    t.index ["view_count", "created_at"], name: "idx_blog_posts_popular_published", order: :desc, where: "((published = true) AND (view_count > 100))"
     t.index ["view_count"], name: "index_blog_posts_on_view_count"
     t.check_constraint "length(TRIM(BOTH FROM title)) > 0", name: "check_blog_posts_title_not_empty"
     t.check_constraint "likes_count >= 0", name: "check_blog_posts_likes_count_positive"
@@ -121,11 +115,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_06_214057) do
     t.boolean "approved"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["blog_post_id", "created_at"], name: "idx_comments_top_level_approved", order: { created_at: :desc }, where: "((parent_id IS NULL) AND (approved = true))"
     t.index ["blog_post_id"], name: "index_comments_on_blog_post_id"
-    t.index ["created_at"], name: "idx_comments_approved_recent", order: :desc, where: "(approved = true)"
-    t.index ["created_at"], name: "idx_comments_pending_recent", order: :desc, where: "(approved = false)"
-    t.index ["parent_id", "created_at"], name: "idx_comments_replies_approved", order: { created_at: :desc }, where: "((parent_id IS NOT NULL) AND (approved = true))"
     t.index ["parent_id"], name: "index_comments_on_parent_id"
     t.index ["user_id"], name: "index_comments_on_user_id"
     t.check_constraint "length(TRIM(BOTH FROM content)) > 0", name: "check_comments_content_not_empty"
@@ -179,12 +169,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_06_214057) do
     t.string "twitter"
     t.string "linkedin"
     t.string "github"
-    t.index ["confirmation_sent_at"], name: "idx_users_unconfirmed", where: "(confirmed_at IS NULL)"
-    t.index ["created_at"], name: "idx_users_active_recent", order: :desc, where: "(locked_at IS NULL)"
-    t.index ["email"], name: "idx_users_admin", where: "((role)::text = 'admin'::text)"
     t.index ["email"], name: "index_users_on_email", unique: true
-    t.index ["failed_attempts", "locked_at"], name: "idx_users_failed_attempts", order: { failed_attempts: :desc }, where: "(failed_attempts > 0)"
-    t.index ["name", "created_at"], name: "idx_users_authors", order: { created_at: :desc }, where: "((role)::text = ANY ((ARRAY['admin'::character varying, 'author'::character varying])::text[]))"
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
     t.index ["role"], name: "index_users_on_role"
     t.check_constraint "bio IS NULL OR length(bio) <= 500", name: "check_users_bio_length"

@@ -334,10 +334,11 @@ all_posts.each_with_index do |post_data, index|
     post.created_at = rand(30.days.ago..Time.current)
   end
 
-  # Create and associate tags
+  # Create and associate tags (skip when tag.id == blog_post.id due to check_blog_post_tags_no_duplicate)
   post_data[:tags].each do |tag_name|
     tag = Tag.find_or_create_by!(name: tag_name)
-    blog_post.tags << tag unless blog_post.tags.include?(tag)
+    next if blog_post.tags.include?(tag) || tag.id == blog_post.id
+    blog_post.tags << tag
   end
 end
 

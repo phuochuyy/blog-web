@@ -37,6 +37,8 @@ Rails.application.routes.draw do
       get :profile, to: "user_profiles#show"
       get "profile/edit", to: "user_profiles#edit"
       patch :profile, to: "user_profiles#update"
+      patch :lock
+      patch :unlock
     end
   end
 
@@ -48,9 +50,11 @@ Rails.application.routes.draw do
   # Search suggestions
   get "search/suggestions", to: "search#suggestions"
 
-  # Test routes
-  get "test_tags", to: "test_tags#index"
-  get "test_categories", to: "test_categories#index"
+  # Test routes (development only)
+  if Rails.env.development?
+    get "test_tags", to: "test_tags#index"
+    get "test_categories", to: "test_categories#index"
+  end
 
   resources :blog_posts do
     collection do

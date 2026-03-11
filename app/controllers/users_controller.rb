@@ -1,7 +1,8 @@
 class UsersController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_user, only: [ :show, :edit, :update, :destroy ]
+  before_action :set_user, only: [ :show, :edit, :update, :destroy, :lock, :unlock ]
   before_action :authorize_user_record!, only: [ :show, :edit, :update, :destroy ]
+  before_action :require_admin!, only: [ :lock, :unlock ]
 
   # GET /users
   def index
@@ -45,6 +46,22 @@ class UsersController < ApplicationController
       format.html { redirect_to users_path, status: :see_other, notice: "User was successfully deleted." }
       format.json { head :no_content }
     end
+  end
+
+  # PATCH /users/1/lock (admin only)
+  def lock
+    if @user == current_user
+      redirect_to @user, alert: "Bạn không thể khóa chính mình."
+      return
+    end
+    @user.deactivate_with_cleanup
+    redirect_to @user, notice: "Tài khoản đã bị khóa."
+  end
+
+  # PATCH /users/1/unlock (admin only)
+  def unlock
+    @user.reactivate_account
+    redirect_to @user, notice: "Tài khoản đã được mở khóa."
   end
 
   private

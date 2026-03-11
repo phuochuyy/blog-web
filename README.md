@@ -15,36 +15,34 @@ A feature-rich blogging platform built with Ruby on Rails 8.0, featuring advance
 
 ## 🚀 Quick Start
 
-### Docker (Recommended)
+### Docker (DB + Redis only — app chạy trên host)
+
+Trong lúc phát triển, Docker chỉ dùng cho database và Redis; Rails chạy trên máy local (chưa đóng gói app trong container).
+
 ```bash
 git clone <repository-url>
 cd blog-web
+# Tạo .env từ mẫu (đã set sẵn DATABASE_*, REDIS_URL cho Docker db+redis)
+cp .env.example .env
+# Chỉnh .env nếu cần (mật khẩu DB, port Redis...)
 docker compose up -d db redis
-# First time: prepare DB and run migrations
-docker compose run --rm web bin/rails db:prepare db:seed
-docker compose up -d web
-```
-Access at: http://localhost:3000
-
-To run only DB and Redis (run Rails on host):
-```bash
-docker compose up -d db redis
-export DATABASE_HOST=localhost DATABASE_PORT=5434
+bundle install
 bundle exec rails db:prepare db:seed
-bundle exec rails server
+./bin/run rails server
 ```
+Truy cập: http://localhost:3000. Dùng **`./bin/run rails server`** (thay cho `bundle exec rails server`) để load `.env` trước khi Ruby khởi động và tắt cảnh báo "already initialized constant".
 
-### Manual Setup
+### Cài đặt hoàn toàn thủ công (PostgreSQL + Redis trên máy)
 ```bash
 bundle install
 rails db:create db:migrate db:seed
 rails server
 ```
 
-## 👥 Default Users
-- **Admin**: admin@example.com / password
-- **Author**: author@example.com / password  
-- **Reader**: reader@example.com / password
+## 👥 Default Users (sau khi chạy db:seed)
+- **Admin**: admin@blog.com / Password123!
+- **Authors**: author1@blog.com … author6@blog.com / Password123!
+- **Readers**: reader1@blog.com … reader4@blog.com / Password123!
 
 ## 🛠️ Tech Stack
 
@@ -64,17 +62,19 @@ rails server
 ## 🔧 Development
 
 ```bash
-# Docker commands
-docker compose up -d          # Start db, redis, web
-docker compose logs -f web   # View logs
-docker compose exec web bin/rails console  # Rails console
+# Docker: chỉ db và redis
+docker compose up -d              # Khởi động db, redis
+docker compose logs -f db        # Xem log PostgreSQL
+docker compose logs -f redis     # Xem log Redis
 
-# Database (when using Docker for app)
-docker compose exec web bin/rails db:migrate
-docker compose exec web bin/rails db:seed
+# Rails chạy trên host (dùng ./bin/run để load .env + tắt cảnh báo Ruby)
+./bin/run rails server
+./bin/run rails console
+bundle exec rails db:migrate
+bundle exec rails db:seed
 ```
 
-**Environment:** When running the app inside Docker, `DATABASE_HOST=db` and `REDIS_URL=redis://redis:6379/1` are set by docker-compose. For production, override `DATABASE_*` and `REDIS_URL` via your deployment environment.
+**Biến môi trường:** Development dùng file `.env` (Rails load qua dotenv-rails). Có sẵn `.env.example` — copy thành `.env` và chỉnh nếu cần. Khi dùng Docker db/redis: `DATABASE_HOST=localhost`, `DATABASE_PORT=5434`, `REDIS_URL=redis://localhost:6380/1`. Production cấu hình `DATABASE_*` và `REDIS_URL` theo môi trường triển khai.
 
 ## 📁 Project Structure
 

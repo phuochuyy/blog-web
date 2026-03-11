@@ -46,4 +46,18 @@ class NotificationMailerTest < ActionMailer::TestCase
     assert_equal "Weekly digest from Blog 📰", mail.subject
     assert_equal [ @user.email ], mail.to
   end
+
+  test "account_deactivated_notification" do
+    mail = NotificationMailer.account_deactivated_notification(@user)
+    assert_equal "Your Blog account has been deactivated", mail.subject
+    assert_equal [ @user.email ], mail.to
+    assert_match @user.display_name, mail.body.encoded
+  end
+
+  test "account_reactivated_notification" do
+    mail = NotificationMailer.account_reactivated_notification(@user)
+    assert_equal "Your Blog account has been reactivated", mail.subject
+    assert_equal [ @user.email ], mail.to
+    assert_match @user.display_name, mail.body.encoded
+  end
 end

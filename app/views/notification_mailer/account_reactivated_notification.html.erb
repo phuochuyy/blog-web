@@ -1,0 +1,13 @@
+<h2>Account reactivated</h2>
+
+<p>Hello <%= @user.display_name %>,</p>
+
+<p>Your <%= @app_name %> account has been reactivated. You can sign in again at any time.</p>
+
+<div class="text-center">
+  <a href="<%= @app_url %>users/sign_in" class="btn">Sign in</a>
+</div>
+
+<p class="text-muted">
+  — The <%= @app_name %> Team
+</p>
