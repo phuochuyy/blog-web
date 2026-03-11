@@ -15,18 +15,53 @@ class ApplicationController < ActionController::Base
   before_action :set_cache_headers
   before_action :set_meta_tags
 
-  # Authorization helpers
+  # Authorization helpers (policy-based, no gem)
   helper_method :current_user_admin?
   helper_method :current_user_author?
   helper_method :current_user_reader?
+  helper_method :policy
+  helper_method :policy_scope
   helper_method :page_title
   helper_method :meta_description
+
+  # Authorize record for current action; call from controllers.
+  # Example: authorize @blog_post  # uses BlogPostPolicy#update? in update action
+  def authorize(record, query = nil)
+    query ||= "#{action_name}?"
+    policy_instance = policy(record)
+    return if policy_instance.public_send(query)
+
+    user_not_authorized
+  end
+
+  # Return policy instance for record (for controller or view).
+  # Example: policy(@blog_post).update?
+  def policy(record)
+    policy_klass = policy_class_for(record)
+    policy_klass.new(current_user, record)
+  end
+
+  # Return scope resolved by policy (e.g. for index).
+  # Example: policy_scope(BlogPost)
+  def policy_scope(scope)
+    policy_klass = policy_class_for(scope)
+    policy_klass::Scope.new(current_user, scope).resolve
+  end
+
+  def policy_class_for(record_or_scope)
+    name = record_or_scope.is_a?(Class) ? record_or_scope.name : record_or_scope.class.name
+    "#{name}Policy".constantize
+  end
 
   protected
 
   def configure_permitted_parameters
-    devise_parameter_sanitizer.permit(:sign_up, keys: [ :name, :role ])
-    devise_parameter_sanitizer.permit(:account_update, keys: [ :name, :role ])
+    devise_parameter_sanitizer.permit(:sign_up, keys: [ :name ])
+    devise_parameter_sanitizer.permit(:account_update, keys: [ :name ])
+  end
+
+  def user_not_authorized
+    redirect_to(request.referer || root_path, alert: "You don't have permission to perform this action.")
   end
 
   # Authorization methods

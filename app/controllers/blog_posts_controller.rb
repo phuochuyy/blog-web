@@ -1,8 +1,7 @@
 class BlogPostsController < ApplicationController
   before_action :authenticate_user!, except: [ :index, :show, :search, :advanced_search ]
   before_action :set_blog_post, only: %i[ show edit update destroy ]
-  before_action :authorize_user!, only: [ :edit, :update, :destroy ]
-  before_action :require_author_or_admin!, only: [ :new, :create ]
+  before_action :authorize_blog_post!, only: [ :edit, :update, :destroy ]
 
   # GET /blog_posts or /blog_posts.json
   def index
@@ -67,15 +66,18 @@ class BlogPostsController < ApplicationController
 
   # GET /blog_posts/1 or /blog_posts/1.json
   def show
+    authorize @blog_post
+
     # Set SEO meta tags for individual blog post
     @page_title = @blog_post.meta_title.presence || @blog_post.title
-    @meta_description = @blog_post.meta_description.presence || truncate(strip_tags(@blog_post.body.to_s), length: 160)
+    helpers = ActionController::Base.helpers
+    @meta_description = @blog_post.meta_description.presence || helpers.truncate(helpers.strip_tags(@blog_post.body.to_s), length: 160)
 
     # Set Open Graph and Twitter meta tags as instance variables
     @og_title = @page_title
     @og_description = @meta_description
     @og_type = "article"
-    @og_image = @blog_post.banner_image.present? ? url_for(@blog_post.banner_image) : ActionController::Base.helpers.asset_url("books.jpg")
+    @og_image = og_image_for_blog_post(@blog_post)
 
     # Increment view count
     @blog_post.increment_view_count!
@@ -96,6 +98,7 @@ class BlogPostsController < ApplicationController
   # GET /blog_posts/new
   def new
     @blog_post = BlogPost.new
+    authorize @blog_post
   end
 
   # GET /blog_posts/1/edit
@@ -105,6 +108,8 @@ class BlogPostsController < ApplicationController
   # POST /blog_posts or /blog_posts.json
   def create
     @blog_post = current_user.blog_posts.build(blog_post_params)
+    authorize @blog_post
+    return if performed?
 
     respond_to do |format|
       if @blog_post.save
@@ -140,6 +145,99 @@ class BlogPostsController < ApplicationController
     end
   end
 
+  # GET /blog_posts/search_suggestions
+  def search_suggestions
+    query = params[:q]
+    return render json: [] if query.blank? || query.length < 2
+
+    suggestions = []
+
+    # Get suggestions from blog post titles
+    title_suggestions = BlogPost.published
+                               .where("title ILIKE ?", "%#{query}%")
+                               .limit(5)
+                               .pluck(:title)
+                               .map { |title| { text: title, type: "title" } }
+
+    # Get suggestions from tags
+    tag_suggestions = Tag.joins(:blog_posts)
+                        .where("tags.name ILIKE ?", "%#{query}%")
+                        .where(blog_posts: { published: true })
+                        .distinct
+                        .limit(5)
+                        .pluck(:name)
+                        .map { |name| { text: name, type: "tag" } }
+
+    # Get suggestions from authors
+    author_suggestions = User.joins(:blog_posts)
+                            .where("users.name ILIKE ?", "%#{query}%")
+                            .where(blog_posts: { published: true })
+                            .distinct
+                            .limit(5)
+                            .pluck(:name)
+                            .map { |name| { text: name, type: "author" } }
+
+    # Get popular searches
+    popular_suggestions = get_popular_searches
+                         .select { |term| term.downcase.include?(query.downcase) }
+                         .first(3)
+                         .map { |term| { text: term, type: "popular" } }
+
+    suggestions = (title_suggestions + tag_suggestions + author_suggestions + popular_suggestions)
+                 .uniq { |item| item[:text] }
+                 .first(10)
+
+    render json: suggestions
+  end
+
+  # GET /blog_posts/advanced_search
+  def advanced_search
+    # Get all available filters with safe fallbacks
+    @authors = User.joins(:blog_posts).where(blog_posts: { published: true }).distinct.pluck(:name).compact.sort rescue []
+    @tags = Tag.joins(:blog_posts).where(blog_posts: { published: true }).distinct.pluck(:name).compact.sort rescue []
+    @categories = Category.joins(:blog_posts).where(blog_posts: { published: true }).distinct.pluck(:name).compact.sort rescue []
+
+    # Get popular search terms for suggestions
+    @popular_searches = get_popular_searches rescue []
+
+    # Set SEO meta tags
+    @page_title = "Advanced Search - Blog"
+    @meta_description = "Advanced search functionality to find exactly what you're looking for. Filter by author, tags, categories, and more."
+  end
+
+  # GET /blog_posts/search
+  def search
+    # Enhanced search with full-text search capabilities
+    @search = BlogPost.includes(:user, :tags, :category).published.ransack(params[:q])
+    @blog_posts = @search.result
+
+    # Apply advanced filters
+    apply_advanced_filters
+
+    # Apply sorting
+    apply_sorting
+
+    # Pagination
+    @blog_posts = @blog_posts.page(params[:page]).per(12)
+
+    # Get filter options
+    @authors = User.joins(:blog_posts).where(blog_posts: { published: true }).distinct.pluck(:name).compact.sort
+    @tags = Tag.joins(:blog_posts).where(blog_posts: { published: true }).distinct.pluck(:name).compact.sort
+    @categories = Category.joins(:blog_posts).where(blog_posts: { published: true }).distinct.pluck(:name).compact.sort
+
+    # Track search query for analytics
+    track_search_query(params[:q][:title_or_body_cont]) if params[:q] && params[:q][:title_or_body_cont].present?
+
+    # Set SEO meta tags
+    if params[:q] && params[:q][:title_or_body_cont].present?
+      @page_title = "Search Results for '#{params[:q][:title_or_body_cont]}' - Blog"
+      @meta_description = "Search results for '#{params[:q][:title_or_body_cont]}' on Blog. Found #{@blog_posts.total_count} results."
+    else
+      @page_title = "Search - Blog"
+      @meta_description = "Search through our collection of blog posts and articles."
+    end
+  end
+
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_blog_post
@@ -152,107 +250,16 @@ class BlogPostsController < ApplicationController
       params.expect(blog_post: [ :title, :body, :meta_description, :meta_title, :meta_image, :banner_image, :tags ])
     end
 
-    # Check if user is authorized to perform action on blog post
-    def authorize_user!
-      unless current_user&.can_edit_post?(@blog_post)
-        redirect_to blog_posts_path, alert: "You are not authorized to perform this action."
-      end
+    def authorize_blog_post!
+      authorize @blog_post
     end
 
-    # GET /blog_posts/search_suggestions
-    def search_suggestions
-      query = params[:q]
-      return render json: [] if query.blank? || query.length < 2
-
-      suggestions = []
-
-      # Get suggestions from blog post titles
-      title_suggestions = BlogPost.published
-                                 .where("title ILIKE ?", "%#{query}%")
-                                 .limit(5)
-                                 .pluck(:title)
-                                 .map { |title| { text: title, type: "title" } }
-
-      # Get suggestions from tags
-      tag_suggestions = Tag.joins(:blog_posts)
-                          .where("tags.name ILIKE ?", "%#{query}%")
-                          .where(blog_posts: { published: true })
-                          .distinct
-                          .limit(5)
-                          .pluck(:name)
-                          .map { |name| { text: name, type: "tag" } }
-
-      # Get suggestions from authors
-      author_suggestions = User.joins(:blog_posts)
-                              .where("users.name ILIKE ?", "%#{query}%")
-                              .where(blog_posts: { published: true })
-                              .distinct
-                              .limit(5)
-                              .pluck(:name)
-                              .map { |name| { text: name, type: "author" } }
-
-      # Get popular searches
-      popular_suggestions = get_popular_searches
-                           .select { |term| term.downcase.include?(query.downcase) }
-                           .first(3)
-                           .map { |term| { text: term, type: "popular" } }
-
-      suggestions = (title_suggestions + tag_suggestions + author_suggestions + popular_suggestions)
-                   .uniq { |item| item[:text] }
-                   .first(10)
-
-      render json: suggestions
+    def og_image_for_blog_post(blog_post)
+      return ActionController::Base.helpers.asset_url("books.jpg") unless blog_post.banner_image.present?
+      url_for(blog_post.banner_image)
+    rescue ArgumentError, ActionController::UrlGenerationError
+      ActionController::Base.helpers.asset_url("books.jpg")
     end
-
-    # GET /blog_posts/advanced_search
-    def advanced_search
-      # Get all available filters with safe fallbacks
-      @authors = User.joins(:blog_posts).where(blog_posts: { published: true }).distinct.pluck(:name).compact.sort rescue []
-      @tags = Tag.joins(:blog_posts).where(blog_posts: { published: true }).distinct.pluck(:name).compact.sort rescue []
-      @categories = Category.joins(:blog_posts).where(blog_posts: { published: true }).distinct.pluck(:name).compact.sort rescue []
-
-      # Get popular search terms for suggestions
-      @popular_searches = get_popular_searches rescue []
-
-      # Set SEO meta tags
-      @page_title = "Advanced Search - Blog"
-      @meta_description = "Advanced search functionality to find exactly what you're looking for. Filter by author, tags, categories, and more."
-    end
-
-    # GET /blog_posts/search
-    def search
-      # Enhanced search with full-text search capabilities
-      @search = BlogPost.includes(:user, :tags, :category).published.ransack(params[:q])
-      @blog_posts = @search.result
-
-      # Apply advanced filters
-      apply_advanced_filters
-
-      # Apply sorting
-      apply_sorting
-
-      # Pagination
-      @blog_posts = @blog_posts.page(params[:page]).per(12)
-
-      # Get filter options
-      @authors = User.joins(:blog_posts).where(blog_posts: { published: true }).distinct.pluck(:name).compact.sort
-      @tags = Tag.joins(:blog_posts).where(blog_posts: { published: true }).distinct.pluck(:name).compact.sort
-      @categories = Category.joins(:blog_posts).where(blog_posts: { published: true }).distinct.pluck(:name).compact.sort
-
-      # Track search query for analytics
-      track_search_query(params[:q][:title_or_body_cont]) if params[:q] && params[:q][:title_or_body_cont].present?
-
-      # Set SEO meta tags
-      if params[:q] && params[:q][:title_or_body_cont].present?
-        @page_title = "Search Results for '#{params[:q][:title_or_body_cont]}' - Blog"
-        @meta_description = "Search results for '#{params[:q][:title_or_body_cont]}' on Blog. Found #{@blog_posts.total_count} results."
-      else
-        @page_title = "Search - Blog"
-        @meta_description = "Search through our collection of blog posts and articles."
-      end
-    end
-
-    private
 
     def apply_advanced_filters
       # Author filter
@@ -326,12 +333,5 @@ class BlogPostsController < ApplicationController
       end.sort_by { |item| -item[:count] }.first(10)
 
       popular_searches.map { |item| item[:query] }
-    end
-
-    # Check if user can create posts
-    def require_author_or_admin!
-      unless current_user&.can_create_posts?
-        redirect_to blog_posts_path, alert: "You are not authorized to create blog posts."
-      end
     end
 end
