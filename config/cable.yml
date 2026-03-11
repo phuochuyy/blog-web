@@ -1,0 +1,11 @@
+development:
+  adapter: async
+
+test:
+  adapter: test
+
+# In production or Docker, set REDIS_URL (e.g. redis://redis:6379/1 when using docker-compose redis service).
+production:
+  adapter: redis
+  url: <%= ENV.fetch("REDIS_URL") { "redis://localhost:6379/1" } %>
+  channel_prefix: blog_production

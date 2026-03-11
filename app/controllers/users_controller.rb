@@ -1,11 +1,11 @@
 class UsersController < ApplicationController
   before_action :authenticate_user!
   before_action :set_user, only: [ :show, :edit, :update, :destroy ]
-  before_action :require_admin!, only: [ :index, :destroy ]
-  before_action :authorize_user!, only: [ :edit, :update ]
+  before_action :authorize_user_record!, only: [ :show, :edit, :update, :destroy ]
 
   # GET /users
   def index
+    authorize User
     @users = User.all.order(:name)
   end
 
@@ -76,9 +76,7 @@ class UsersController < ApplicationController
     end
   end
 
-  def authorize_user!
-    unless current_user.admin? || current_user == @user
-      redirect_to users_path, alert: "You are not authorized to perform this action."
-    end
+  def authorize_user_record!
+    authorize @user
   end
 end

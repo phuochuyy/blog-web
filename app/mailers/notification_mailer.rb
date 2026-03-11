@@ -19,7 +19,7 @@ class NotificationMailer < ApplicationMailer
     @post_author = @blog_post.user
     @app_name = app_name
     @app_url = app_url
-    @post_url = Rails.application.routes.url_helpers.blog_post_url(@blog_post)
+    @post_url = url_for_record(@blog_post)
     @unsubscribe_url = unsubscribe_url(@post_author)
 
     # Don't send notification if commenter is the post author
@@ -38,7 +38,7 @@ class NotificationMailer < ApplicationMailer
     @commenter = comment.user
     @app_name = app_name
     @app_url = app_url
-    @post_url = Rails.application.routes.url_helpers.blog_post_url(@blog_post)
+    @post_url = url_for_record(@blog_post)
     @unsubscribe_url = unsubscribe_url(@commenter)
 
     mail(
@@ -55,7 +55,7 @@ class NotificationMailer < ApplicationMailer
     @reason = reason
     @app_name = app_name
     @app_url = app_url
-    @post_url = Rails.application.routes.url_helpers.blog_post_url(@blog_post)
+    @post_url = url_for_record(@blog_post)
     @unsubscribe_url = unsubscribe_url(@commenter)
 
     mail(
@@ -73,7 +73,7 @@ class NotificationMailer < ApplicationMailer
     @original_commenter = @original_comment.user
     @app_name = app_name
     @app_url = app_url
-    @post_url = Rails.application.routes.url_helpers.blog_post_url(@blog_post)
+    @post_url = url_for_record(@blog_post)
     @unsubscribe_url = unsubscribe_url(@original_commenter)
 
     # Don't send notification if replier is the original commenter
@@ -91,7 +91,7 @@ class NotificationMailer < ApplicationMailer
     @author = blog_post.user
     @app_name = app_name
     @app_url = app_url
-    @post_url = Rails.application.routes.url_helpers.blog_post_url(@blog_post)
+    @post_url = url_for_record(@blog_post)
     @unsubscribe_url = unsubscribe_url(@author)
 
     mail(

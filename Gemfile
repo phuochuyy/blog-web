@@ -55,9 +55,6 @@ gem "ransack"
 # RSS feed generation
 gem "rss"
 
-# Authorization
-gem "cancancan"
-
 # Rate limiting and security
 gem "rack-attack"
 

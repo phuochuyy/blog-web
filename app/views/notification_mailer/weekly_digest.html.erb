@@ -26,7 +26,7 @@
         <p><%= truncate(post.meta_description, length: 150) %></p>
       <% end %>
       <div class="text-center">
-        <a href="<%= Rails.application.routes.url_helpers.blog_post_url(post) %>" class="btn">Read More</a>
+        <a href="<%= url_for_record(post) %>" class="btn">Read More</a>
       </div>
     </div>
   <% end %>

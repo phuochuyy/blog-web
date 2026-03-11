@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+# Devise: use same password for all fixture users in tests (e.g. password123)
+one:
+  email: author@example.com
+  name: Author One
+  role: author
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password123") %>
+
+two:
+  email: reader@example.com
+  name: Reader Two
+  role: reader
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password123") %>
+
+admin:
+  email: admin@example.com
+  name: Admin User
+  role: admin
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password123") %>

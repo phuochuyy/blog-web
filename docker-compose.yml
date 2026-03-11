@@ -10,7 +10,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
-      - "5433:5432"
+      - "5434:5432"
     networks:
       - blog_network
     healthcheck:
@@ -19,44 +19,44 @@ services:
       timeout: 5s
       retries: 5
 
+  redis:
+    image: redis:7
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    networks:
+      - blog_network
+
   web:
     build:
       context: .
       dockerfile: Dockerfile.dev
-    command: bash -c "rm -f tmp/pids/server.pid && bundle exec rails s -p 3000 -b '0.0.0.0'"
-    volumes:
-      - bundle_cache:/usr/local/bundle
-      - .:/rails  # Mount current directory to /rails in container
-      - /rails/node_modules  # Exclude node_modules from volume mount
-      - /rails/tmp/cache     # Exclude cache from volume mount
-    ports:
-      - "3001:3000"
-    environment:
-      - RAILS_ENV=development
-      - BUNDLE_PATH=/usr/local/bundle
-      - DATABASE_HOST=db
-      - DATABASE_PORT=5432
-      - DATABASE_USERNAME=postgres
-      - DATABASE_PASSWORD=password
-      - RAILS_LOG_LEVEL=debug
     depends_on:
       db:
         condition: service_healthy
+      redis:
+        condition: service_started
+    environment:
+      DATABASE_HOST: db
+      DATABASE_PORT: 5432
+      DATABASE_USERNAME: postgres
+      DATABASE_PASSWORD: password
+      REDIS_URL: redis://redis:6379/1
+    volumes:
+      - .:/rails
+      - /rails/tmp
+      - /rails/node_modules
+    ports:
+      - "3000:3000"
     networks:
       - blog_network
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:3000/up"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 40s
-    # Enable debugging and interactive mode for development
-    stdin_open: true
-    tty: true
+    command: ["bundle", "exec", "rails", "server", "-b", "0.0.0.0", "-p", "3000"]
 
 volumes:
-  bundle_cache:
   postgres_data:
+  redis_data:
 
 networks:
   blog_network:

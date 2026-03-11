@@ -17,9 +17,10 @@ class WeeklyDigestJob < ApplicationJob
     # Get comments count from the last week
     comments_count = Comment.where(created_at: 1.week.ago..Time.current).count
 
-    # Send digest to each active user
+    # Send digest to each active user (pass .to_a so job args are serializable)
+    posts_array = recent_posts.to_a
     active_users.find_each do |user|
-      NotificationMailer.weekly_digest(user, recent_posts, comments_count).deliver_later
+      NotificationMailer.weekly_digest(user, posts_array, comments_count).deliver_later
     end
   end
 end

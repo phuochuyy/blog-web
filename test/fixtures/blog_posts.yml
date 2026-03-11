@@ -1,0 +1,24 @@
+# body is stored in action_text_rich_texts; set in test or via model
+one:
+  user: one
+  category: one
+  title: "First published post"
+  published: true
+  view_count: 10
+  slug: first-published-post
+
+two:
+  user: one
+  category: one
+  title: "Second draft post"
+  published: false
+  view_count: 0
+  slug: second-draft-post
+
+three:
+  user: admin
+  category: two
+  title: "Admin published post"
+  published: true
+  view_count: 5
+  slug: admin-published-post

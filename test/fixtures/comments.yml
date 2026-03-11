@@ -1,0 +1,20 @@
+one:
+  blog_post: one
+  user: two
+  content: "A great post!"
+  approved: true
+  parent_id:
+
+two:
+  blog_post: one
+  user: admin
+  content: "Pending comment"
+  approved: false
+  parent_id:
+
+reply_one:
+  blog_post: one
+  user: admin
+  content: "A reply"
+  approved: true
+  parent: one

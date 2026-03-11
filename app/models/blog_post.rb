@@ -41,8 +41,9 @@ class BlogPost < ApplicationRecord
   scope :search, ->(query) { where("title ILIKE ? OR body ILIKE ?", "%#{query}%", "%#{query}%") }
 
   # Ransack configuration
+  # body is rich text (Action Text), not a column; search by title and meta only
   def self.ransackable_attributes(auth_object = nil)
-    %w[title body meta_description meta_title tags created_at updated_at view_count published]
+    %w[title meta_description meta_title tags created_at updated_at view_count published]
   end
 
   def self.ransackable_associations(auth_object = nil)

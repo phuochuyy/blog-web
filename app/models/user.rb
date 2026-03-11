@@ -105,6 +105,9 @@ class User < ApplicationRecord
     else
       "https://ui-avatars.com/api/?name=#{display_name}&background=4f46e5&color=fff&size=200"
     end
+  rescue StandardError
+    # In test or when no request context (e.g. mailer), route helpers may raise (e.g. "Must be called with mount point")
+    avatar.attached? ? "/rails/active_storage/blobs/#{avatar.key}" : "https://ui-avatars.com/api/?name=#{display_name}&background=4f46e5&color=fff&size=200"
   end
 
   def full_bio

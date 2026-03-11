@@ -50,7 +50,7 @@ class Comment < ApplicationRecord
 
   def can_be_deleted_by?(user)
     return false unless user
-    user == self.user || user.admin? || user == blog_post.user
+    user == self.user || user.admin?
   end
 
   def approve!

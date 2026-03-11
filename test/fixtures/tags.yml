@@ -1,0 +1,9 @@
+one:
+  name: ruby
+  slug: ruby
+  color: "#3b82f6"
+
+two:
+  name: rails
+  slug: rails
+  color: "#ef4444"

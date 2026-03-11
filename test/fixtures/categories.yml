@@ -1,0 +1,9 @@
+one:
+  name: technology
+  slug: technology
+  color: "#10b981"
+
+two:
+  name: lifestyle
+  slug: lifestyle
+  color: "#3b82f6"

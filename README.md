@@ -19,9 +19,20 @@ A feature-rich blogging platform built with Ruby on Rails 8.0, featuring advance
 ```bash
 git clone <repository-url>
 cd blog-web
-docker compose up -d
+docker compose up -d db redis
+# First time: prepare DB and run migrations
+docker compose run --rm web bin/rails db:prepare db:seed
+docker compose up -d web
 ```
-Access at: http://localhost:3001
+Access at: http://localhost:3000
+
+To run only DB and Redis (run Rails on host):
+```bash
+docker compose up -d db redis
+export DATABASE_HOST=localhost DATABASE_PORT=5434
+bundle exec rails db:prepare db:seed
+bundle exec rails server
+```
 
 ### Manual Setup
 ```bash
@@ -54,14 +65,16 @@ rails server
 
 ```bash
 # Docker commands
-docker compose up -d          # Start services
-docker compose logs -f web    # View logs
+docker compose up -d          # Start db, redis, web
+docker compose logs -f web   # View logs
 docker compose exec web bin/rails console  # Rails console
 
-# Database
+# Database (when using Docker for app)
 docker compose exec web bin/rails db:migrate
 docker compose exec web bin/rails db:seed
 ```
+
+**Environment:** When running the app inside Docker, `DATABASE_HOST=db` and `REDIS_URL=redis://redis:6379/1` are set by docker-compose. For production, override `DATABASE_*` and `REDIS_URL` via your deployment environment.
 
 ## 📁 Project Structure
 

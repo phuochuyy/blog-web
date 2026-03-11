@@ -4,6 +4,9 @@
 #   Ensure the PostgreSQL gem is defined in your Gemfile
 #   gem "pg"
 #
+# Override via ENV when deploying: DATABASE_HOST, DATABASE_USERNAME, DATABASE_PASSWORD, DATABASE_PORT.
+# When running the app inside Docker, set DATABASE_HOST=db (or the postgres service name).
+#
 default: &default
   adapter: postgresql
   encoding: unicode
@@ -15,7 +18,7 @@ development:
   username: <%= ENV.fetch("DATABASE_USERNAME") { "postgres" } %>
   password: <%= ENV.fetch("DATABASE_PASSWORD") { "password" } %>
   host: <%= ENV.fetch("DATABASE_HOST") { "localhost" } %>
-  port: <%= ENV.fetch("DATABASE_PORT") { 5433 } %>
+  port: <%= ENV.fetch("DATABASE_PORT") { 5434 } %>
   # Connection pool settings for development
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
   timeout: 5000
@@ -23,13 +26,16 @@ development:
 # Warning: The database defined as "test" will be erased and
 # re-generated from your development database when you run "rake".
 # Do not set this db to the same as development or production.
+# Docker Postgres: postgres/password on localhost:5434. Run:
+#   RAILS_ENV=test bin/rails db:create db:schema:load
+#   bundle exec rails test
 test:
   <<: *default
   database: blog_web_test
   username: <%= ENV.fetch("DATABASE_USERNAME") { "postgres" } %>
   password: <%= ENV.fetch("DATABASE_PASSWORD") { "password" } %>
   host: <%= ENV.fetch("DATABASE_HOST") { "localhost" } %>
-  port: <%= ENV.fetch("DATABASE_PORT") { 5433 } %>
+  port: <%= ENV.fetch("DATABASE_PORT") { 5434 } %>
 
 production:
   <<: *default
@@ -37,4 +43,4 @@ production:
   username: <%= ENV.fetch("DATABASE_USERNAME") { "postgres" } %>
   password: <%= ENV.fetch("DATABASE_PASSWORD") { "password" } %>
   host: <%= ENV.fetch("DATABASE_HOST") { "localhost" } %>
-  port: <%= ENV.fetch("DATABASE_PORT") { 5433 } %>
+  port: <%= ENV.fetch("DATABASE_PORT") { 5434 } %>

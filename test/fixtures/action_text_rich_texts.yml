@@ -1,0 +1,25 @@
+# Body for blog_posts - record_type and record_id reference BlogPost
+# created_at/updated_at required by action_text_rich_texts
+blog_post_one_body:
+  record_type: BlogPost
+  name: body
+  record_id: <%= ActiveRecord::FixtureSet.identify(:one, BlogPost) %>
+  body: "<p>Content for first published post.</p>"
+  created_at: <%= Time.current.to_fs(:db) %>
+  updated_at: <%= Time.current.to_fs(:db) %>
+
+blog_post_two_body:
+  record_type: BlogPost
+  name: body
+  record_id: <%= ActiveRecord::FixtureSet.identify(:two, BlogPost) %>
+  body: "<p>Draft content.</p>"
+  created_at: <%= Time.current.to_fs(:db) %>
+  updated_at: <%= Time.current.to_fs(:db) %>
+
+blog_post_three_body:
+  record_type: BlogPost
+  name: body
+  record_id: <%= ActiveRecord::FixtureSet.identify(:three, BlogPost) %>
+  body: "<p>Admin post content.</p>"
+  created_at: <%= Time.current.to_fs(:db) %>
+  updated_at: <%= Time.current.to_fs(:db) %>
