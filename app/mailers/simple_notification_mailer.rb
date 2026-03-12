@@ -3,7 +3,7 @@ class SimpleNotificationMailer < ApplicationMailer
   def welcome_email(user)
     @user = user
     @app_name = "Blog"
-    
+
     mail(
       to: @user.email,
       subject: "Welcome to #{@app_name}! 🎉"
@@ -17,7 +17,7 @@ class SimpleNotificationMailer < ApplicationMailer
     @commenter = comment.user
     @post_author = @blog_post.user
     @app_name = "Blog"
-    
+
     # Dont send notification if commenter is the post author
     return if @commenter == @post_author
 
@@ -62,7 +62,7 @@ class SimpleNotificationMailer < ApplicationMailer
     @replier = reply_comment.user
     @original_commenter = @original_comment.user
     @app_name = "Blog"
-    
+
     # Dont send notification if replier is the original commenter
     return if @replier == @original_commenter
 

@@ -1,0 +1,20 @@
+# General application error messages
+
+en:
+  errors:
+    format: "%{attribute} %{message}"
+    header:
+      one: "1 error prohibited this from being saved"
+      other: "%{count} errors prohibited this from being saved"
+    messages:
+      not_found: "Not found"
+      unauthorized: "You are not authorized to perform this action."
+      forbidden: "Access denied."
+      internal_server_error: "Something went wrong. Please try again later."
+      unprocessable_entity: "The change could not be saved."
+      rate_limited: "Too many requests. Please try again later."
+      invalid_request: "Invalid request."
+      session_expired: "Your session has expired. Please sign in again."
+      not_acceptable: "The requested format is not acceptable."
+    attributes:
+      base: "record"

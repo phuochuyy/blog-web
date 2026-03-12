@@ -1,0 +1,57 @@
+# Application-wide labels, flash messages, and common strings
+
+en:
+  application:
+    name: "BlogHub"
+    tagline: "Modern Blogging Platform"
+    # Common actions
+    save: "Save"
+    cancel: "Cancel"
+    delete: "Delete"
+    edit: "Edit"
+    new: "New"
+    create: "Create"
+    update: "Update"
+    back: "Back"
+    view: "View"
+    search: "Search"
+    filter: "Filter"
+    submit: "Submit"
+    confirm: "Confirm"
+    close: "Close"
+    # Flash / notices
+    notice:
+      saved: "Saved successfully."
+      updated: "Updated successfully."
+      destroyed: "Deleted successfully."
+      created: "Created successfully."
+    alert:
+      error: "Something went wrong."
+      unauthorized: "You don't have permission to perform this action."
+      not_found: "The requested page could not be found."
+      sign_in_required: "Please sign in to continue."
+    # Pagination
+    pagination:
+      previous: "Previous"
+      next: "Next"
+      first: "First"
+      last: "Last"
+      page: "Page"
+      of: "of"
+      truncate: "..."
+    # Time
+    time:
+      ago: "%{time} ago"
+      today: "Today"
+      yesterday: "Yesterday"
+    # Roles (for display)
+    roles:
+      admin: "Admin"
+      author: "Author"
+      reader: "Reader"
+    # Status
+    status:
+      published: "Published"
+      draft: "Draft"
+      pending: "Pending"
+      approved: "Approved"

@@ -76,6 +76,16 @@ bundle exec rails db:seed
 
 **Biến môi trường:** Development dùng file `.env` (Rails load qua dotenv-rails). Có sẵn `.env.example` — copy thành `.env` và chỉnh nếu cần. Khi dùng Docker db/redis: `DATABASE_HOST=localhost`, `DATABASE_PORT=5434`, `REDIS_URL=redis://localhost:6380/1`. Production cấu hình `DATABASE_*` và `REDIS_URL` theo môi trường triển khai.
 
+## 🔄 CI (GitHub Actions)
+
+Mỗi push/PR lên `main` hoặc `master` sẽ chạy:
+
+- **test**: PostgreSQL 16, `db:create` + `db:schema:load`, chạy toàn bộ test (`rails test`)
+- **lint**: RuboCop (rubocop-rails-omakase)
+- **security**: Brakeman (fail nếu có cảnh báo High/Medium)
+
+Workflow: `.github/workflows/ci.yml`.
+
 ## 📁 Project Structure
 
 ```

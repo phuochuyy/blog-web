@@ -5,22 +5,18 @@ class CommentsController < ApplicationController
   before_action :authorize_comment!, only: [ :edit, :update, :destroy ]
   before_action :authorize_comment_moderation!, only: [ :approve, :disapprove ]
 
-  # GET /blog_posts/:blog_post_id/comments/1
   def show
     authorize @comment
   end
 
-  # GET /blog_posts/:blog_post_id/comments/new
   def new
     @comment = @blog_post.comments.build
     @comment.parent_id = params[:parent_id] if params[:parent_id].present?
   end
 
-  # GET /blog_posts/:blog_post_id/comments/1/edit
   def edit
   end
 
-  # POST /blog_posts/:blog_post_id/comments
   def create
     @comment = @blog_post.comments.build(comment_params)
     @comment.user = current_user
@@ -42,7 +38,6 @@ class CommentsController < ApplicationController
     end
   end
 
-  # PATCH/PUT /blog_posts/:blog_post_id/comments/1
   def update
     respond_to do |format|
       if @comment.update(comment_params)
@@ -57,7 +52,6 @@ class CommentsController < ApplicationController
     end
   end
 
-  # DELETE /blog_posts/:blog_post_id/comments/1
   def destroy
     @comment.destroy!
 
@@ -68,7 +62,6 @@ class CommentsController < ApplicationController
     end
   end
 
-  # PATCH /blog_posts/:blog_post_id/comments/1/approve
   def approve
     @comment.approve!
 
@@ -79,7 +72,6 @@ class CommentsController < ApplicationController
     end
   end
 
-  # PATCH /blog_posts/:blog_post_id/comments/1/disapprove
   def disapprove
     reason = params[:reason]
     @comment.reject!(reason)

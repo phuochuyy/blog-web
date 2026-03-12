@@ -1,0 +1,151 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-12">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">
+          <i class="bi bi-journal-text me-2"></i>Post Management
+        </h1>
+        <%= link_to admin_dashboard_path, class: "btn btn-outline-secondary" do %>
+          <i class="bi bi-arrow-left me-1"></i>Dashboard
+        <% end %>
+      </div>
+
+      <!-- Search and Filter -->
+      <div class="card mb-4">
+        <div class="card-body">
+          <%= form_with url: admin_blog_posts_path, method: :get, local: true, class: "row g-3" do |form| %>
+            <div class="col-md-4">
+              <%= form.text_field :q,
+                    value: params[:q],
+                    placeholder: "Search by title or description...",
+                    class: "form-control" %>
+            </div>
+            <div class="col-md-3">
+              <%= form.select :status,
+                    options_for_select([
+                      [ "All", "" ],
+                      [ "Published", "published" ],
+                      [ "Draft", "draft" ]
+                    ], params[:status]),
+                    {},
+                    class: "form-select" %>
+            </div>
+            <div class="col-md-3">
+              <%= form.select :author,
+                    options_from_collection_for_select(
+                      User.joins(:blog_posts).distinct.order(:name),
+                      :id,
+                      :display_name,
+                      params[:author]
+                    ),
+                    { include_blank: "All authors" },
+                    class: "form-select" %>
+            </div>
+            <div class="col-md-2">
+              <%= form.submit "Filter", class: "btn btn-outline-primary w-100" %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- Posts Table -->
+      <div class="card">
+        <div class="card-body p-0">
+          <% if @blog_posts.any? %>
+            <div class="table-responsive">
+              <table class="table table-hover mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Status</th>
+                    <th>Views</th>
+                    <th>Likes</th>
+                    <th>Created</th>
+                    <th width="220">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% @blog_posts.each do |post| %>
+                    <tr>
+                      <td>
+                        <%= link_to admin_blog_post_path(post), class: "text-dark text-decoration-none fw-medium" do %>
+                          <%= truncate(post.title, length: 50) %>
+                        <% end %>
+                        <% if post.category.present? %>
+                          <br>
+                          <small class="text-muted"><%= post.category.name %></small>
+                        <% end %>
+                      </td>
+                      <td>
+                        <small><%= post.user.display_name %></small>
+                      </td>
+                      <td>
+                        <% if post.published? %>
+                          <span class="badge bg-success">Published</span>
+                        <% else %>
+                          <span class="badge bg-secondary">Draft</span>
+                        <% end %>
+                      </td>
+                      <td><%= post.view_count %></td>
+                      <td><%= post.like_count %></td>
+                      <td>
+                        <small class="text-muted"><%= post.created_at.strftime("%b %d, %Y") %></small>
+                      </td>
+                      <td>
+                        <div class="btn-group btn-group-sm" role="group">
+                          <%= link_to blog_post_path(post), class: "btn btn-outline-primary", title: "View on site", target: "_blank" do %>
+                            <i class="bi bi-box-arrow-up-right"></i>
+                          <% end %>
+                          <%= link_to admin_blog_post_path(post), class: "btn btn-outline-secondary", title: "Details" do %>
+                            <i class="bi bi-eye"></i>
+                          <% end %>
+                          <% if post.published? %>
+                            <%= button_to unpublish_admin_blog_post_path(post), method: :patch, class: "btn btn-outline-warning btn-sm", title: "Unpublish (hide)" do %>
+                              <i class="bi bi-eye-slash"></i>
+                            <% end %>
+                          <% else %>
+                            <%= button_to publish_admin_blog_post_path(post), method: :patch, class: "btn btn-outline-success btn-sm", title: "Publish" do %>
+                              <i class="bi bi-check-circle"></i>
+                            <% end %>
+                          <% end %>
+                          <%= link_to admin_blog_post_path(post),
+                                data: {
+                                  turbo_method: :delete,
+                                  turbo_confirm: "Delete this post? This cannot be undone."
+                                },
+                                class: "btn btn-outline-danger",
+                                title: "Delete" do %>
+                            <i class="bi bi-trash"></i>
+                          <% end %>
+                        </div>
+                      </td>
+                    </tr>
+                  <% end %>
+                </tbody>
+              </table>
+            </div>
+            <div class="card-footer">
+              <%= paginate @blog_posts, theme: "twitter-bootstrap-4" %>
+            </div>
+          <% else %>
+            <div class="text-center py-5">
+              <i class="bi bi-journal-text display-1 text-muted"></i>
+              <h4 class="mt-3">No posts found</h4>
+              <p class="text-muted">
+                <% if params[:q].present? || params[:status].present? || params[:author].present? %>
+                  Try changing your filters.
+                <% else %>
+                  There are no blog posts yet.
+                <% end %>
+              </p>
+              <%= link_to admin_dashboard_path, class: "btn btn-outline-primary" do %>
+                <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

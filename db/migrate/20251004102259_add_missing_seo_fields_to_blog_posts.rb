@@ -8,7 +8,7 @@ class AddMissingSeoFieldsToBlogPosts < ActiveRecord::Migration[8.0]
     add_index :blog_posts, :published
     add_index :blog_posts, :slug, unique: true
     add_index :blog_posts, :view_count
-    add_index :blog_posts, [:published, :created_at]
-    add_index :blog_posts, [:user_id, :published]
+    add_index :blog_posts, [ :published, :created_at ]
+    add_index :blog_posts, [ :user_id, :published ]
   end
 end

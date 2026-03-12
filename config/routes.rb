@@ -3,6 +3,13 @@ Rails.application.routes.draw do
   namespace :admin do
     get "dashboard", to: "dashboard#index"
 
+    resources :blog_posts, only: [ :index, :show, :destroy ], path: "posts" do
+      member do
+        patch :publish
+        patch :unpublish
+      end
+    end
+
     # Analytics routes
     get "analytics", to: "analytics#index"
     get "analytics/posts", to: "analytics#posts"

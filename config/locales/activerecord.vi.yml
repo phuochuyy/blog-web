@@ -1,0 +1,66 @@
+# ActiveRecord – tiếng Việt
+
+vi:
+  activerecord:
+    models:
+      user: "Người dùng"
+      blog_post: "Bài viết"
+      comment: "Bình luận"
+      like: "Thích"
+      tag: "Thẻ"
+      category: "Danh mục"
+    attributes:
+      user:
+        email: "Email"
+        password: "Mật khẩu"
+        password_confirmation: "Xác nhận mật khẩu"
+        remember_me: "Ghi nhớ đăng nhập"
+        name: "Tên"
+        role: "Vai trò"
+        bio: "Giới thiệu"
+        location: "Địa điểm"
+        website: "Website"
+        twitter: "Twitter"
+        linkedin: "LinkedIn"
+        github: "GitHub"
+        current_password: "Mật khẩu hiện tại"
+      blog_post:
+        title: "Tiêu đề"
+        body: "Nội dung"
+        meta_title: "Tiêu đề SEO"
+        meta_description: "Mô tả SEO"
+        published: "Xuất bản"
+        category: "Danh mục"
+        tags: "Thẻ"
+        banner_image: "Ảnh bìa"
+        meta_image: "Ảnh meta"
+      comment:
+        content: "Bình luận"
+        user: "Tác giả"
+        blog_post: "Bài viết"
+        parent: "Bình luận cha"
+        approved: "Đã duyệt"
+      like:
+        user: "Người dùng"
+        blog_post: "Bài viết"
+      tag:
+        name: "Tên"
+        slug: "Đường dẫn"
+        description: "Mô tả"
+        color: "Màu"
+      category:
+        name: "Tên"
+        slug: "Đường dẫn"
+        description: "Mô tả"
+        color: "Màu"
+        parent: "Danh mục cha"
+    errors:
+      messages:
+        record_invalid: "Dữ liệu không hợp lệ: %{errors}"
+        taken: "đã được sử dụng"
+        blank: "không được để trống"
+        required: "bắt buộc"
+        confirmation: "không khớp với %{attribute}"
+        invalid: "không hợp lệ"
+        too_short: "quá ngắn (tối thiểu %{count} ký tự)"
+        too_long: "quá dài (tối đa %{count} ký tự)"

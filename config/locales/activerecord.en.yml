@@ -1,0 +1,108 @@
+# ActiveRecord model names, attributes, and validation messages
+
+en:
+  activerecord:
+    models:
+      user: "User"
+      blog_post: "Blog post"
+      comment: "Comment"
+      like: "Like"
+      tag: "Tag"
+      category: "Category"
+    attributes:
+      user:
+        email: "Email"
+        password: "Password"
+        password_confirmation: "Password confirmation"
+        remember_me: "Remember me"
+        name: "Name"
+        role: "Role"
+        bio: "Bio"
+        location: "Location"
+        website: "Website"
+        twitter: "Twitter"
+        linkedin: "LinkedIn"
+        github: "GitHub"
+        current_password: "Current password"
+      blog_post:
+        title: "Title"
+        body: "Content"
+        meta_title: "Meta title"
+        meta_description: "Meta description"
+        published: "Published"
+        category: "Category"
+        tags: "Tags"
+        banner_image: "Banner image"
+        meta_image: "Meta image"
+      comment:
+        content: "Comment"
+        user: "Author"
+        blog_post: "Post"
+        parent: "Parent comment"
+        approved: "Approved"
+      like:
+        user: "User"
+        blog_post: "Post"
+      tag:
+        name: "Name"
+        slug: "Slug"
+        description: "Description"
+        color: "Color"
+      category:
+        name: "Name"
+        slug: "Slug"
+        description: "Description"
+        color: "Color"
+        parent: "Parent category"
+    errors:
+      models:
+        user:
+          attributes:
+            email:
+              taken: "has already been taken"
+              invalid: "is invalid"
+            password:
+              too_short: "must be at least %{count} characters"
+              confirmation: "confirmation doesn't match"
+            name:
+              blank: "can't be blank"
+              too_short: "must be at least %{count} characters"
+              too_long: "must be at most %{count} characters"
+            role:
+              inclusion: "is not valid"
+        blog_post:
+          attributes:
+            title:
+              blank: "can't be blank"
+              too_short: "is too short (minimum is %{count} characters)"
+              too_long: "is too long (maximum is %{count} characters)"
+            body:
+              blank: "can't be blank"
+        comment:
+          attributes:
+            content:
+              blank: "can't be blank"
+              too_long: "is too long (maximum is %{count} characters)"
+      messages:
+        record_invalid: "Validation failed: %{errors}"
+        restrict_dependent_destroy:
+          has_one: "Cannot delete record because a dependent %{record} exists"
+          has_many: "Cannot delete record because dependent %{record} exist"
+        taken: "has already been taken"
+        blank: "can't be blank"
+        required: "must exist"
+        confirmation: "doesn't match %{attribute}"
+        accepted: "must be accepted"
+        empty: "can't be empty"
+        invalid: "is invalid"
+        not_a_number: "is not a number"
+        greater_than: "must be greater than %{count}"
+        greater_than_or_equal_to: "must be greater than or equal to %{count}"
+        equal_to: "must be equal to %{count}"
+        less_than: "must be less than %{count}"
+        less_than_or_equal_to: "must be less than or equal to %{count}"
+        other_than: "must be other than %{count}"
+        odd: "must be odd"
+        even: "must be even"
+        too_short: "is too short (minimum is %{count} characters)"
+        too_long: "is too long (maximum is %{count} characters)"

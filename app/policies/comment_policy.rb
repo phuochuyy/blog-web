@@ -47,4 +47,3 @@ class CommentPolicy < ApplicationPolicy
     user&.admin? || record.blog_post.user == user
   end
 end
-

@@ -9,7 +9,7 @@ namespace :notifications do
   desc "Test email notifications"
   task test_emails: :environment do
     puts "Testing email notifications..."
-    
+
     # Test welcome email
     user = User.first
     if user
@@ -17,7 +17,7 @@ namespace :notifications do
       NotificationMailer.welcome_email(user).deliver_now
       puts "Welcome email sent!"
     end
-    
+
     # Test comment notification
     comment = Comment.first
     if comment
@@ -25,7 +25,7 @@ namespace :notifications do
       NotificationMailer.new_comment_notification(comment).deliver_now
       puts "Comment notification sent!"
     end
-    
+
     puts "Email testing completed!"
   end
 end

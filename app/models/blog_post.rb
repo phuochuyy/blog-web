@@ -38,7 +38,8 @@ class BlogPost < ApplicationRecord
   scope :by_user, ->(user) { where(user: user) }
   scope :by_category, ->(category) { where(category: category) }
   scope :by_tag, ->(tag) { joins(:tags).where(tags: { id: tag.id }) }
-  scope :search, ->(query) { where("title ILIKE ? OR body ILIKE ?", "%#{query}%", "%#{query}%") }
+  # body is in Action Text, not a column; search by title only
+  scope :search, ->(query) { where("title ILIKE ?", "%#{query}%") }
 
   # Ransack configuration
   # body is rich text (Action Text), not a column; search by title and meta only

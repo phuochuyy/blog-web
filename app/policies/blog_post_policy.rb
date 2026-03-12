@@ -40,4 +40,3 @@ class BlogPostPolicy < ApplicationPolicy
     user&.can_delete_post?(record)
   end
 end
-

@@ -40,4 +40,3 @@ class ActionDispatch::IntegrationTest
     follow_redirect! if response.redirect?
   end
 end
-

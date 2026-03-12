@@ -38,9 +38,9 @@ class ApplicationMailer < ActionMailer::Base
     opts = default_url_options
     base = "http://#{opts[:host]}#{":#{opts[:port]}" if opts[:port]}"
     path = case record
-           when BlogPost then "/blog_posts/#{record.id}"
-           else "/"
-           end
+    when BlogPost then "/blog_posts/#{record.id}"
+    else "/"
+    end
     "#{base}#{path}"
   end
 end
