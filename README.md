@@ -13,11 +13,11 @@ A blogging platform built with Ruby on Rails 8: posts, comments, likes, search a
 
 ## Tech stack
 
-Ruby 3.4, Rails 8.0, PostgreSQL, Redis, Devise, Ransack, Kaminari, Bootstrap 5, Turbo and Stimulus, Minitest.
+Ruby 3.4, Rails 8.1, PostgreSQL, Redis, Devise, Ransack, Kaminari, Bootstrap 5, Turbo and Stimulus, Minitest.
 
 ## Getting started
 
-Prerequisites: Ruby 3.4.5, Docker.
+Prerequisites: Ruby 3.4.13, Docker.
 
 ```bash
 cp .env.example .env
