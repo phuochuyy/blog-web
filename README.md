@@ -17,7 +17,7 @@ Ruby 3.4, Rails 8.1, PostgreSQL, Redis, Devise, Ransack, Kaminari, Bootstrap 5, 
 
 ## Getting started
 
-Prerequisites: Ruby 3.4.13, Docker.
+Prerequisites: Ruby 3.4.13, Docker, ImageMagick (for image uploads).
 
 ```bash
 cp .env.example .env
