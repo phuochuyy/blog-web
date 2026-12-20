@@ -29,7 +29,7 @@ module Blog
 
     # Locale configuration
     config.i18n.default_locale = :en
-    config.i18n.available_locales = [ :en, :vi ]
+    config.i18n.available_locales = [ :en ]
 
     # Eager load paths for better performance
     config.eager_load_paths << Rails.root.join("lib")

@@ -24,7 +24,7 @@ Devise.setup do |config|
   # Configure the e-mail address which will be shown in Devise::Mailer,
   # note that it will be overwritten if you use your own mailer class
   # with default "from" parameter.
-  # Đặt MAILER_SENDER trong .env (vd: "BlogHub <noreply@yourdomain.com>")
+  # Set MAILER_SENDER in .env (e.g. "BlogHub <noreply@yourdomain.com>")
   config.mailer_sender = ENV.fetch("MAILER_SENDER", "please-change-me-at-config-initializers-devise@example.com")
 
   # Configure the class responsible to send e-mails.

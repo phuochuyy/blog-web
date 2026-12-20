@@ -25,7 +25,7 @@ end
 
 # Author users
 author1 = User.find_or_create_by!(email: "author1@blog.com") do |user|
-  user.name = "Nguyễn Văn An"
+  user.name = "Andrew Nguyen"
   user.password = "Password123!"
   user.password_confirmation = "Password123!"
   user.role = "author"
@@ -33,7 +33,7 @@ author1 = User.find_or_create_by!(email: "author1@blog.com") do |user|
 end
 
 author2 = User.find_or_create_by!(email: "author2@blog.com") do |user|
-  user.name = "Trần Thị Bình"
+  user.name = "Bella Tran"
   user.password = "Password123!"
   user.password_confirmation = "Password123!"
   user.role = "author"
@@ -41,7 +41,7 @@ author2 = User.find_or_create_by!(email: "author2@blog.com") do |user|
 end
 
 author3 = User.find_or_create_by!(email: "author3@blog.com") do |user|
-  user.name = "Lê Minh Cường"
+  user.name = "Chris Le"
   user.password = "Password123!"
   user.password_confirmation = "Password123!"
   user.role = "author"
@@ -49,7 +49,7 @@ author3 = User.find_or_create_by!(email: "author3@blog.com") do |user|
 end
 
 author4 = User.find_or_create_by!(email: "author4@blog.com") do |user|
-  user.name = "Phạm Thị Dung"
+  user.name = "Diana Pham"
   user.password = "Password123!"
   user.password_confirmation = "Password123!"
   user.role = "author"
@@ -57,7 +57,7 @@ author4 = User.find_or_create_by!(email: "author4@blog.com") do |user|
 end
 
 author5 = User.find_or_create_by!(email: "author5@blog.com") do |user|
-  user.name = "Hoàng Văn Em"
+  user.name = "Ethan Hoang"
   user.password = "Password123!"
   user.password_confirmation = "Password123!"
   user.role = "author"
@@ -65,7 +65,7 @@ author5 = User.find_or_create_by!(email: "author5@blog.com") do |user|
 end
 
 author6 = User.find_or_create_by!(email: "author6@blog.com") do |user|
-  user.name = "Vũ Thị Phương"
+  user.name = "Fiona Vu"
   user.password = "Password123!"
   user.password_confirmation = "Password123!"
   user.role = "author"
@@ -74,7 +74,7 @@ end
 
 # Reader users
 reader1 = User.find_or_create_by!(email: "reader1@blog.com") do |user|
-  user.name = "Đỗ Văn Giang"
+  user.name = "George Do"
   user.password = "Password123!"
   user.password_confirmation = "Password123!"
   user.role = "reader"
@@ -82,7 +82,7 @@ reader1 = User.find_or_create_by!(email: "reader1@blog.com") do |user|
 end
 
 reader2 = User.find_or_create_by!(email: "reader2@blog.com") do |user|
-  user.name = "Bùi Thị Hoa"
+  user.name = "Hannah Bui"
   user.password = "Password123!"
   user.password_confirmation = "Password123!"
   user.role = "reader"
@@ -90,7 +90,7 @@ reader2 = User.find_or_create_by!(email: "reader2@blog.com") do |user|
 end
 
 reader3 = User.find_or_create_by!(email: "reader3@blog.com") do |user|
-  user.name = "Ngô Văn Khoa"
+  user.name = "Kevin Ngo"
   user.password = "Password123!"
   user.password_confirmation = "Password123!"
   user.role = "reader"
@@ -98,7 +98,7 @@ reader3 = User.find_or_create_by!(email: "reader3@blog.com") do |user|
 end
 
 reader4 = User.find_or_create_by!(email: "reader4@blog.com") do |user|
-  user.name = "Lý Thị Lan"
+  user.name = "Laura Ly"
   user.password = "Password123!"
   user.password_confirmation = "Password123!"
   user.role = "reader"
@@ -113,28 +113,28 @@ puts "📝 Creating blog posts..."
 # Technology posts
 tech_posts = [
   {
-    title: "Lập trình Ruby on Rails từ cơ bản đến nâng cao",
-    body: "<h2>Giới thiệu về Ruby on Rails</h2><p>Ruby on Rails là một framework web mạnh mẽ được xây dựng bằng ngôn ngữ Ruby. Nó tuân theo nguyên tắc 'Convention over Configuration' giúp developers có thể phát triển ứng dụng web một cách nhanh chóng và hiệu quả.</p><h3>Ưu điểm của Rails</h3><ul><li>Phát triển nhanh chóng</li><li>Cộng đồng lớn và hỗ trợ tốt</li><li>Bảo mật cao</li><li>Dễ bảo trì</li></ul><p>Trong bài viết này, chúng ta sẽ tìm hiểu cách xây dựng một ứng dụng blog đơn giản sử dụng Rails.</p>",
-    meta_title: "Học Ruby on Rails - Hướng dẫn từ A đến Z",
-    meta_description: "Học Ruby on Rails từ cơ bản đến nâng cao. Tìm hiểu cách xây dựng ứng dụng web với Rails framework mạnh mẽ.",
+    title: "Ruby on Rails from Basics to Advanced",
+    body: "<h2>Introduction to Ruby on Rails</h2><p>Ruby on Rails is a powerful web framework written in Ruby. It follows the 'Convention over Configuration' principle, which helps developers build web applications quickly and efficiently.</p><h3>Why Rails</h3><ul><li>Fast development</li><li>A large, helpful community</li><li>Strong security defaults</li><li>Easy to maintain</li></ul><p>In this post we build a simple blog application with Rails.</p>",
+    meta_title: "Learn Ruby on Rails - A Complete Guide",
+    meta_description: "Learn Ruby on Rails from the basics to advanced topics, and build web applications with this powerful framework.",
     tags: [ "ruby", "rails", "web development", "programming" ],
     published: true,
     view_count: rand(100..1000)
   },
   {
-    title: "JavaScript ES6+ - Những tính năng mới bạn cần biết",
-    body: "<h2>JavaScript ES6+ và những cải tiến</h2><p>ES6 (ECMAScript 2015) đã mang đến nhiều tính năng mới giúp JavaScript trở nên mạnh mẽ và dễ sử dụng hơn. Từ arrow functions đến destructuring, async/await đến modules.</p><h3>Các tính năng nổi bật</h3><ul><li>Arrow Functions</li><li>Template Literals</li><li>Destructuring Assignment</li><li>Classes</li><li>Modules</li><li>Async/Await</li></ul><p>Hãy cùng khám phá những tính năng này qua các ví dụ thực tế.</p>",
-    meta_title: "JavaScript ES6+ - Tính năng mới và cách sử dụng",
-    meta_description: "Tìm hiểu các tính năng mới trong JavaScript ES6+ như arrow functions, destructuring, async/await và cách áp dụng vào dự án thực tế.",
+    title: "JavaScript ES6+: New Features You Should Know",
+    body: "<h2>JavaScript ES6+ and Its Improvements</h2><p>ES6 (ECMAScript 2015) brought many features that make JavaScript more powerful and easier to use, from arrow functions and destructuring to async/await and modules.</p><h3>Highlights</h3><ul><li>Arrow Functions</li><li>Template Literals</li><li>Destructuring Assignment</li><li>Classes</li><li>Modules</li><li>Async/Await</li></ul><p>Let's explore these features with real examples.</p>",
+    meta_title: "JavaScript ES6+ - New Features and How to Use Them",
+    meta_description: "Learn the new features of JavaScript ES6+ such as arrow functions, destructuring and async/await, and how to use them in real projects.",
     tags: [ "javascript", "es6", "programming", "web development" ],
     published: true,
     view_count: rand(200..1500)
   },
   {
-    title: "Docker cho Developers - Container hóa ứng dụng",
-    body: "<h2>Docker là gì và tại sao nên sử dụng?</h2><p>Docker là một platform cho phép bạn đóng gói ứng dụng và các dependencies của nó vào trong một container. Điều này giúp ứng dụng chạy nhất quán trên mọi môi trường.</p><h3>Lợi ích của Docker</h3><ul><li>Consistency across environments</li><li>Easy deployment</li><li>Resource efficiency</li><li>Scalability</li></ul><p>Trong bài viết này, chúng ta sẽ học cách container hóa một ứng dụng Rails.</p>",
-    meta_title: "Docker cho Developers - Hướng dẫn container hóa ứng dụng",
-    meta_description: "Học Docker từ cơ bản. Tìm hiểu cách container hóa ứng dụng Rails và deploy với Docker.",
+    title: "Docker for Developers: Containerizing Your Application",
+    body: "<h2>What Docker Is and Why to Use It</h2><p>Docker is a platform that packages an application and its dependencies into a container, so the application runs the same way in every environment.</p><h3>Benefits of Docker</h3><ul><li>Consistency across environments</li><li>Easy deployment</li><li>Resource efficiency</li><li>Scalability</li></ul><p>In this post we containerize a Rails application.</p>",
+    meta_title: "Docker for Developers - Containerizing Applications",
+    meta_description: "Learn Docker from the basics: containerize a Rails application and deploy it with Docker.",
     tags: [ "docker", "containers", "deployment", "devops" ],
     published: true,
     view_count: rand(150..800)
@@ -144,19 +144,19 @@ tech_posts = [
 # Lifestyle posts
 lifestyle_posts = [
   {
-    title: "10 thói quen tốt cho sức khỏe của developer",
-    body: "<h2>Chăm sóc sức khỏe khi làm việc với máy tính</h2><p>Làm việc với máy tính trong thời gian dài có thể ảnh hưởng đến sức khỏe. Dưới đây là 10 thói quen tốt mà mọi developer nên áp dụng.</p><h3>Danh sách thói quen tốt</h3><ol><li>Nghỉ giải lao thường xuyên</li><li>Tập thể dục mắt</li><li>Giữ tư thế ngồi đúng</li><li>Uống đủ nước</li><li>Ăn uống lành mạnh</li><li>Ngủ đủ giấc</li><li>Tập thể dục thường xuyên</li><li>Quản lý stress</li><li>Học hỏi liên tục</li><li>Cân bằng công việc và cuộc sống</li></ol>",
-    meta_title: "10 thói quen tốt cho sức khỏe developer",
-    meta_description: "Khám phá 10 thói quen tốt giúp developer duy trì sức khỏe và năng suất làm việc cao.",
+    title: "10 Healthy Habits for Developers",
+    body: "<h2>Staying Healthy While Working at a Computer</h2><p>Long hours at a computer can affect your health. Here are 10 habits every developer should adopt.</p><h3>The habits</h3><ol><li>Take regular breaks</li><li>Rest your eyes</li><li>Keep a good posture</li><li>Drink enough water</li><li>Eat well</li><li>Get enough sleep</li><li>Exercise regularly</li><li>Manage stress</li><li>Keep learning</li><li>Balance work and life</li></ol>",
+    meta_title: "10 Healthy Habits for Developers",
+    meta_description: "Discover 10 habits that help developers stay healthy and productive.",
     tags: [ "health", "lifestyle", "productivity", "developer" ],
     published: true,
     view_count: rand(300..1200)
   },
   {
-    title: "Cách quản lý thời gian hiệu quả cho freelancer",
-    body: "<h2>Quản lý thời gian - Kỹ năng quan trọng của freelancer</h2><p>Làm freelancer đòi hỏi khả năng quản lý thời gian tốt. Không có sếp hay đồng nghiệp nhắc nhở, bạn phải tự quản lý công việc của mình.</p><h3>Phương pháp quản lý thời gian</h3><ul><li>Pomodoro Technique</li><li>Time blocking</li><li>Task prioritization</li><li>Setting boundaries</li><li>Using productivity tools</li></ul><p>Hãy cùng tìm hiểu chi tiết từng phương pháp và cách áp dụng vào công việc hàng ngày.</p>",
-    meta_title: "Quản lý thời gian hiệu quả cho freelancer",
-    meta_description: "Học cách quản lý thời gian hiệu quả khi làm freelancer. Các phương pháp và công cụ hữu ích.",
+    title: "Effective Time Management for Freelancers",
+    body: "<h2>Time Management: A Key Freelancer Skill</h2><p>Freelancing takes good time management. With no boss or colleagues to remind you, you have to manage your own work.</p><h3>Methods</h3><ul><li>Pomodoro Technique</li><li>Time blocking</li><li>Task prioritization</li><li>Setting boundaries</li><li>Using productivity tools</li></ul><p>Let's look at each method and how to apply it every day.</p>",
+    meta_title: "Effective Time Management for Freelancers",
+    meta_description: "Learn how to manage your time as a freelancer, with useful methods and tools.",
     tags: [ "time management", "freelancing", "productivity", "work-life balance" ],
     published: true,
     view_count: rand(250..900)
@@ -166,19 +166,19 @@ lifestyle_posts = [
 # Business posts
 business_posts = [
   {
-    title: "Khởi nghiệp công nghệ - Những điều cần biết",
-    body: "<h2>Hành trình khởi nghiệp trong lĩnh vực công nghệ</h2><p>Khởi nghiệp trong lĩnh vực công nghệ có nhiều cơ hội nhưng cũng không ít thách thức. Dưới đây là những điều quan trọng bạn cần biết.</p><h3>Những yếu tố quan trọng</h3><ul><li>Xác định vấn đề cần giải quyết</li><li>Nghiên cứu thị trường</li><li>Xây dựng MVP</li><li>Tìm kiếm funding</li><li>Xây dựng team</li><li>Marketing và sales</li></ul><p>Mỗi bước đều có những thách thức riêng và cần được thực hiện một cách cẩn thận.</p>",
-    meta_title: "Khởi nghiệp công nghệ - Hướng dẫn từ A đến Z",
-    meta_description: "Tìm hiểu về khởi nghiệp trong lĩnh vực công nghệ. Những điều cần biết và cách vượt qua thách thức.",
+    title: "Starting a Tech Company: What You Need to Know",
+    body: "<h2>The Tech Startup Journey</h2><p>Starting a company in technology brings many opportunities and many challenges. Here is what matters most.</p><h3>Key factors</h3><ul><li>Define the problem to solve</li><li>Research the market</li><li>Build an MVP</li><li>Find funding</li><li>Build a team</li><li>Marketing and sales</li></ul><p>Each step has its own challenges and needs careful work.</p>",
+    meta_title: "Starting a Tech Company - A Complete Guide",
+    meta_description: "Learn about starting a technology company: what you need to know and how to overcome the challenges.",
     tags: [ "startup", "technology", "entrepreneurship", "business" ],
     published: true,
     view_count: rand(400..1800)
   },
   {
-    title: "Remote Work - Tương lai của công việc",
-    body: "<h2>Làm việc từ xa - Xu hướng mới</h2><p>Remote work đã trở thành xu hướng không thể đảo ngược, đặc biệt sau đại dịch COVID-19. Nhiều công ty đã chuyển sang mô hình làm việc từ xa hoàn toàn hoặc hybrid.</p><h3>Ưu điểm của Remote Work</h3><ul><li>Linh hoạt về thời gian và địa điểm</li><li>Tiết kiệm chi phí đi lại</li><li>Tăng năng suất làm việc</li><li>Cân bằng cuộc sống tốt hơn</li></ul><h3>Thách thức cần vượt qua</h3><ul><li>Giao tiếp và cộng tác</li><li>Quản lý thời gian</li><li>Môi trường làm việc</li><li>Kết nối với đồng nghiệp</li></ul>",
-    meta_title: "Remote Work - Xu hướng và tương lai của công việc",
-    meta_description: "Khám phá xu hướng remote work, ưu điểm, thách thức và cách làm việc hiệu quả từ xa.",
+    title: "Remote Work: The Future of Work",
+    body: "<h2>Working Remotely: A Lasting Trend</h2><p>Remote work has become a lasting trend, especially since the COVID-19 pandemic. Many companies have moved to fully remote or hybrid work.</p><h3>Advantages</h3><ul><li>Flexible time and place</li><li>No commute costs</li><li>Higher productivity</li><li>Better work-life balance</li></ul><h3>Challenges</h3><ul><li>Communication and collaboration</li><li>Time management</li><li>The workspace</li><li>Staying connected with colleagues</li></ul>",
+    meta_title: "Remote Work - Trends and the Future of Work",
+    meta_description: "Explore the remote work trend: its advantages, its challenges and how to work well remotely.",
     tags: [ "remote work", "work from home", "productivity", "future of work" ],
     published: true,
     view_count: rand(350..1400)
@@ -188,19 +188,19 @@ business_posts = [
 # Tutorial posts
 tutorial_posts = [
   {
-    title: "Hướng dẫn setup môi trường phát triển Rails",
-    body: "<h2>Setup môi trường phát triển Rails hoàn chỉnh</h2><p>Việc setup môi trường phát triển đúng cách là bước đầu tiên quan trọng trong việc học Rails. Bài viết này sẽ hướng dẫn bạn từng bước một cách chi tiết.</p><h3>Các bước setup</h3><ol><li>Cài đặt Ruby</li><li>Cài đặt Rails</li><li>Setup database</li><li>Cài đặt editor/IDE</li><li>Setup version control</li><li>Test môi trường</li></ol><p>Mỗi bước đều có hướng dẫn chi tiết và các lưu ý quan trọng.</p>",
-    meta_title: "Setup môi trường phát triển Rails - Hướng dẫn chi tiết",
-    meta_description: "Hướng dẫn setup môi trường phát triển Rails từ A đến Z. Cài đặt Ruby, Rails, database và các công cụ cần thiết.",
+    title: "Setting Up a Rails Development Environment",
+    body: "<h2>A Complete Rails Development Setup</h2><p>A good development environment is the first important step in learning Rails. This post walks you through it step by step.</p><h3>Steps</h3><ol><li>Install Ruby</li><li>Install Rails</li><li>Set up the database</li><li>Install an editor or IDE</li><li>Set up version control</li><li>Test the environment</li></ol><p>Each step comes with detailed instructions and tips.</p>",
+    meta_title: "Setting Up a Rails Development Environment - Step by Step",
+    meta_description: "Set up a Rails development environment from scratch: Ruby, Rails, a database and the tools you need.",
     tags: [ "rails", "setup", "development environment", "tutorial" ],
     published: true,
     view_count: rand(500..2000)
   },
   {
-    title: "Git và GitHub - Hướng dẫn cho người mới bắt đầu",
-    body: "<h2>Version Control với Git và GitHub</h2><p>Git là một hệ thống quản lý phiên bản phân tán, được sử dụng rộng rãi trong phát triển phần mềm. GitHub là nền tảng lưu trữ code phổ biến nhất.</p><h3>Những lệnh Git cơ bản</h3><ul><li>git init</li><li>git add</li><li>git commit</li><li>git push</li><li>git pull</li><li>git branch</li><li>git merge</li></ul><p>Chúng ta sẽ tìm hiểu từng lệnh với ví dụ thực tế.</p>",
-    meta_title: "Git và GitHub - Hướng dẫn cho người mới bắt đầu",
-    meta_description: "Học Git và GitHub từ cơ bản. Hướng dẫn các lệnh Git quan trọng và cách sử dụng GitHub hiệu quả.",
+    title: "Git and GitHub: A Beginner's Guide",
+    body: "<h2>Version Control with Git and GitHub</h2><p>Git is a distributed version control system used throughout software development. GitHub is the most popular place to host code.</p><h3>Basic Git commands</h3><ul><li>git init</li><li>git add</li><li>git commit</li><li>git push</li><li>git pull</li><li>git branch</li><li>git merge</li></ul><p>We go through each command with real examples.</p>",
+    meta_title: "Git and GitHub - A Beginner's Guide",
+    meta_description: "Learn Git and GitHub from the basics: the essential Git commands and how to use GitHub well.",
     tags: [ "git", "github", "version control", "tutorial" ],
     published: true,
     view_count: rand(600..2500)
@@ -210,19 +210,19 @@ tutorial_posts = [
 # AI & Machine Learning posts
 ai_posts = [
   {
-    title: "Machine Learning cơ bản - Bắt đầu từ đâu?",
-    body: "<h2>Machine Learning cho người mới bắt đầu</h2><p>Machine Learning đang trở thành một trong những lĩnh vực hot nhất trong công nghệ. Nhưng bắt đầu từ đâu khi bạn chưa biết gì về nó?</p><h3>Các bước học Machine Learning</h3><ol><li>Học toán cơ bản (Linear Algebra, Statistics)</li><li>Học Python</li><li>Hiểu các thuật toán cơ bản</li><li>Thực hành với datasets</li><li>Xây dựng projects thực tế</li></ol><p>Bài viết này sẽ hướng dẫn bạn con đường học ML một cách có hệ thống.</p>",
-    meta_title: "Machine Learning cơ bản - Hướng dẫn cho người mới bắt đầu",
-    meta_description: "Học Machine Learning từ cơ bản. Hướng dẫn chi tiết các bước để bắt đầu với ML và AI.",
+    title: "Machine Learning Basics: Where to Start?",
+    body: "<h2>Machine Learning for Beginners</h2><p>Machine learning is one of the hottest fields in technology. But where do you start when you know nothing about it?</p><h3>Steps to learn machine learning</h3><ol><li>Learn the basic math (linear algebra, statistics)</li><li>Learn Python</li><li>Understand the basic algorithms</li><li>Practice with datasets</li><li>Build real projects</li></ol><p>This post lays out a structured path for learning ML.</p>",
+    meta_title: "Machine Learning Basics - A Beginner's Guide",
+    meta_description: "Learn machine learning from the basics, with detailed steps to get started with ML and AI.",
     tags: [ "machine learning", "ai", "python", "data science" ],
     published: true,
     view_count: rand(800..3000)
   },
   {
-    title: "ChatGPT và AI - Tương lai của lập trình",
-    body: "<h2>AI đang thay đổi cách chúng ta code</h2><p>Với sự ra đời của ChatGPT và các AI tools khác, cách chúng ta viết code đang thay đổi nhanh chóng. Lập trình viên cần thích ứng như thế nào?</p><h3>AI Tools cho developers</h3><ul><li>GitHub Copilot</li><li>ChatGPT</li><li>Claude</li><li>CodeWhisperer</li><li>Tabnine</li></ul><p>Hãy cùng khám phá cách AI có thể giúp tăng năng suất lập trình.</p>",
-    meta_title: "ChatGPT và AI - Tương lai của lập trình viên",
-    meta_description: "Khám phá cách AI đang thay đổi ngành lập trình. Các công cụ AI hữu ích cho developers.",
+    title: "ChatGPT and AI: The Future of Programming",
+    body: "<h2>AI Is Changing How We Code</h2><p>With ChatGPT and other AI tools, the way we write code is changing fast. How should developers adapt?</p><h3>AI tools for developers</h3><ul><li>GitHub Copilot</li><li>ChatGPT</li><li>Gemini</li><li>CodeWhisperer</li><li>Tabnine</li></ul><p>Let's explore how AI can make programming more productive.</p>",
+    meta_title: "ChatGPT and AI - The Future of Developers",
+    meta_description: "Discover how AI is changing programming, and the AI tools that help developers.",
     tags: [ "ai", "chatgpt", "programming", "productivity" ],
     published: true,
     view_count: rand(1000..4000)
@@ -232,19 +232,19 @@ ai_posts = [
 # Mobile Development posts
 mobile_posts = [
   {
-    title: "React Native vs Flutter - So sánh chi tiết",
-    body: "<h2>Chọn framework nào cho mobile development?</h2><p>React Native và Flutter là hai framework phổ biến nhất cho cross-platform mobile development. Mỗi framework có ưu nhược điểm riêng.</p><h3>So sánh React Native vs Flutter</h3><ul><li>Performance</li><li>Developer Experience</li><li>Community & Ecosystem</li><li>Learning Curve</li><li>Job Market</li></ul><p>Bài viết này sẽ giúp bạn đưa ra quyết định phù hợp.</p>",
-    meta_title: "React Native vs Flutter - So sánh chi tiết 2024",
-    meta_description: "So sánh React Native và Flutter. Ưu nhược điểm của từng framework cho mobile development.",
+    title: "React Native vs Flutter: A Detailed Comparison",
+    body: "<h2>Which Framework for Mobile Development?</h2><p>React Native and Flutter are the two most popular frameworks for cross-platform mobile development. Each has its own strengths and weaknesses.</p><h3>Comparing React Native and Flutter</h3><ul><li>Performance</li><li>Developer Experience</li><li>Community & Ecosystem</li><li>Learning Curve</li><li>Job Market</li></ul><p>This post helps you make the right choice.</p>",
+    meta_title: "React Native vs Flutter - A Detailed Comparison 2024",
+    meta_description: "Compare React Native and Flutter: the strengths and weaknesses of each for mobile development.",
     tags: [ "react native", "flutter", "mobile development", "cross-platform" ],
     published: true,
     view_count: rand(600..2500)
   },
   {
-    title: "iOS Development với SwiftUI - Hướng dẫn cơ bản",
-    body: "<h2>SwiftUI - Tương lai của iOS development</h2><p>SwiftUI là framework mới của Apple cho việc xây dựng giao diện người dùng. Nó đơn giản hóa việc tạo UI so với UIKit truyền thống.</p><h3>Những tính năng nổi bật của SwiftUI</h3><ul><li>Declarative syntax</li><li>Live preview</li><li>Cross-platform (iOS, macOS, watchOS)</li><li>Automatic layout</li><li>Animation dễ dàng</li></ul><p>Hãy cùng tìm hiểu cách bắt đầu với SwiftUI.</p>",
-    meta_title: "iOS Development với SwiftUI - Hướng dẫn cơ bản",
-    meta_description: "Học SwiftUI từ cơ bản. Hướng dẫn xây dựng ứng dụng iOS với SwiftUI framework.",
+    title: "iOS Development with SwiftUI: The Basics",
+    body: "<h2>SwiftUI: The Future of iOS Development</h2><p>SwiftUI is Apple's framework for building user interfaces. It makes building a UI simpler than the traditional UIKit.</p><h3>SwiftUI highlights</h3><ul><li>Declarative syntax</li><li>Live preview</li><li>Cross-platform (iOS, macOS, watchOS)</li><li>Automatic layout</li><li>Easy animation</li></ul><p>Let's see how to get started with SwiftUI.</p>",
+    meta_title: "iOS Development with SwiftUI - The Basics",
+    meta_description: "Learn SwiftUI from the basics and build iOS apps with the SwiftUI framework.",
     tags: [ "swiftui", "ios", "mobile development", "apple" ],
     published: true,
     view_count: rand(400..1800)
@@ -254,19 +254,19 @@ mobile_posts = [
 # DevOps & Cloud posts
 devops_posts = [
   {
-    title: "AWS cho người mới bắt đầu - Hướng dẫn từ A đến Z",
-    body: "<h2>Amazon Web Services - Cloud computing platform</h2><p>AWS là nền tảng cloud computing lớn nhất thế giới. Với hàng trăm dịch vụ, AWS có thể phục vụ mọi nhu cầu của doanh nghiệp.</p><h3>Các dịch vụ AWS cơ bản</h3><ul><li>EC2 - Virtual servers</li><li>S3 - Object storage</li><li>RDS - Database service</li><li>Lambda - Serverless computing</li><li>CloudFront - CDN</li></ul><p>Bài viết này sẽ giúp bạn hiểu AWS và bắt đầu sử dụng.</p>",
-    meta_title: "AWS cho người mới bắt đầu - Hướng dẫn chi tiết",
-    meta_description: "Học AWS từ cơ bản. Hướng dẫn sử dụng các dịch vụ AWS phổ biến nhất.",
+    title: "AWS for Beginners: A Complete Guide",
+    body: "<h2>Amazon Web Services: A Cloud Computing Platform</h2><p>AWS is the largest cloud computing platform in the world. With hundreds of services, it covers almost every business need.</p><h3>Core AWS services</h3><ul><li>EC2 - Virtual servers</li><li>S3 - Object storage</li><li>RDS - Database service</li><li>Lambda - Serverless computing</li><li>CloudFront - CDN</li></ul><p>This post helps you understand AWS and start using it.</p>",
+    meta_title: "AWS for Beginners - A Detailed Guide",
+    meta_description: "Learn AWS from the basics and how to use its most popular services.",
     tags: [ "aws", "cloud computing", "devops", "infrastructure" ],
     published: true,
     view_count: rand(700..2800)
   },
   {
-    title: "Kubernetes - Container orchestration platform",
-    body: "<h2>Kubernetes cho microservices</h2><p>Kubernetes là platform mã nguồn mở để quản lý containerized applications. Nó giúp tự động hóa việc deploy, scale và quản lý ứng dụng.</p><h3>Khái niệm cơ bản của Kubernetes</h3><ul><li>Pods</li><li>Services</li><li>Deployments</li><li>ConfigMaps</li><li>Secrets</li></ul><p>Tìm hiểu cách sử dụng Kubernetes để quản lý ứng dụng của bạn.</p>",
-    meta_title: "Kubernetes - Container orchestration platform",
-    meta_description: "Học Kubernetes từ cơ bản. Hướng dẫn quản lý containerized applications với K8s.",
+    title: "Kubernetes: Container Orchestration Platform",
+    body: "<h2>Kubernetes for Microservices</h2><p>Kubernetes is an open-source platform for managing containerized applications. It automates deploying, scaling and managing applications.</p><h3>Kubernetes basics</h3><ul><li>Pods</li><li>Services</li><li>Deployments</li><li>ConfigMaps</li><li>Secrets</li></ul><p>Learn how to manage your applications with Kubernetes.</p>",
+    meta_title: "Kubernetes - Container Orchestration Platform",
+    meta_description: "Learn Kubernetes from the basics and manage containerized applications with K8s.",
     tags: [ "kubernetes", "containers", "microservices", "devops" ],
     published: true,
     view_count: rand(500..2000)
@@ -276,19 +276,19 @@ devops_posts = [
 # Design & UX posts
 design_posts = [
   {
-    title: "UI/UX Design - Nguyên tắc cơ bản cho developers",
-    body: "<h2>Design thinking cho lập trình viên</h2><p>Lập trình viên không chỉ cần biết code mà còn cần hiểu về design. Một sản phẩm tốt cần có cả functionality và usability.</p><h3>Nguyên tắc UI/UX cơ bản</h3><ul><li>User-centered design</li><li>Consistency</li><li>Accessibility</li><li>Performance</li><li>Mobile-first</li></ul><p>Hãy cùng tìm hiểu cách áp dụng design thinking vào development.</p>",
-    meta_title: "UI/UX Design - Nguyên tắc cơ bản cho developers",
-    meta_description: "Học UI/UX design cơ bản. Nguyên tắc thiết kế giao diện cho lập trình viên.",
+    title: "UI/UX Design: Basic Principles for Developers",
+    body: "<h2>Design Thinking for Developers</h2><p>Developers need to understand design as well as code. A good product needs both functionality and usability.</p><h3>Basic UI/UX principles</h3><ul><li>User-centered design</li><li>Consistency</li><li>Accessibility</li><li>Performance</li><li>Mobile-first</li></ul><p>Let's see how to apply design thinking to development.</p>",
+    meta_title: "UI/UX Design - Basic Principles for Developers",
+    meta_description: "Learn the basics of UI/UX design: interface design principles for developers.",
     tags: [ "ui", "ux", "design", "frontend" ],
     published: true,
     view_count: rand(400..1600)
   },
   {
-    title: "Figma cho developers - Từ design đến code",
-    body: "<h2>Figma - Công cụ design phổ biến nhất</h2><p>Figma đã trở thành công cụ design được sử dụng rộng rãi nhất. Lập trình viên cần biết cách sử dụng Figma để hiểu design và implement chính xác.</p><h3>Figma features cho developers</h3><ul><li>Inspect mode</li><li>CSS properties</li><li>Assets export</li><li>Prototyping</li><li>Collaboration</li></ul><p>Học cách sử dụng Figma để làm việc hiệu quả với designers.</p>",
-    meta_title: "Figma cho developers - Từ design đến code",
-    meta_description: "Học sử dụng Figma cho developers. Cách chuyển đổi design thành code hiệu quả.",
+    title: "Figma for Developers: From Design to Code",
+    body: "<h2>Figma: The Most Popular Design Tool</h2><p>Figma has become the most widely used design tool. Developers need to know Figma to understand a design and implement it accurately.</p><h3>Figma features for developers</h3><ul><li>Inspect mode</li><li>CSS properties</li><li>Assets export</li><li>Prototyping</li><li>Collaboration</li></ul><p>Learn to use Figma to work well with designers.</p>",
+    meta_title: "Figma for Developers - From Design to Code",
+    meta_description: "Learn Figma as a developer and turn designs into code efficiently.",
     tags: [ "figma", "design", "frontend", "collaboration" ],
     published: true,
     view_count: rand(300..1200)
@@ -298,19 +298,19 @@ design_posts = [
 # Career & Learning posts
 career_posts = [
   {
-    title: "Lộ trình học lập trình web - Từ zero đến hero",
-    body: "<h2>Học lập trình web như thế nào?</h2><p>Lập trình web là một trong những kỹ năng được săn đón nhất hiện nay. Nhưng với quá nhiều công nghệ, bắt đầu từ đâu?</p><h3>Lộ trình học web development</h3><ol><li>HTML & CSS cơ bản</li><li>JavaScript fundamentals</li><li>Frontend framework (React/Vue)</li><li>Backend (Node.js/Python/Ruby)</li><li>Database (SQL/NoSQL)</li><li>DevOps & Deployment</li></ol><p>Bài viết này sẽ vạch ra con đường học tập rõ ràng cho bạn.</p>",
-    meta_title: "Lộ trình học lập trình web - Từ zero đến hero",
-    meta_description: "Hướng dẫn học lập trình web từ cơ bản đến nâng cao. Lộ trình chi tiết cho người mới bắt đầu.",
+    title: "Web Development Roadmap: From Zero to Hero",
+    body: "<h2>How to Learn Web Development</h2><p>Web development is one of the most sought-after skills today. But with so many technologies, where do you start?</p><h3>The roadmap</h3><ol><li>HTML & CSS basics</li><li>JavaScript fundamentals</li><li>A frontend framework (React/Vue)</li><li>Backend (Node.js/Python/Ruby)</li><li>Databases (SQL/NoSQL)</li><li>DevOps & Deployment</li></ol><p>This post lays out a clear learning path for you.</p>",
+    meta_title: "Web Development Roadmap - From Zero to Hero",
+    meta_description: "Learn web development from the basics to advanced topics, with a detailed roadmap for beginners.",
     tags: [ "web development", "learning", "career", "programming" ],
     published: true,
     view_count: rand(900..3500)
   },
   {
-    title: "Phỏng vấn lập trình viên - Cách chuẩn bị và vượt qua",
-    body: "<h2>Chuẩn bị cho phỏng vấn lập trình</h2><p>Phỏng vấn lập trình viên thường bao gồm nhiều phần: technical questions, coding challenges, system design. Làm thế nào để chuẩn bị tốt nhất?</p><h3>Các loại câu hỏi phỏng vấn</h3><ul><li>Algorithm & Data Structures</li><li>System Design</li><li>Behavioral Questions</li><li>Technical Deep Dive</li><li>Code Review</li></ul><p>Hãy cùng tìm hiểu cách chuẩn bị cho từng loại câu hỏi.</p>",
-    meta_title: "Phỏng vấn lập trình viên - Cách chuẩn bị và vượt qua",
-    meta_description: "Hướng dẫn chuẩn bị phỏng vấn lập trình viên. Các loại câu hỏi và cách trả lời hiệu quả.",
+    title: "Developer Interviews: How to Prepare and Succeed",
+    body: "<h2>Preparing for a Developer Interview</h2><p>Developer interviews usually have several parts: technical questions, coding challenges and system design. How do you prepare best?</p><h3>Types of interview questions</h3><ul><li>Algorithm & Data Structures</li><li>System Design</li><li>Behavioral Questions</li><li>Technical Deep Dive</li><li>Code Review</li></ul><p>Let's see how to prepare for each type of question.</p>",
+    meta_title: "Developer Interviews - How to Prepare and Succeed",
+    meta_description: "Prepare for developer interviews: the types of questions and how to answer them well.",
     tags: [ "interview", "career", "programming", "preparation" ],
     published: true,
     view_count: rand(600..2400)
@@ -345,32 +345,32 @@ end
 # Create some draft posts
 draft_posts = [
   {
-    title: "Bài viết đang soạn thảo - React vs Vue.js",
-    body: "<h2>So sánh React và Vue.js</h2><p>Đây là bài viết đang được soạn thảo...</p>",
+    title: "Draft: React vs Vue.js",
+    body: "<h2>Comparing React and Vue.js</h2><p>This post is still being written...</p>",
     user: author1,
     published: false
   },
   {
-    title: "Draft: Machine Learning cơ bản",
-    body: "<h2>Machine Learning cho người mới bắt đầu</h2><p>Nội dung đang được phát triển...</p>",
+    title: "Draft: Machine Learning Basics",
+    body: "<h2>Machine Learning for Beginners</h2><p>Content in progress...</p>",
     user: author2,
     published: false
   },
   {
-    title: "Draft: Blockchain và Cryptocurrency",
-    body: "<h2>Blockchain technology</h2><p>Nội dung đang được soạn thảo...</p>",
+    title: "Draft: Blockchain and Cryptocurrency",
+    body: "<h2>Blockchain technology</h2><p>This post is still being written...</p>",
     user: author3,
     published: false
   },
   {
     title: "Draft: Microservices Architecture",
-    body: "<h2>Microservices cho enterprise</h2><p>Nội dung đang được phát triển...</p>",
+    body: "<h2>Microservices for the Enterprise</h2><p>Content in progress...</p>",
     user: author4,
     published: false
   },
   {
     title: "Draft: GraphQL vs REST API",
-    body: "<h2>So sánh GraphQL và REST</h2><p>Nội dung đang được soạn thảo...</p>",
+    body: "<h2>Comparing GraphQL and REST</h2><p>This post is still being written...</p>",
     user: author5,
     published: false
   }
@@ -392,16 +392,16 @@ published_posts = BlogPost.published.limit(5)
 readers = [ reader1, reader2, reader3, reader4 ]
 
 comment_templates = [
-  "Bài viết rất hay và hữu ích! Cảm ơn tác giả đã chia sẻ.",
-  "Tôi đã học được nhiều điều từ bài viết này. Rất chi tiết và dễ hiểu.",
-  "Có thể bạn có thể viết thêm về chủ đề này không? Tôi rất quan tâm.",
-  "Bài viết tốt nhưng có một số điểm tôi muốn thảo luận thêm.",
-  "Cảm ơn bạn đã chia sẻ kinh nghiệm. Điều này rất hữu ích cho người mới như tôi.",
-  "Tôi đã thử áp dụng và kết quả rất tốt. Cảm ơn tác giả!",
-  "Bài viết hay nhưng có thể cần cập nhật thêm một số thông tin mới nhất.",
-  "Rất chi tiết và dễ hiểu. Tôi sẽ bookmark bài viết này.",
-  "Có thể bạn có thể recommend thêm tài liệu học tập không?",
-  "Bài viết rất thực tế và có thể áp dụng ngay. Cảm ơn!"
+  "Great and useful post! Thanks for sharing.",
+  "I learned a lot from this post. Very detailed and easy to follow.",
+  "Could you write more about this topic? I am very interested.",
+  "Good post, but there are a few points I would like to discuss further.",
+  "Thanks for sharing your experience. This is very helpful for a beginner like me.",
+  "I tried it and it worked very well. Thank you!",
+  "Nice post, though some of it could use an update.",
+  "Very detailed and easy to understand. Bookmarking this one.",
+  "Could you recommend more learning resources?",
+  "Very practical, I can use this right away. Thanks!"
 ]
 
 published_posts.each do |post|
@@ -427,11 +427,11 @@ Comment.limit(10).each do |parent_comment|
   if rand(1..3) == 1 # 33% chance of having a reply
     author = parent_comment.blog_post.user
     reply_texts = [
-      "Cảm ơn bạn đã comment! Tôi rất vui vì bài viết hữu ích cho bạn.",
-      "Bạn có thể chia sẻ thêm về trải nghiệm của mình không?",
-      "Tôi sẽ cố gắng viết thêm về chủ đề này trong tương lai.",
-      "Cảm ơn feedback của bạn. Tôi sẽ cải thiện trong các bài viết tiếp theo.",
-      "Bạn có câu hỏi gì khác về chủ đề này không?"
+      "Thanks for your comment! I am glad the post helped.",
+      "Could you share more about your experience?",
+      "I will try to write more about this topic soon.",
+      "Thanks for the feedback. I will improve in the next posts.",
+      "Do you have any other questions about this topic?"
     ]
 
     Comment.find_or_create_by!(

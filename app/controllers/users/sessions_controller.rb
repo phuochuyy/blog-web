@@ -9,7 +9,7 @@ class Users::SessionsController < Devise::SessionsController
     if email.present?
       user = User.find_by(email: email)
       if user&.account_locked?
-        flash[:alert] = "Tài khoản đã bị khóa. Liên hệ quản trị viên."
+        flash[:alert] = "Your account is locked. Please contact an administrator."
         redirect_to new_user_session_path and return
       end
     end

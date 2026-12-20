@@ -14,7 +14,7 @@ gem "importmap-rails"
 gem "turbo-rails"
 # Hotwire's modest JavaScript framework [https://stimulus.hotwired.dev]
 gem "stimulus-rails"
-# Bootstrap: CSS + JS dùng CDN trong layout (không dùng gem để tránh phụ thuộc Sass)
+# Bootstrap: CSS and JS come from a CDN in the layout (no gem, to avoid depending on Sass)
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem "jbuilder"
 

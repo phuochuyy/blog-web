@@ -1,4 +1,4 @@
-// Bootstrap 5: dùng window.bootstrap (load từ CDN trong layout)
+// Bootstrap 5: uses window.bootstrap (loaded from a CDN in the layout)
 var bootstrap = window.bootstrap
 
 // Initialize all Bootstrap components

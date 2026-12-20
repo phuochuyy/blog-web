@@ -2,7 +2,7 @@
 Rails.application.configure do
   # Enable asset compression
   config.assets.compress = true
-  # CSS thuần, không dùng Sass
+  # Plain CSS, no Sass
   # config.assets.css_compressor = :sass
   config.assets.js_compressor = :terser
 

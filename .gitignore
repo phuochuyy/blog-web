@@ -7,7 +7,7 @@
 # Ignore bundler config.
 /.bundle
 
-# Ignore environment files (giữ .env.example để commit mẫu)
+# Ignore environment files (keep .env.example as the committed template)
 /.env
 /.env.local
 /.env.*.local

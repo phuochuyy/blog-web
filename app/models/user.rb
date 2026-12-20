@@ -16,7 +16,7 @@ class User < ApplicationRecord
   # Validations
   validates :name, presence: { message: "can't be blank" },
                    length: { minimum: 2, maximum: 50, message: "must be between 2 and 50 characters" },
-                   format: { with: /\A[a-zA-ZÀ-ỹ\s0-9]+\z/, message: "can only contain letters, numbers and spaces" }
+                   format: { with: /\A[\p{L}\s0-9]+\z/, message: "can only contain letters, numbers and spaces" }
   validates :email, presence: { message: "can't be blank" },
                     format: { with: URI::MailTo::EMAIL_REGEXP, message: "is invalid" },
                     uniqueness: { case_sensitive: false, message: "has already been taken" }
@@ -272,8 +272,7 @@ class User < ApplicationRecord
       # Soft delete: mark as inactive instead of hard delete
       update!(locked_at: Time.current)
 
-      # Gửi email thông báo khóa tài khoản (job đã queue có thể vẫn gửi, không hủy)
-      # Send deactivation email
+      # Send the deactivation email (an already queued job may still send; it is not cancelled)
       NotificationMailer.account_deactivated_notification(self).deliver_later
     end
   rescue ActiveRecord::RecordInvalid => e

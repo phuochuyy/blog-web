@@ -42,16 +42,16 @@ class UsersController < ApplicationController
 
   def lock
     if @user == current_user
-      redirect_to @user, alert: "Bạn không thể khóa chính mình."
+      redirect_to @user, alert: "You cannot lock your own account."
       return
     end
     @user.deactivate_with_cleanup
-    redirect_to @user, notice: "Tài khoản đã bị khóa."
+    redirect_to @user, notice: "The account has been locked."
   end
 
   def unlock
     @user.reactivate_account
-    redirect_to @user, notice: "Tài khoản đã được mở khóa."
+    redirect_to @user, notice: "The account has been unlocked."
   end
 
   private
